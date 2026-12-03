@@ -52,12 +52,12 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p>susirsusir/dsh-mobile-mirror is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, network server in build output only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. scripts/build-windows-helper.mjs:9, scripts/build-windows-helper.mjs:9</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×1 in build output only, e.g. lib/server.js:173</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>index.js:208</code> tools.register</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. scripts/build-windows-helper.mjs:9, scripts/build-windows-helper.mjs:9</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×2 in build output only, e.g. lib/ios.js:113, lib/server.js:176</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>index.js:218</code> tools.register</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span> <span>tools</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>dl.google.com</span> <span>go.microsoft.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSPM_DEBUG</span> <span>LOCALAPPDATA</span> <span>DOTNET</span> <span>ANDROID_HOME</span> <span>ANDROID_SDK_ROOT</span> <span>DSPM_NO_ADB_DOWNLOAD</span> <span>ProgramFiles</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSPM_DEBUG</span> <span>LOCALAPPDATA</span> <span>DOTNET</span> <span>ANDROID_HOME</span> <span>ANDROID_SDK_ROOT</span> <span>DSPM_NO_ADB_DOWNLOAD</span> <span>PHONE_MIRROR_IOS_BRIDGE</span> <span>PHONE_MIRROR_IOS_PYTHON</span> <span>ProgramFiles</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
