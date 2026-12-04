@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uni-medical/Sage-Med-Harness — capability card (C3) · dsh-xray</title>
+<meta name="description" content="uni-medical/Sage-Med-Harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/uni-medical__Sage-Med-Harness.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="uni-medical/Sage-Med-Harness — dsh plugin capability card">
+<meta property="og:description" content="uni-medical/Sage-Med-Harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/uni-medical__Sage-Med-Harness.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sage-Med-Harness", "identifier": "uni-medical/Sage-Med-Harness", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "uni-medical/Sage-Med-Harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/uni-medical/Sage-Med-Harness", "url": "https://unstone.github.io/dsh-xray/p/uni-medical__Sage-Med-Harness.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>uni-medical/Sage-Med-Harness</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">An open component ecosystem for medical AI agents: discover capabilities, build agents, improve through task feedback.</p>
+  <p class="lede">★ 10+ ·
+     <a href="https://github.com/uni-medical/Sage-Med-Harness" rel="nofollow ugc">uni-medical/Sage-Med-Harness source on GitHub</a>
+     · <a href="../registry.html#uni-medical__Sage-Med-Harness">this plugin in the registry</a></p>
+  <p>uni-medical/Sage-Med-Harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. data/formal-inventory/checks/dd18e186b0e37898f35b713e/independent/a54c107f-4866-4cfa-94e0-ea54a81e4adb.mjs:18, data/formal-inventory/checks/dd18e186b0e37898f35b713e/independent/a54c107f-4866-4cfa-94e0-ea54a81e4adb.mjs:18</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>data/formal-inventory/plugins/035f71f0c40060edbeec1da1/569135f760d691df663622ab3749ad3de810986acad183ee7f4becabc97ccf9e/index.mjs:545</code> tools.register</li><li><code>data/formal-inventory/plugins/3a0985d80cce617c437bee4d/b23d1761805853da61a1492f3b014543380ada217741c8f1f40ff2ae0422e067/index.mjs:977</code> tools.register</li><li><code>data/formal-inventory/checks/836a4edd5cfacb4bb545692d/independent/b4fc4804-9db5-4378-889c-fb4a4defa957.mjs:102</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/checks/836a4edd5cfacb4bb545692d/independent/b4fc4804-9db5-4378-889c-fb4a4defa957.mjs:103</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/checks/836a4edd5cfacb4bb545692d/independent/b4fc4804-9db5-4378-889c-fb4a4defa957.mjs:165</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/checks/836a4edd5cfacb4bb545692d/independent/b4fc4804-9db5-4378-889c-fb4a4defa957.mjs:166</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/checks/836a4edd5cfacb4bb545692d/independent/b4fc4804-9db5-4378-889c-fb4a4defa957.mjs:186</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/checks/b263af2c7db4c1b419cc0789/independent/40df268e-5401-438f-9a79-892ce02caf2f.mjs:143</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/0b75c26eb333320d0b358cf7/64d7f1e8dbd4cf4f0afc0363945385b1a184d944cd05066de5ae35297660e24d/index.mjs:686</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/130969e873f9eab4873626ef/c5fe237ff98e8769d3933de5d45289bb9d1bff57c9543aef7fc66f46371ec226/index.mjs:478</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/1f3f19d193d2fe995843ba2d/63bb1bc7986f37db57f7e058f34a26abc5c2728da40fcd9e776acb6250342705/index.mjs:404</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/21deb377fc52f4233441c4b3/4046502417734c7403a88f422a2ea0713910f25fba919a4f6279938c68bc9fc5/index.mjs:530</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/294d9f222bd4a742b6e6458b/8a8a93707d4d11d194ee450d5231240dbe07003bd0d367d40b18eada5e50b897/index.mjs:853</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/296fe80462450cafe80fe7da/936388a6639938b8cce76ed2a345484bd050a9ab01b1c1423cba91b832e6a5d5/index.mjs:564</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/2b248b722382c6fa5e54b862/9c5f0f5c7f58900d94f988ecc2afa1f02b9cc9ddaf8c87a36243453ea0864e97/index.mjs:479</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/2fdaacea2614957c02b54834/8a02702679ea3678f51513243eb2d5f81a0924f80b7823bbbbbbd917a2ff8e6b/index.mjs:566</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/2fdaacea2614957c02b54834/8a02702679ea3678f51513243eb2d5f81a0924f80b7823bbbbbbd917a2ff8e6b/index.mjs:567</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/2fdaacea2614957c02b54834/8a02702679ea3678f51513243eb2d5f81a0924f80b7823bbbbbbd917a2ff8e6b/index.mjs:568</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/35ef53574dcc47a702dbb82b/4a9e808ee46c4cf68f94cde355c785b0d65de27c08c0738d71eb699a0487dd65/index.mjs:647</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/35ef53574dcc47a702dbb82b/4a9e808ee46c4cf68f94cde355c785b0d65de27c08c0738d71eb699a0487dd65/tests.mjs:490</code> Cannot establish the tools service binding</li><li><code>data/formal-inventory/plugins/36fcbe399ec285fd23417c63/607217d754372633807daa3d4950954d5e2d5ba7889d74e5ae1f9da78c2445fe/index.mjs:416</code> Cannot establish the tools service binding</li></ul><p class="lede">1083 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>llm</span> <span>loader</span> <span>sessions</span> <span>systemPrompt</span> <span>tools</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/inbox/claimed</span> <span>agent/pre-step</span> <span>agent/turn-stopping</span> <span>session/disposed</span> <span>session/event</span> <span>tools/post-execute</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>omim.org</span> <span>www.orpha.net</span> <span>marks.hms.harvard.edu</span> <span>cdn.marks.hms.harvard.edu</span> <span>arxiv.org</span> <span>orpha.net</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_INSTALL_DIR</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>
