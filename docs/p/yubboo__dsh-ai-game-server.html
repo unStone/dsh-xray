@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yubboo/dsh-ai-game-server — capability card (C3) · dsh-xray</title>
+<meta name="description" content="yubboo/dsh-ai-game-server is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/yubboo__dsh-ai-game-server.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="yubboo/dsh-ai-game-server — dsh plugin capability card">
+<meta property="og:description" content="yubboo/dsh-ai-game-server is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/yubboo__dsh-ai-game-server.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-ai-game-server", "identifier": "yubboo/dsh-ai-game-server", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yubboo/dsh-ai-game-server is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/yubboo/dsh-ai-game-server", "url": "https://unstone.github.io/dsh-xray/p/yubboo__dsh-ai-game-server.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>yubboo/dsh-ai-game-server</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede"></p>
+  <p class="lede">★ 0 ·
+     <a href="https://github.com/yubboo/dsh-ai-game-server" rel="nofollow ugc">yubboo/dsh-ai-game-server source on GitHub</a>
+     · <a href="../registry.html#yubboo__dsh-ai-game-server">this plugin in the registry</a></p>
+  <p>yubboo/dsh-ai-game-server is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×37 in authored code, e.g. .agent/skills/design-taste-frontend/scripts/consistency.mjs:280, .agent/skills/design-taste-frontend/scripts/consistency.mjs:280</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×262 in authored code, e.g. .agent/skills/design-taste-frontend/scripts/consistency.mjs:1040, .agent/skills/design-taste-frontend/scripts/consistency.mjs:1046</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×9 in authored code, e.g. .agent/skills/design-taste-frontend/scripts/consistency.mjs:1041, .agent/skills/design-taste-frontend/scripts/consistency.mjs:10203</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×9 in authored code, e.g. .agent/skills/design-taste-frontend/scripts/consistency.mjs:4581, .agent/skills/design-taste-frontend/scripts/effects.mjs:371</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>CONTROL_TLS_KEY, GAME_CONTROL_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/ai/dsh-adapter/src/host/tools.ts:239</code> tools.register</li></ul><p class="lede">2 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>sidebarRightTabs</span> <span>slots</span> <span>toolRegistry</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>dispose</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>aka.ms</span> <span>creativecommons.org</span> <span>archive.org</span> <span>picsum.photos</span> <span>www.artic.edu</span> <span>collectionapi.metmuseum.org</span> <span>api.github.com</span> <span>cdn.jsdelivr.net</span> <span>commons.wikimedia.org</span> <span>fonts.googleapis.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>TASTE_SKILL_TMP</span> <span>GAME_CONTROL_TOKEN</span> <span>CHROME_PATH</span> <span>CONTROL_PORT</span> <span>LOCALAPPDATA</span> <span>CC_TIMING</span> <span>MCP_PUBLIC_URL</span> <span>CC_DEBUG_BUSY</span> <span>TASTE_SKILL_RECENT</span> <span>CONTROL_HOST</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>
