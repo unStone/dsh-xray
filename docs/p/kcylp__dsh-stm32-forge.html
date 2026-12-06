@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kcylp/dsh-stm32-forge — capability card (C3) · dsh-xray</title>
+<meta name="description" content="kcylp/dsh-stm32-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/kcylp__dsh-stm32-forge.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="kcylp/dsh-stm32-forge — dsh plugin capability card">
+<meta property="og:description" content="kcylp/dsh-stm32-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/kcylp__dsh-stm32-forge.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-stm32-forge", "identifier": "kcylp/dsh-stm32-forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "kcylp/dsh-stm32-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/kcylp/dsh-stm32-forge", "url": "https://unstone.github.io/dsh-xray/p/kcylp__dsh-stm32-forge.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>kcylp/dsh-stm32-forge</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">STM32 Forge: 一套引擎四个入口（DSH 插件 / MCP / CLI / SKILL）— 工具链探测、.ioc 事务、CubeMX 生成、编译、烧录、调试、寄存器与串口。Engine-first STM32 toolchain for DeepSeek Harness, Claude Code, Codex, Kun and any MCP client.</p>
+  <p class="lede">★ 0 ·
+     <a href="https://github.com/kcylp/dsh-stm32-forge" rel="nofollow ugc">kcylp/dsh-stm32-forge source on GitHub</a>
+     · <a href="../registry.html#kcylp__dsh-stm32-forge">this plugin in the registry</a></p>
+  <p>kcylp/dsh-stm32-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×22 in authored code, e.g. src/types.ts:96, src/data/search-roots.ts:16</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×12 in authored code, e.g. src/commands/register.ts:304, src/engine/debug-session.ts:610</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/engine/tool-events.js:103</code> tools.register</li><li><code>src/engine/tool-events.ts:106</code> tools.register</li><li><code>lib/tools/assets.js:99</code> Cannot establish the tools service binding</li><li><code>lib/tools/build.js:141</code> Cannot establish the tools service binding</li><li><code>lib/tools/cache.js:69</code> Cannot establish the tools service binding</li><li><code>lib/tools/card.js:89</code> Cannot establish the tools service binding</li><li><code>lib/tools/code-patch.js:51</code> Cannot establish the tools service binding</li><li><code>lib/tools/datasheet.js:50</code> Cannot establish the tools service binding</li><li><code>lib/tools/datasheet.js:153</code> Cannot establish the tools service binding</li><li><code>lib/tools/datasheet.js:246</code> Cannot establish the tools service binding</li><li><code>lib/tools/datasheet.js:337</code> Cannot establish the tools service binding</li><li><code>lib/tools/debug-session.js:139</code> Cannot establish the tools service binding</li><li><code>lib/tools/debug-session.js:206</code> Cannot establish the tools service binding</li><li><code>lib/tools/debug-session.js:251</code> Cannot establish the tools service binding</li><li><code>lib/tools/debug.js:145</code> Cannot establish the tools service binding</li><li><code>lib/tools/doctor.js:168</code> Cannot establish the tools service binding</li><li><code>lib/tools/download.js:176</code> Cannot establish the tools service binding</li><li><code>lib/tools/env-install.js:289</code> Cannot establish the tools service binding</li><li><code>lib/tools/firmware-install.js:158</code> Cannot establish the tools service binding</li><li><code>lib/tools/flash.js:85</code> Cannot establish the tools service binding</li><li><code>lib/tools/generate.js:160</code> Cannot establish the tools service binding</li><li><code>lib/tools/inspect.js:145</code> Cannot establish the tools service binding</li><li><code>lib/tools/inspect.js:197</code> Cannot establish the tools service binding</li><li><code>lib/tools/inspect.js:250</code> Cannot establish the tools service binding</li><li><code>lib/tools/inspect.js:298</code> Cannot establish the tools service binding</li><li><code>lib/tools/ioc-apply.js:42</code> Cannot establish the tools service binding</li><li><code>lib/tools/ioc-inspect.js:163</code> Cannot establish the tools service binding</li><li><code>lib/tools/ioc-plan.js:253</code> Cannot establish the tools service binding</li><li><code>lib/tools/ioc-verify.js:187</code> Cannot establish the tools service binding</li><li><code>lib/tools/layout.js:21</code> Cannot establish the tools service binding</li><li><code>lib/tools/mcu-info.js:158</code> Cannot establish the tools service binding</li><li><code>lib/tools/pdf.js:177</code> Cannot establish the tools service binding</li><li><code>lib/tools/project-create.js:144</code> Cannot establish the tools service binding</li><li><code>lib/tools/project-export.js:61</code> Cannot establish the tools service binding</li><li><code>lib/tools/regs.js:418</code> Cannot establish the tools service binding</li><li><code>lib/tools/route-plan.js:309</code> Cannot establish the tools service binding</li><li><code>lib/tools/rtt.js:207</code> Cannot establish the tools service binding</li><li><code>lib/tools/schematic.js:296</code> Cannot establish the tools service binding</li><li><code>lib/tools/schematic.js:363</code> Cannot establish the tools service binding</li><li><code>lib/tools/schematic.js:428</code> Cannot establish the tools service binding</li><li><code>lib/tools/schematic.js:491</code> Cannot establish the tools service binding</li><li><code>lib/tools/schematic.js:664</code> Cannot establish the tools service binding</li><li><code>lib/tools/serial.js:710</code> Cannot establish the tools service binding</li><li><code>lib/tools/symbols.js:100</code> Cannot establish the tools service binding</li><li><code>lib/tools/watch.js:119</code> Cannot establish the tools service binding</li><li><code>src/tools/assets.ts:166</code> Cannot establish the tools service binding</li><li><code>src/tools/build.ts:169</code> Cannot establish the tools service binding</li><li><code>src/tools/cache.ts:116</code> Cannot establish the tools service binding</li><li><code>src/tools/card.ts:120</code> Cannot establish the tools service binding</li><li><code>src/tools/code-patch.ts:68</code> Cannot establish the tools service binding</li><li><code>src/tools/datasheet.ts:68</code> Cannot establish the tools service binding</li><li><code>src/tools/datasheet.ts:172</code> Cannot establish the tools service binding</li><li><code>src/tools/datasheet.ts:271</code> Cannot establish the tools service binding</li><li><code>src/tools/datasheet.ts:370</code> Cannot establish the tools service binding</li><li><code>src/tools/debug-session.ts:184</code> Cannot establish the tools service binding</li><li><code>src/tools/debug-session.ts:253</code> Cannot establish the tools service binding</li><li><code>src/tools/debug-session.ts:299</code> Cannot establish the tools service binding</li><li><code>src/tools/debug.ts:179</code> Cannot establish the tools service binding</li><li><code>src/tools/doctor.ts:188</code> Cannot establish the tools service binding</li><li><code>src/tools/download.ts:222</code> Cannot establish the tools service binding</li><li><code>src/tools/env-install.ts:342</code> Cannot establish the tools service binding</li><li><code>src/tools/firmware-install.ts:187</code> Cannot establish the tools service binding</li><li><code>src/tools/flash.ts:120</code> Cannot establish the tools service binding</li><li><code>src/tools/generate.ts:183</code> Cannot establish the tools service binding</li><li><code>src/tools/inspect.ts:200</code> Cannot establish the tools service binding</li><li><code>src/tools/inspect.ts:253</code> Cannot establish the tools service binding</li><li><code>src/tools/inspect.ts:308</code> Cannot establish the tools service binding</li><li><code>src/tools/inspect.ts:357</code> Cannot establish the tools service binding</li><li><code>src/tools/ioc-apply.ts:53</code> Cannot establish the tools service binding</li><li><code>src/tools/ioc-inspect.ts:201</code> Cannot establish the tools service binding</li><li><code>src/tools/ioc-plan.ts:293</code> Cannot establish the tools service binding</li><li><code>src/tools/ioc-verify.ts:210</code> Cannot establish the tools service binding</li><li><code>src/tools/layout.ts:27</code> Cannot establish the tools service binding</li><li><code>src/tools/mcu-info.ts:172</code> Cannot establish the tools service binding</li><li><code>src/tools/pdf.ts:188</code> Cannot establish the tools service binding</li><li><code>src/tools/project-create.ts:201</code> Cannot establish the tools service binding</li><li><code>src/tools/project-export.ts:79</code> Cannot establish the tools service binding</li><li><code>src/tools/regs.ts:553</code> Cannot establish the tools service binding</li><li><code>src/tools/route-plan.ts:408</code> Cannot establish the tools service binding</li><li><code>src/tools/rtt.ts:266</code> Cannot establish the tools service binding</li><li><code>src/tools/schematic.ts:363</code> Cannot establish the tools service binding</li><li><code>src/tools/schematic.ts:433</code> Cannot establish the tools service binding</li><li><code>src/tools/schematic.ts:502</code> Cannot establish the tools service binding</li><li><code>src/tools/schematic.ts:568</code> Cannot establish the tools service binding</li><li><code>src/tools/schematic.ts:746</code> Cannot establish the tools service binding</li><li><code>src/tools/serial.ts:819</code> Cannot establish the tools service binding</li><li><code>src/tools/symbols.ts:139</code> Cannot establish the tools service binding</li><li><code>src/tools/watch.ts:176</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>jobs</span> <span>slots</span> <span>subprocess</span> <span>tools</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>dispose</span> <span>session/disposed</span> <span>session/event</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>www.st.com</span> <span>mirrors.tuna.tsinghua.edu.cn</span> <span>mirror.nju.edu.cn</span> <span>mirrors.aliyun.com</span> <span>www.stmcu.com.cn</span> <span>www.lcsc.com</span> <span>fastly.jsdelivr.net</span> <span>cdn.jsdelivr.net</span> <span>ghproxy.net</span> <span>mirrors.ustc.edu.cn</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>windir</span> <span>USERPROFILE</span> <span>Path</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>
