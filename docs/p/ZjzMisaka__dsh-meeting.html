@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>ZjzMisaka/dsh-meeting</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">线下会议插件：麦克风录音、屏幕浮窗实时多语字幕、带说话人标签的转写，以及可点回原文的会议纪要。</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">线下会议插件：屏幕浮窗实时转写与多语字幕、声纹区分并标注说话人、生成带时间锚点可点回原文的会议纪要。</p>
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/ZjzMisaka/dsh-meeting" rel="nofollow ugc">ZjzMisaka/dsh-meeting source on GitHub</a>
      · <a href="../registry.html#ZjzMisaka__dsh-meeting">this plugin in the registry</a></p>
   <p>ZjzMisaka/dsh-meeting is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval in development tooling the package does not ship, starts a network server.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. index.js:5, index.js:34</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. tools/test-client.cjs:25</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. engine/server.js:378</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>6 static tool registration point(s).</p><ul><li><code>index.js:357</code> tools.register</li><li><code>index.js:357</code> tool factory</li><li><code>index.js:381</code> tools.register</li><li><code>index.js:381</code> tool factory</li><li><code>index.js:414</code> tools.register</li><li><code>index.js:414</code> tool factory</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. index.js:5, index.js:43</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. tools/test-client.cjs:25</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. engine/server.js:402</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>6 static tool registration point(s).</p><ul><li><code>index.js:414</code> tools.register</li><li><code>index.js:414</code> tool factory</li><li><code>index.js:438</code> tools.register</li><li><code>index.js:438</code> tool factory</li><li><code>index.js:471</code> tools.register</li><li><code>index.js:471</code> tool factory</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>llm</span> <span>locale</span> <span>slots</span> <span>tools</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>huggingface.co</span></p>
-  
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_INSTALL_DIR</span> <span>DSH_HOST_MODULES</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
