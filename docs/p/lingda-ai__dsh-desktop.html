@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lingda-ai/dsh-desktop — capability card (C3) · dsh-xray</title>
+<meta name="description" content="lingda-ai/dsh-desktop is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It runs code at install time, can rewrite the system prompt, gates tool execution, executes system commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/lingda-ai__dsh-desktop.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="lingda-ai/dsh-desktop — dsh plugin capability card">
+<meta property="og:description" content="lingda-ai/dsh-desktop is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It runs code at install time, can rewrite the system prompt, gates tool execution, executes system commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/lingda-ai__dsh-desktop.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-desktop", "identifier": "lingda-ai/dsh-desktop", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lingda-ai/dsh-desktop is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It runs code at install time, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/lingda-ai/dsh-desktop", "url": "https://unstone.github.io/dsh-xray/p/lingda-ai__dsh-desktop.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>lingda-ai/dsh-desktop</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">Lingda DSH Desktop — a cross-platform desktop client for the DeepSeek Harness runtime</p>
+  <p class="lede">★ 0 ·
+     <a href="https://github.com/lingda-ai/dsh-desktop" rel="nofollow ugc">lingda-ai/dsh-desktop source on GitHub</a>
+     · <a href="../registry.html#lingda-ai__dsh-desktop">this plugin in the registry</a></p>
+  <p>lingda-ai/dsh-desktop is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It runs code at install time, can rewrite the system prompt, gates tool execution, executes system commands.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>runs code at install time</td><td><code>install_script</code></td><td>postinstall: patch-package &amp;&amp; node scripts/release/install-brand-assets.mjs &amp;&amp; install-electron --no</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, system-prompt/assemble, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×76 in authored code, e.g. scripts/upstream-baseline.mjs:1, packages/dsh-desktop-market-installer/index.js:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. scripts/office-runtime/probe.cjs:64, scripts/verify/check-workbench-install.mjs:110</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×7 in authored code, e.g. scripts/verify/check-workbench-install.mjs:70, scripts/verify/check-workbench-install.mjs:71</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>APPLE_API_KEY, APPLE_API_KEY_ID, CRASH_ADMIN_TOKEN, DESKTOP_ADMIN_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>28 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/dsh-desktop-office/lib/docx-workflow.js:108</code> tool factory</li><li><code>packages/dsh-desktop-office/lib/template-tool.js:23</code> tool factory</li><li><code>packages/dsh-desktop-workbenches/index.js:273</code> tools.register</li><li><code>packages/dsh-desktop-workbenches/local-install-tool.mjs:7</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:1825</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:1825</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:1866</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:1866</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:1880</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:1880</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:1968</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:1968</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:2035</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:2035</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:2126</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:2126</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:2203</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:2203</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:2347</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:2347</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:2795</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:2795</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:2873</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:2873</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/index.js:3023</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/index.js:3023</code> tool factory</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:602</code> tools.register</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:602</code> tool factory</li><li><code>packages/dsh-desktop-office/index.js:34</code> Cannot establish the tools service binding</li><li><code>packages/dsh-desktop-office/index.js:35</code> Cannot establish the tools service binding</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:570</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:591</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:620</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:635</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:681</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:705</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:816</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:971</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:992</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:1209</code> Context or tools service passed to an unresolved helper</li><li><code>packages/ppt-runtime/core/lib/ppt-master-tools.js:1337</code> Context or tools service passed to an unresolved helper</li></ul><p class="lede">330 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>agentPresets</span> <span>configForms</span> <span>connection</span> <span>desktopWorkbenches</span> <span>dsh-desktop-workbenches</span> <span>invariants</span> <span>layout</span> <span>loader</span> <span>locale</span> <span>modules</span> <span>remote</span> <span>sandboxPolicy</span> <span>sessions</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>skills</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>uiWorkspace</span> <span>workingDirectory</span> <span>workspaces</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>api-session/error</span> <span>connection/reset</span> <span>dispose</span> <span>plugin-manager/operation</span> <span>system-prompt/assemble</span> <span>system-prompt/prepare</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>schemas.openxmlformats.org</span> <span>registry.npmmirror.com</span> <span>dshdesktop.com</span> <span>codeload.github.com</span> <span>timestamp.digicert.com</span> <span>api.github.com</span> <span>www.apple.com</span> <span>discord.gg</span> <span>api.deepseek.com</span> <span>api.trycloudflare.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_PPT_TEMPLATE_OUTPUT</span> <span>DSH_DESKTOP_PRODUCT_NAME</span> <span>DSH_PPT_MASTER_SCRIPTS</span> <span>DSH_PPT_MASTER_PYTHON</span> <span>JSIGN_JAR</span> <span>JSIGN_PIN_FILE</span> <span>DSH_DESKTOP_OFFICE_RESOURCES</span> <span>DSH_DESKTOP_SAFE_MODE</span> <span>ELECTRON_RUN_AS_NODE</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

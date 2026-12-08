@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>qikairo7/dsh-reach — capability card (C3) · dsh-xray</title>
-<meta name="description" content="qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta name="description" content="qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/qikairo7__dsh-reach.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="qikairo7/dsh-reach — dsh plugin capability card">
-<meta property="og:description" content="qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:description" content="qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/qikairo7__dsh-reach.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-reach", "identifier": "qikairo7/dsh-reach", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/qikairo7/dsh-reach", "url": "https://unstone.github.io/dsh-xray/p/qikairo7__dsh-reach.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-reach", "identifier": "qikairo7/dsh-reach", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.", "codeRepository": "https://github.com/qikairo7/dsh-reach", "url": "https://unstone.github.io/dsh-xray/p/qikairo7__dsh-reach.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,15 +49,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 1+ ·
      <a href="https://github.com/qikairo7/dsh-reach" rel="nofollow ugc">qikairo7/dsh-reach source on GitHub</a>
      · <a href="../registry.html#qikairo7__dsh-reach">this plugin in the registry</a></p>
-  <p>qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
+  <p>qikairo7/dsh-reach is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./config/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×12 in authored code, e.g. scripts/check-doc-guards.mjs:4, scripts/check-fetch-safety.mjs:1021</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. src/tools/x/transaction.ts:108, src/tools/xhs/static/xhs_core/js/mns.js:26</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. scripts/check-fetch-safety.mjs:90, scripts/check-fetch-safety.mjs:97</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./config/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×31 in authored code, e.g. scripts/check-commit-title.mjs:4, scripts/check-commit-title.mjs:4</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×7 in authored code, e.g. scripts/check-dangerous-apis.mjs:54, scripts/check-dangerous-apis.mjs:112</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. src/tools/x/transaction.ts:108, src/tools/xhs/static/xhs_core/js/mns.js:26</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. scripts/check-fetch-safety.mjs:92, scripts/check-fetch-safety.mjs:99</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>connection</span> <span>credentials</span> <span>locale</span> <span>remote</span> <span>slots</span> <span>web</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>www.bilibili.com</span> <span>i0.hdslb.com</span> <span>stackoverflow.com</span> <span>www.xiaohongshu.com</span> <span>www.sohu.com</span> <span>api.anysearch.com</span> <span>developer.zhihu.com</span> <span>www.bing.com</span> <span>freshgreens.net</span> <span>cloud.siliconflow.cn</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_WEB_HTTP_ALLOW_PRIVATE</span> <span>GATE_FAKE_GAP</span> <span>GATE_FAKE_GAP_2</span> <span>GATE_FAKE_GAP_3</span> <span>GATE_FAKE_RUN</span> <span>GATE_FAKE_RUN_2</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>www.bilibili.com</span> <span>i0.hdslb.com</span> <span>stackoverflow.com</span> <span>www.xiaohongshu.com</span> <span>www.sohu.com</span> <span>developer.zhihu.com</span> <span>api.anysearch.com</span> <span>cloud.siliconflow.cn</span> <span>www.bing.com</span> <span>x.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_WEB_HTTP_ALLOW_PRIVATE</span> <span>GATE_FAKE_GAP</span> <span>GATE_FAKE_GAP_2</span> <span>GATE_FAKE_GAP_3</span> <span>GATE_FAKE_RUN</span> <span>GATE_FAKE_RUN_2</span> <span>DSH_BIN</span> <span>PNPM_BIN</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

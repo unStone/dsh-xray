@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smazinge/dsh-baidu-backup — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, reads credential-class env vars.">
+<meta name="description" content="Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, executes commands in development tooling the package does not ship, starts a network server in development tooli">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Smazinge__dsh-baidu-backup.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Smazinge/dsh-baidu-backup — dsh plugin capability card">
-<meta property="og:description" content="Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, reads credential-class env vars.">
+<meta property="og:description" content="Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, executes commands in development tooling the package does not ship, starts a network server in development tooli">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Smazinge__dsh-baidu-backup.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-baidu-backup", "identifier": "Smazinge/dsh-baidu-backup", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, reads credential-class env vars.", "codeRepository": "https://github.com/Smazinge/dsh-baidu-backup", "url": "https://unstone.github.io/dsh-xray/p/Smazinge__dsh-baidu-backup.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-baidu-backup", "identifier": "Smazinge/dsh-baidu-backup", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, executes commands in development tooling the package does not ship, starts a network server in development tooling the package does not ship.", "codeRepository": "https://github.com/Smazinge/dsh-baidu-backup", "url": "https://unstone.github.io/dsh-xray/p/Smazinge__dsh-baidu-backup.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>Smazinge/dsh-baidu-backup</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">DSH plugin: incremental, scheduled backup of DSH_HOME and a workspace folder to your own Baidu Netdisk account. Bring your own AppKey.</p>
+  <p class="lede">Baidu Netdisk backup plugin for DeepSeek Harness: settings panel plus baidu_status / baidu_plan / baidu_backup tools.</p>
   <p class="lede">★ 0 ·
      <a href="https://github.com/Smazinge/dsh-baidu-backup" rel="nofollow ugc">Smazinge/dsh-baidu-backup source on GitHub</a>
      · <a href="../registry.html#Smazinge__dsh-baidu-backup">this plugin in the registry</a></p>
-  <p>Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, reads credential-class env vars.</p>
+  <p>Smazinge/dsh-baidu-backup is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, executes commands in development tooling the package does not ship, starts a network server in development tooling the package does not ship.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×3 in build output only, e.g. lib/quark-cli.js:3, lib/quark-cli.js:78</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>BAIDU_API_KEY, BAIDU_API_SECRET</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>6 static tool registration point(s).</p><ul><li><code>lib/index.js:170</code> tools.register</li><li><code>lib/index.js:176</code> tool factory</li><li><code>lib/index.js:280</code> tool factory</li><li><code>lib/index.js:337</code> tool factory</li><li><code>lib/index.js:415</code> tool factory</li><li><code>lib/index.js:450</code> tool factory</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×4 in build output only, e.g. src/lib/quark-cli.js:3, src/lib/quark-cli.js:78</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×7 in development tooling the package does not ship, e.g. tools/publish-github.mjs:12, tools/publish-github.mjs:12</td></tr><tr><td>starts a network server in development tooling the package does not ship</td><td><code>net_server_tooling</code></td><td>×8 in development tooling the package does not ship, e.g. tools/smoke-admission.mjs:23, tools/smoke-admission.mjs:24</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>BAIDU_API_KEY, BAIDU_API_SECRET, BAIDU_APP_KEY, BAIDU_APP_SECRET</td></tr><tr><td>reads credential-class env vars in development tooling the package does not ship</td><td><code>token_env_tooling</code></td><td>in development tooling the package does not ship: GH_TOKEN, NPM_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>host/index.js:198</code> tools.register</li><li><code>host/index.js:208</code> tools.register</li><li><code>host/index.js:220</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>webServer</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>pan.baidu.com</span> <span>openapi.baidu.com</span> <span>d.pcs.baidu.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>BAIDU_API_KEY</span> <span>BAIDU_API_SECRET</span> <span>DSH_BAIDU_BACKUP_HOME</span> <span>DSH_HOME</span> <span>DSH_BACKUP_WORKSPACE</span> <span>SystemRoot</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>BAIDU_APP_KEY</span> <span>WB_BAIDU_BACKUP_HOME</span> <span>DSH_HOME</span> <span>BAIDU_APP_SECRET</span> <span>BAIDU_API_KEY</span> <span>BAIDU_API_SECRET</span> <span>DSH_BAIDU_BACKUP_HOME</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
