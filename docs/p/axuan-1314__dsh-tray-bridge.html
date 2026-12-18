@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>axuan-1314/dsh-tray-bridge — capability card (C3) · dsh-xray</title>
+<meta name="description" content="axuan-1314/dsh-tray-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, network server in build output only.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/axuan-1314__dsh-tray-bridge.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="axuan-1314/dsh-tray-bridge — dsh plugin capability card">
+<meta property="og:description" content="axuan-1314/dsh-tray-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, network server in build output only.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/axuan-1314__dsh-tray-bridge.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-tray-bridge", "identifier": "axuan-1314/dsh-tray-bridge", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "axuan-1314/dsh-tray-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, network server in build output only.", "codeRepository": "https://github.com/axuan-1314/dsh-tray-bridge", "url": "https://unstone.github.io/dsh-xray/p/axuan-1314__dsh-tray-bridge.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>axuan-1314/dsh-tray-bridge</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">为 DeepSeek Harness 桌面版系统托盘提供新建会话、浏览器打开与重启快捷操作，并包含按需网页版服务与网页版插件兼容模块。</p>
+  <p class="lede">★ 0 ·
+     <a href="https://github.com/axuan-1314/dsh-tray-bridge" rel="nofollow ugc">axuan-1314/dsh-tray-bridge source on GitHub</a>
+     · <a href="../registry.html#axuan-1314__dsh-tray-bridge">this plugin in the registry</a></p>
+  <p>axuan-1314/dsh-tray-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, network server in build output only.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×12 in authored code, e.g. bridge/web-service-control.js:14, bridge/web-service-control.js:14</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×2 in build output only, e.g. lib/web-profile-compat/runtime.js:39, lib/web-profile-compat/runtime.js:42</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
+  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>uiWorkspace</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>webserver/entry-url</span></p>
+  
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_WEB_SERVICE_SUPERVISOR_PID</span> <span>DSH_TRAY_BRIDGE_WEB_AUTO_EXIT</span> <span>APPDATA</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

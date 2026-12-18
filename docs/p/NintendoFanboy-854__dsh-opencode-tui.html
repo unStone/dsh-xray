@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NintendoFanboy-854/dsh-opencode-tui — capability card (C3) · dsh-xray</title>
-<meta name="description" content="NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta name="description" content="NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/NintendoFanboy-854__dsh-opencode-tui.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NintendoFanboy-854/dsh-opencode-tui — dsh plugin capability card">
-<meta property="og:description" content="NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta property="og:description" content="NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/NintendoFanboy-854__dsh-opencode-tui.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-opencode-tui", "identifier": "NintendoFanboy-854/dsh-opencode-tui", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.", "codeRepository": "https://github.com/NintendoFanboy-854/dsh-opencode-tui", "url": "https://unstone.github.io/dsh-xray/p/NintendoFanboy-854__dsh-opencode-tui.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-opencode-tui", "identifier": "NintendoFanboy-854/dsh-opencode-tui", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.", "codeRepository": "https://github.com/NintendoFanboy-854/dsh-opencode-tui", "url": "https://unstone.github.io/dsh-xray/p/NintendoFanboy-854__dsh-opencode-tui.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,15 +49,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 0 ·
      <a href="https://github.com/NintendoFanboy-854/dsh-opencode-tui" rel="nofollow ugc">NintendoFanboy-854/dsh-opencode-tui source on GitHub</a>
      · <a href="../registry.html#NintendoFanboy-854__dsh-opencode-tui">this plugin in the registry</a></p>
-  <p>NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.</p>
+  <p>NintendoFanboy-854/dsh-opencode-tui is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. src/bridge/host-services.ts:8, src/bridge/host-services.ts:617</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/index.tsx:485</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×12 in authored code, e.g. src/bridge/host-services.ts:8, src/bridge/host-services.ts:617</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. src/dsh-adapter/session-routes.ts:1635, src/upstream/tui/component/terminal-pane.tsx:187</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/index.tsx:497</code> Context or tools service passed to an unresolved helper</li></ul>
   
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/assistant-stream</span> <span>agent/error</span> <span>agent/inbox/discarded</span> <span>agent/status</span> <span>app-boot/config-reload</span> <span>approval/request</span> <span>authorization/settled</span> <span>commands/change</span> <span>credentials/record-updated</span> <span>credentials/reference-updated</span> <span>deepseek-account/model-sign-in-required</span> <span>deepseek-account/session-expired</span> <span>deepseek-account/signed-out</span> <span>goal/activation-changed</span> <span>llm/adapters-updated</span> <span>llm/models-updated</span> <span>loader/config-update</span> <span>loader/volatile-update</span> <span>mcp-manager/status</span> <span>permission-presets/catalog-changed</span> <span>plugin-manager/changed</span> <span>schedule/changed</span> <span>schedule/resolve-agent</span> <span>session/event</span> <span>settings/document-updated</span> <span>skills/change</span> <span>subagent/end</span> <span>subagent/start</span> <span>tools/change</span> <span>user-questions/request</span></p>
-  
-  <h2>Environment variables it reads</h2><p class="kv"><span>XDG_RUNTIME_DIR</span> <span>SSH_CONNECTION</span> <span>SSH_CLIENT</span> <span>SSH_TTY</span> <span>DSH_TUI_NO_BROWSER</span> <span>DSH_TUI_NO_CLIPBOARD_CMD</span> <span>USERPROFILE</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/assistant-stream</span> <span>agent/error</span> <span>agent/inbox/discarded</span> <span>agent/status</span> <span>app-boot/config-reload</span> <span>approval/request</span> <span>authorization/settled</span> <span>commands/change</span> <span>credentials/record-updated</span> <span>credentials/reference-updated</span> <span>deepseek-account/model-sign-in-required</span> <span>deepseek-account/session-expired</span> <span>deepseek-account/signed-out</span> <span>frame</span> <span>goal/activation-changed</span> <span>llm/adapters-updated</span> <span>llm/models-updated</span> <span>loader/config-update</span> <span>loader/volatile-update</span> <span>mcp-manager/status</span> <span>permission-presets/catalog-changed</span> <span>plugin-manager/changed</span> <span>schedule/changed</span> <span>schedule/resolve-agent</span> <span>session/event</span> <span>settings/document-updated</span> <span>skills/change</span> <span>subagent/end</span> <span>subagent/start</span> <span>tools/change</span> <span>user-questions/request</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>opencode.ai</span> <span>chat.deepseek.com</span> <span>registry.example.com</span> <span>www.rockauto.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>OPENCODE_STORY</span> <span>XDG_RUNTIME_DIR</span> <span>SSH_CONNECTION</span> <span>SSH_TTY</span> <span>OPENCODE_FAST_BOOT</span> <span>OPENCODE_ROUTE</span> <span>DSH_TUI_NO_BROWSER</span> <span>TMP</span> <span>DSH_HOME</span> <span>OPENCODE_DRIVE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AstraCompute/dsh-plugins — capability card (C3) · dsh-xray</title>
-<meta name="description" content="AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, decodes base64 payloads.">
+<meta name="description" content="AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/AstraCompute__dsh-plugins.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AstraCompute/dsh-plugins — dsh plugin capability card">
-<meta property="og:description" content="AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, decodes base64 payloads.">
+<meta property="og:description" content="AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/AstraCompute__dsh-plugins.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugins", "identifier": "AstraCompute/dsh-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, decodes base64 payloads.", "codeRepository": "https://github.com/AstraCompute/dsh-plugins", "url": "https://unstone.github.io/dsh-xray/p/AstraCompute__dsh-plugins.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugins", "identifier": "AstraCompute/dsh-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.", "codeRepository": "https://github.com/AstraCompute/dsh-plugins", "url": "https://unstone.github.io/dsh-xray/p/AstraCompute__dsh-plugins.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,14 +49,14 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 0 ·
      <a href="https://github.com/AstraCompute/dsh-plugins" rel="nofollow ugc">AstraCompute/dsh-plugins source on GitHub</a>
      · <a href="../registry.html#AstraCompute__dsh-plugins">this plugin in the registry</a></p>
-  <p>AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, decodes base64 payloads.</p>
+  <p>AstraCompute/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×3 in build output only, e.g. presets/dsh-file-edit-mode/lib/exec.js:4, presets/dsh-file-edit-mode/lib/exec.js:117</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. composer/dsh-queue-plus/index.js:153</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>presets/dsh-file-edit-mode/index.js:309</code> tools.register</li><li><code>composer/dsh-usage-meter/index.js:798</code> Cannot establish the tools service binding</li><li><code>teams/dsh-team-model/index.js:796</code> Context or tools service passed to an unresolved helper</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>attachments</span> <span>commandUi</span> <span>configForms</span> <span>locale</span> <span>remote</span> <span>sessions</span> <span>slots</span> <span>tools</span> <span>uiConversation</span> <span>webServer</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×1 in authored code, e.g. composer/dsh-git-graph/index.js:22</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. composer/dsh-queue-plus/index.js:153</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>presets/dsh-file-edit-mode/index.js:309</code> tools.register</li><li><code>composer/dsh-file-tree/index.js:222</code> Cannot establish the tools service binding</li><li><code>composer/dsh-git-graph/index.js:460</code> Cannot establish the tools service binding</li><li><code>composer/dsh-usage-meter/index.js:936</code> Cannot establish the tools service binding</li><li><code>teams/dsh-team-model/index.js:839</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>attachments</span> <span>commandUi</span> <span>configForms</span> <span>locale</span> <span>remote</span> <span>sessions</span> <span>slots</span> <span>tools</span> <span>uiConversation</span> <span>uiWorkspace</span> <span>webServer</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>connection/reset</span> <span>session/event</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>open.bigmodel.cn</span> <span>api.z.ai</span> <span>api.deepseek.com</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>platform.deepseek.com</span> <span>open.bigmodel.cn</span> <span>api.z.ai</span> <span>api.deepseek.com</span></p>
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_PRIMARY_RUNTIME</span> <span>DSH_SCREENSHOT_PROFILE_DIR</span> <span>SystemRoot</span> <span>windir</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin

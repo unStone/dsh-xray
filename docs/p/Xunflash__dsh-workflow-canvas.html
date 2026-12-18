@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xunflash/dsh-workflow-canvas — capability card (C3) · dsh-xray</title>
+<meta name="description" content="Xunflash/dsh-workflow-canvas is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Xunflash__dsh-workflow-canvas.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Xunflash/dsh-workflow-canvas — dsh plugin capability card">
+<meta property="og:description" content="Xunflash/dsh-workflow-canvas is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Xunflash__dsh-workflow-canvas.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-workflow-canvas", "identifier": "Xunflash/dsh-workflow-canvas", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Xunflash/dsh-workflow-canvas is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.", "codeRepository": "https://github.com/Xunflash/dsh-workflow-canvas", "url": "https://unstone.github.io/dsh-xray/p/Xunflash__dsh-workflow-canvas.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>Xunflash/dsh-workflow-canvas</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">Minimal extensible infinite canvas kernel for DeepSeek Harness (DSH) visual multi-agent workflows and skill packs.</p>
+  <p class="lede">★ 0 ·
+     <a href="https://github.com/Xunflash/dsh-workflow-canvas" rel="nofollow ugc">Xunflash/dsh-workflow-canvas source on GitHub</a>
+     · <a href="../registry.html#Xunflash__dsh-workflow-canvas">this plugin in the registry</a></p>
+  <p>Xunflash/dsh-workflow-canvas is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×36 in authored code, e.g. scripts/check-repo-hygiene.mjs:1, scripts/check-repo-hygiene.mjs:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. packs/media-studio/scripts/assemble_master.mjs:107, packs/media-studio/scripts/produce_image.mjs:72</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>MEDIA_GATEWAY_KEY, MEDIA_STUDIO_QA_API_KEY, SHOT_QA_API_KEY</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: tools/pre-execute</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:55</code> tools.register</li><li><code>src/service/worker-tools-bridge.js:345</code> Cannot establish the tools service binding</li><li><code>src/service/worker-tools-bridge.js:348</code> Cannot establish the tools service binding</li><li><code>src/service/worker-tools-bridge.js:350</code> Cannot establish the tools service binding</li><li><code>src/service/worker-tools-bridge.js:363</code> Cannot establish the tools service binding</li><li><code>src/service/worker-tools-bridge.js:380</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agentTeams</span> <span>agents</span> <span>inputTriggers</span> <span>layout</span> <span>locale</span> <span>sessions</span> <span>sidebarRight</span> <span>skills</span> <span>slots</span> <span>tools</span> <span>uiConversation</span> <span>uiWorkspace</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent-preset/selected</span> <span>agent/created</span> <span>agent/disposed</span> <span>tools/change</span></p>
+  
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_PROFILE_DIR</span> <span>MEDIA_STUDIO_SKIP_ASR</span> <span>MEDIA_STUDIO_POLL_MS</span> <span>DSH_HOME</span> <span>MEDIA_GATEWAY_URL</span> <span>MEDIA_GATEWAY_KEY</span> <span>SHOT_QA_BASE_URL</span> <span>MEDIA_STUDIO_QA_BASE_URL</span> <span>SHOT_QA_API_KEY</span> <span>MEDIA_STUDIO_QA_API_KEY</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>
