@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede"></p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/admintertar/gitee-ent-workbench" rel="nofollow ugc">admintertar/gitee-ent-workbench source on GitHub</a>
      · <a href="../registry.html#admintertar__gitee-ent-workbench">this plugin in the registry</a></p>
   <p>admintertar/gitee-ent-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./bundle/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×8 in authored code, e.g. scripts/build.mjs:1, scripts/build.mjs:1</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. host/src/index.ts:997</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_ID, GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_SECRET</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>contextMenus</span> <span>credentials</span> <span>layout</span> <span>locale</span> <span>mcpManager</span> <span>sessionController</span> <span>sessionProjections</span> <span>sessions</span> <span>slots</span> <span>storageDomain</span> <span>uiWorkspace</span> <span>webServer</span> <span>workspaces</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>webserver/request</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./bundle/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×7 in authored code, e.g. host/src/repository-git.ts:2, web/scripts/build.mjs:1</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. host/src/ssh-key.ts:75, host/src/oauth/callback.ts:134</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_ID, GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_SECRET</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>4 static tool registration point(s).</p><ul><li><code>host/lib/types/index.js:2423</code> tools.register</li><li><code>host/lib/types/index.js:2423</code> tool factory</li><li><code>host/src/index.ts:188</code> tools.register</li><li><code>host/src/index.ts:188</code> tool factory</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>accountUi</span> <span>agents</span> <span>contextMenus</span> <span>credentials</span> <span>layout</span> <span>locale</span> <span>mcpManager</span> <span>remote</span> <span>remoteAccess</span> <span>sessionController</span> <span>sessionProjections</span> <span>sessions</span> <span>slots</span> <span>storageDomain</span> <span>tools</span> <span>uiWorkspace</span> <span>webServer</span> <span>workspaceRegistry</span> <span>workspaces</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>account-ui/change</span> <span>agent/pre-step</span> <span>credentials/record-updated</span> <span>webserver/request</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>gitee.com</span> <span>api.gitee.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>GITEE_ENT_WORKBENCH_RUNTIME_BUILD</span> <span>ELECTRON_RUN_AS_NODE</span> <span>GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_ID</span> <span>GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_SECRET</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>ELECTRON_RUN_AS_NODE</span> <span>GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_ID</span> <span>GITEE_ENT_WORKBENCH_DESKTOP_OAUTH_CLIENT_SECRET</span> <span>GITEE_ENT_WORKBENCH_RUNTIME_BUILD</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
