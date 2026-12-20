@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mizhu7777/dsh-whale — capability card (C3) · dsh-xray</title>
-<meta name="description" content="mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, decodes base64 payloads.">
+<meta name="description" content="mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/mizhu7777__dsh-whale.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="mizhu7777/dsh-whale — dsh plugin capability card">
-<meta property="og:description" content="mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, decodes base64 payloads.">
+<meta property="og:description" content="mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/mizhu7777__dsh-whale.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-whale", "identifier": "mizhu7777/dsh-whale", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, decodes base64 payloads.", "codeRepository": "https://github.com/mizhu7777/dsh-whale", "url": "https://unstone.github.io/dsh-xray/p/mizhu7777__dsh-whale.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-whale", "identifier": "mizhu7777/dsh-whale", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, decodes base64 payloads.", "codeRepository": "https://github.com/mizhu7777/dsh-whale", "url": "https://unstone.github.io/dsh-xray/p/mizhu7777__dsh-whale.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,13 +49,13 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 1+ ·
      <a href="https://github.com/mizhu7777/dsh-whale" rel="nofollow ugc">mizhu7777/dsh-whale source on GitHub</a>
      · <a href="../registry.html#mizhu7777__dsh-whale">this plugin in the registry</a></p>
-  <p>mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, decodes base64 payloads.</p>
+  <p>mizhu7777/dsh-whale is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. index.js:353</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>2 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:551</code> tools.register</li><li><code>index.js:665</code> tools.register</li><li><code>advisor.js:159</code> Cannot establish the tools service binding</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. index.js:408</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>3 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:609</code> tools.register</li><li><code>index.js:691</code> tools.register</li><li><code>index.js:930</code> tools.register</li><li><code>advisor.js:271</code> Cannot establish the tools service binding</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>llm</span> <span>sessionController</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>agent/turn-stopping</span> <span>tools/pre-execute</span> <span>user-questions/request</span></p>
   
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_PROFILE_DIR</span></p>
   <h2>How to read this</h2>
