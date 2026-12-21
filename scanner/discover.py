@@ -7,7 +7,8 @@ sleep-paced requests. That is why it only runs weekly: on the other days,
 mode `delta` searches just the repos pushed since a couple of days back --
 a handful of pages -- and merges them into the committed catalog. Deltas
 cannot see topic departures, old repositories that only now gained the
-topic, or quiet renames; the weekly full sweep is what keeps those honest.
+topic, or quiet renames. The weekly full sweep checks names missing from
+search directly; mode `renames` checks the whole catalog without topic search.
 
 Writes data/repos.json sorted by stars. Requires `gh` CLI auth (or GH_TOKEN).
 """
@@ -17,6 +18,7 @@ import pathlib
 import subprocess
 import sys
 import time
+from urllib.parse import quote
 
 import aliases
 
@@ -28,26 +30,126 @@ STAR_BUCKETS = ['>=100', '10..99', '5..9', '2..4', '1', '0']
 EPOCH = datetime.date(2008, 1, 1)
 PAGE_SLEEP = 2.2          # search API allows 30 req/min authenticated
 CAP = 1000
+LOOKUP_BATCH = 100
 
 
 def gh_json(path):
+    failure = ''
     for attempt in range(4):
         r = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
         if r.returncode == 0:
             return json.loads(r.stdout)
-        if 'rate limit' in r.stderr.lower() or 'API rate' in r.stderr:
-            time.sleep(20 * (attempt + 1))
-            continue
-        if attempt == 3:
-            raise RuntimeError(r.stderr.strip()[:200])
-        time.sleep(3)
-    return {}
+        failure = r.stderr.strip()
+        if attempt < 3:
+            time.sleep(20 * (attempt + 1) if 'rate limit' in failure.lower() else 3)
+    raise RuntimeError(f'GitHub API {path}: {failure[:200]}')
 
 
 def query(q, page=1):
-    from urllib.parse import quote
     time.sleep(PAGE_SLEEP)
     return gh_json(f'search/repositories?q={quote(q)}&sort=stars&order=desc&per_page=100&page={page}')
+
+
+def catalog_entry(repo):
+    return {
+        'full_name': repo['full_name'], 'node_id': repo['node_id'],
+        'stars': repo['stargazers_count'], 'description': (repo.get('description') or '')[:200],
+        'size_kb': repo.get('size', 0), 'pushed_at': repo.get('pushed_at'),
+        'default_branch': repo.get('default_branch'),
+    }
+
+
+def repository_query(fields):
+    command = ['gh', 'api', 'graphql', '-f', 'query={ ' + ' '.join(fields) + ' }']
+    for attempt in range(4):
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired as error:
+            if attempt == 3:
+                raise RuntimeError('GitHub repository lookup timed out after four attempts') from error
+        else:
+            error_text = result.stderr.strip().lower()
+            if attempt == 3 or not any(term in error_text for term in (
+                    'rate limit', 'eof', 'http 502', 'http 503', 'http 504')):
+                return result
+        time.sleep(20 * (attempt + 1))
+
+
+def canonical_names(repos):
+    """Find moves even when repository search still returns the previous name."""
+    fields = []
+    for index, repo in enumerate(repos):
+        node_id = repo.get('node_id')
+        if node_id:
+            lookup = f'node(id: {json.dumps(node_id)})'
+        else:
+            owner, name = repo['full_name'].split('/')
+            lookup = (f'repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}, '
+                      'followRenames: true)')
+        fields.append(f'r{index}: {lookup} {{ ... on Repository {{ id nameWithOwner }} }}')
+
+    result = repository_query(fields)
+    try:
+        payload = json.loads(result.stdout)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f'GitHub repository lookup failed: {result.stderr.strip()}') from error
+    data = payload.get('data') or {}
+    errors = payload.get('errors', [])
+    missing = set()
+    for error in errors:
+        path = error.get('path', [])
+        if error.get('type') != 'NOT_FOUND' or len(path) != 1 or path[0] not in data or data[path[0]] is not None:
+            raise RuntimeError(f'GitHub repository lookup failed: {error}')
+        missing.add(path[0])
+    expected = {f'r{index}' for index in range(len(repos))}
+    if set(data) != expected or (result.returncode and not missing):
+        raise RuntimeError(f'GitHub repository lookup incomplete: {result.stderr.strip()}')
+
+    moves = []
+    for index, repo in enumerate(repos):
+        key = f'r{index}'
+        if key in missing:
+            continue
+        found = data[key]
+        if not found or (repo.get('node_id') and found['id'] != repo['node_id']):
+            raise RuntimeError(f'GitHub repository lookup returned an unexpected identity for {repo["full_name"]}: {found}')
+        canonical = found['nameWithOwner']
+        if canonical != repo['full_name']:
+            moves.append((repo['full_name'], canonical, found['id']))
+    return moves
+
+
+def refresh_names(candidates, catalog):
+    moves = []
+    for offset in range(0, len(candidates), LOOKUP_BATCH):
+        batch = candidates[offset:offset + LOOKUP_BATCH]
+        moves.extend(canonical_names(batch))
+        if (offset // LOOKUP_BATCH + 1) % 25 == 0:
+            print(f'checked {offset + len(batch)}/{len(candidates)} repository names', flush=True)
+    return apply_moves(catalog, moves)
+
+
+def apply_moves(catalog, moves):
+    by_name = {repo['full_name']: repo for repo in catalog}
+    updates = {}
+    confirmed = []
+    for old, canonical, node_id in moves:
+        repo = gh_json(f'repos/{quote(canonical)}')
+        new = repo['full_name']
+        if new != canonical or repo['node_id'] != node_id:
+            raise RuntimeError(f'GitHub repository {canonical} ({node_id}) changed during lookup: '
+                               f'{new} ({repo["node_id"]})')
+        if by_name.get(old, {}).get('node_id') in (None, node_id):
+            by_name.pop(old, None)
+        if (repo.get('private') or repo.get('archived') or repo.get('fork')
+                or 'dsh-plugin' not in repo['topics']):
+            print(f'left catalog after rename: {old} -> {new}', flush=True)
+            continue
+        updates[new] = catalog_entry(repo)
+        confirmed.append((old, new))
+        print(f'renamed: {old} -> {new}', flush=True)
+    by_name.update(updates)
+    return sorted(by_name.values(), key=lambda repo: -repo['stars']), confirmed
 
 
 def fetch_all(q, seen, out):
@@ -59,19 +161,7 @@ def fetch_all(q, seen, out):
             if r['full_name'] in seen or r.get('fork') or r.get('archived'):
                 continue
             seen.add(r['full_name'])
-            out.append({
-                'full_name': r['full_name'],
-                # The one identifier that survives account and repository
-                # renames; full_name does not. This is what lets the next run
-                # tell a rename apart from a delete-plus-new-repo and keep the
-                # old card path alive as an alias (issue #17).
-                'node_id': r.get('node_id'),
-                'stars': r['stargazers_count'],
-                'description': (r.get('description') or '')[:200],
-                'size_kb': r.get('size', 0),
-                'pushed_at': r.get('pushed_at'),
-                'default_branch': r.get('default_branch'),
-            })
+            out.append(catalog_entry(r))
         if len(items) < 100:
             return
 
@@ -125,22 +215,22 @@ def main(limit=None, mode='all'):
     # it is what records renames while they are still fresh.
     try:
         previous = json.loads(OUT.read_text())
-    except Exception:
+    except FileNotFoundError:
         previous = []
+    moves = []
     if mode == 'delta':
         # A repo that merely changed name without pushing is invisible here;
         # the weekly full sweep picks those renames up. The catalog is re-read
         # (rather than reusing `previous`) because merge() mutates its entries
         # in place, and `previous` must stay the untouched pre-merge view for
         # the node-id rename diff below.
-        try:
-            catalog = json.loads(OUT.read_text())
-        except Exception:
-            catalog = []
+        catalog = [repo.copy() for repo in previous]
         updates = []
         walk(TOPIC, today - datetime.timedelta(days=2), today, set(), updates, field='pushed')
         out = merge(catalog, updates)
         print(f'delta: {len(updates)} pushed repo(s) merged into {len(out)}')
+    elif mode == 'renames':
+        out, moves = refresh_names(previous, previous)
     else:
         seen, out = set(), []
         for bucket in STAR_BUCKETS:
@@ -152,15 +242,19 @@ def main(limit=None, mode='all'):
             else:
                 walk(base, EPOCH, today, seen, out)
             print(f'stars:{bucket:8} reported={total:5} collected={len(out) - before:5} running={len(out)}')
-        out.sort(key=lambda r: -r['stars'])
+        # Search may omit a quiet rename, or show both paths while it catches up.
+        out, moves = refresh_names(previous, out)
     if limit:
         out = out[:limit]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    previous_aliases = aliases.load()
-    added = aliases.update(out, previous)
-    if len(added) > len(previous_aliases):
-        print(f'aliased {len(added) - len(previous_aliases)} renamed repos -> {ALIASES}')
+    added = aliases.load()
+    previous_count = len(added)
+    aliases.update(out, previous, added)
+    for old, new in moves:
+        aliases.record(added, old.replace('/', '__'), new.replace('/', '__'))
+    if len(added) > previous_count:
+        print(f'aliased {len(added) - previous_count} renamed repos -> {ALIASES}')
     ALIASES.parent.mkdir(parents=True, exist_ok=True)
     ALIASES.write_text(json.dumps(added, ensure_ascii=False, indent=1, sort_keys=True))
     print(f'discovered {len(out)} repos ({mode}) -> {OUT}')
@@ -169,7 +263,7 @@ def main(limit=None, mode='all'):
 if __name__ == '__main__':
     args = list(sys.argv[1:])
     mode = 'all'
-    if args and args[0] in ('all', 'delta'):
+    if args and args[0] in ('all', 'delta', 'renames'):
         mode = args.pop(0)
     limit = int(args[0]) if args and args[0] != 'all' else None
     main(limit, mode)

@@ -102,6 +102,18 @@ class RegistryBuildTests(unittest.TestCase):
             self.build(data)
         self.assertEqual((self.docs / 'registry.html').read_bytes(), before)
 
+    def test_rename_expires_search_and_detail_assets_with_the_old_name(self):
+        data = dataset()
+        before = self.build(data)
+        old_repo = data['plugins'][0]['repo']
+        data['plugins'][0]['repo'] = 'new-owner/plugin-0'
+        after = self.build(data)
+        self.assertFalse((self.docs / before['index']).exists())
+        self.assertFalse((self.docs / before['indexes'][0]).exists())
+        self.assertFalse((self.docs / before['details'][render_registry.bucket(old_repo)]).exists())
+        self.assertTrue((self.docs / after['index']).exists())
+        self.assertEqual(after, self.build(data))
+
     def test_missing_bootstrap_marker_fails_explicitly(self):
         (self.docs / 'registry.html').write_text('<html></html>')
         with self.assertRaisesRegex(ValueError, 'marker'):

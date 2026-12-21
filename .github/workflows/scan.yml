@@ -57,13 +57,14 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.discovery != 'skip'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          XRAY_SCHEDULE: ${{ github.event.schedule }}
         run: |
           mode="${{ inputs.discovery }}"
           if [ -z "$mode" ]; then
             # Search API answers 30 requests/minute, so full enumeration is
-            # inherently sleep-paced; GITHUB_EVENT_SCHEDULE carries the cron
-            # that fired and Sunday's is the one allowed to pay for it.
-            if [ "$GITHUB_EVENT_SCHEDULE" = "0 2 * * 0" ]; then mode=full; else mode=delta; fi
+            # inherently sleep-paced; Sunday's cron is the only scheduled
+            # run that enumerates the whole topic and checks canonical names.
+            if [ "$XRAY_SCHEDULE" = "0 2 * * 0" ]; then mode=full; else mode=delta; fi
           fi
           if [ "$mode" = "delta" ]; then
             python scanner/discover.py delta

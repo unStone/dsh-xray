@@ -86,6 +86,56 @@ class WalkFieldTests(unittest.TestCase):
         self.assertEqual([r['full_name'] for r in out], ['o/a', 'o/b'])
 
 
+class CanonicalNameTests(unittest.TestCase):
+    def test_lookup_accepts_partial_not_found_and_checks_canonical_identity(self):
+        repos = [catalog_repo('R_1', 'Old/repo'), catalog_repo(None, 'Gone/repo'),
+                 catalog_repo(None, 'Legacy/repo')]
+        response = {'data': {'r0': {'id': 'R_1', 'nameWithOwner': 'New/repo'},
+                             'r1': None, 'r2': {'id': 'R_2', 'nameWithOwner': 'New/legacy'}},
+                    'errors': [{'type': 'NOT_FOUND', 'path': ['r1']}]}
+        with patch.object(discover.subprocess, 'run') as run:
+            run.return_value.stdout = json.dumps(response)
+            run.return_value.returncode = 1
+            result = discover.canonical_names(repos)
+        self.assertEqual(result, [('Old/repo', 'New/repo', 'R_1'), ('Legacy/repo', 'New/legacy', 'R_2')])
+        self.assertIn('node(id: "R_1")', run.call_args.args[0][-1])
+        self.assertIn('followRenames: true', run.call_args.args[0][-1])
+
+    def test_lookup_fails_on_non_missing_api_error(self):
+        with patch.object(discover.subprocess, 'run') as run:
+            run.return_value.stdout = json.dumps({'data': {'r0': None},
+                                                   'errors': [{'type': 'FORBIDDEN', 'path': ['r0']}]})
+            with self.assertRaisesRegex(RuntimeError, 'FORBIDDEN'):
+                discover.canonical_names([catalog_repo(None, 'Old/repo')])
+
+    def test_refresh_deduplicates_legacy_and_current_entries(self):
+        previous = [catalog_repo(None, 'Old/repo'), catalog_repo('R_1', 'New/repo')]
+        current = [catalog_repo('R_1', 'New/repo'), catalog_repo(None, 'Old/repo')]
+        with patch.object(discover, 'canonical_names', return_value=[('Old/repo', 'New/repo', 'R_1')]), \
+                patch.object(discover, 'gh_json') as gh:
+            gh.return_value = api_repo('R_1', 'New/repo', stars=5) | {'topics': ['dsh-plugin']}
+            refreshed, moves = discover.refresh_names(previous, current)
+        self.assertEqual(refreshed, [catalog_repo('R_1', 'New/repo', stars=5)])
+        self.assertEqual(moves, [('Old/repo', 'New/repo')])
+
+    def test_full_refresh_keeps_a_quiet_rename_missing_from_search(self):
+        previous = [catalog_repo('R_1', 'Old/repo')]
+        with patch.object(discover, 'canonical_names', return_value=[('Old/repo', 'New/repo', 'R_1')]), \
+                patch.object(discover, 'gh_json') as gh:
+            gh.return_value = api_repo('R_1', 'New/repo') | {'topics': ['dsh-plugin']}
+            refreshed, moves = discover.refresh_names(previous, [])
+        self.assertEqual(refreshed, [catalog_repo('R_1', 'New/repo')])
+        self.assertEqual(moves, [('Old/repo', 'New/repo')])
+
+    def test_rename_that_left_the_topic_removes_only_the_stale_name(self):
+        unrelated = catalog_repo('R_2', 'Other/retained')
+        current = [catalog_repo('R_1', 'Old/repo'), unrelated]
+        with patch.object(discover, 'gh_json', return_value=api_repo('R_1', 'New/repo') | {'topics': []}):
+            refreshed, moves = discover.apply_moves(current, [('Old/repo', 'New/repo', 'R_1')])
+        self.assertEqual(refreshed, [unrelated])
+        self.assertEqual(moves, [])
+
+
 class DeltaModeTests(unittest.TestCase):
     def setUp(self):
         intermediate = pathlib.Path(__file__).resolve().parent.parent / 'tmp'

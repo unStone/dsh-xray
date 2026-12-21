@@ -288,10 +288,12 @@ def write_alias_pages(alias_map, keep, out_dir):
 
 
 def sweep_stale(keep, alias_map, out_dir):
-    """Delete cards for repos that left the topic, sparing rename aliases."""
+    """Delete cards for repos that left the topic, sparing live rename aliases."""
+    redirects = {f'{old}.html' for old in alias_map
+                 if f'{aliases.resolve(alias_map, old)}.html' in keep}
     removed = []
     for stale in out_dir.glob('*.html'):
-        if stale.name not in keep and stale.stem not in alias_map:
+        if stale.name not in keep and stale.name not in redirects:
             stale.unlink()
             removed.append(stale.name)
     return removed
@@ -403,7 +405,7 @@ def write_collections(plugins, out_dir):
     return [s for s, _, _, _ in COLLECTIONS]
 
 
-def diff_against(plugins, previous):
+def diff_against(plugins, previous, alias_map=None):
     """What changed since the last published scan.
 
     A registry you check once is a directory; a registry that tells you what
@@ -411,9 +413,16 @@ def diff_against(plugins, previous):
     installed is the case that actually matters.
     """
     before = {p['repo']: p for p in previous}
+    alias_map = alias_map or {}
+    current_slugs = {p['repo'].replace('/', '__') for p in plugins}
+    moved = {}
+    for p in previous:
+        slug = p['repo'].replace('/', '__')
+        if slug in alias_map and slug not in current_slugs:
+            moved[aliases.resolve(alias_map, slug)] = p
     added, changed = [], []
     for p in plugins:
-        old = before.get(p['repo'])
+        old = before.get(p['repo']) or moved.get(p['repo'].replace('/', '__'))
         if old is None:
             if p['level'] >= 0:
                 added.append(p)
@@ -432,11 +441,11 @@ def diff_against(plugins, previous):
     return added, changed
 
 
-def write_feed(plugins, path, today, previous=None):
+def write_feed(plugins, path, today, previous=None, alias_map=None):
     """Atom feed: newly scanned plugins, and capability changes on existing ones."""
     entries = ''
     if previous:
-        added, changed = diff_against(plugins, previous)
+        added, changed = diff_against(plugins, previous, alias_map)
         if changed:
             rows = ''.join(
                 f'&lt;li&gt;{esc(p["repo"])}: '
@@ -544,7 +553,7 @@ def main():
     coll_dir = DOCS / 'c'
     coll_dir.mkdir(parents=True, exist_ok=True)
     collections = write_collections(plugins, coll_dir)
-    write_feed(plugins, DOCS / 'feed.xml', today, previous)
+    write_feed(plugins, DOCS / 'feed.xml', today, previous, alias_map)
     write_llms_txt(DOCS / 'llms.txt', plugins, collections, today)
 
     # A sitemap index with per-section children: 7k URLs in one file is past the

@@ -18,6 +18,8 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ALIASES = ROOT / 'data' / 'aliases.json'
+# The author requested removal of this URL in issue #18.
+RETIRED_SLUGS = {'edsml-jz2321__QuoteMem'}
 
 
 def load(path=None):
@@ -45,6 +47,16 @@ def detect(repos, previous):
             yield old.replace('/', '__'), r['full_name'].replace('/', '__')
 
 
+def record(aliases, old_slug, new_slug):
+    if old_slug in RETIRED_SLUGS:
+        aliases.pop(old_slug, None)
+        return
+    if old_slug != new_slug:
+        # A name can become current again after having been an alias.
+        aliases.pop(new_slug, None)
+        aliases[old_slug] = new_slug
+
+
 def update(repos, previous, aliases=None):
     """Fold this run's renames into the map, preserving earlier entries.
 
@@ -53,7 +65,5 @@ def update(repos, previous, aliases=None):
     """
     aliases = load() if aliases is None else aliases
     for old_slug, new_slug in detect(repos, previous):
-        target = resolve(aliases, new_slug)
-        if old_slug != target and aliases.get(old_slug) != target:
-            aliases[old_slug] = target
+        record(aliases, old_slug, new_slug)
     return aliases

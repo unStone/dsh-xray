@@ -108,6 +108,21 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(deferred['collect'])
         self.assertEqual(deferred['refresh_status'], 'deferred')
 
+    def test_cold_cache_prioritizes_a_move_over_an_unrelated_refresh(self):
+        repos = [{'full_name': 'owner/popular', 'stars': 40, 'description': '', 'pushed_at': 'same'},
+                 {'full_name': 'new/plugin', 'stars': 1, 'description': '', 'pushed_at': 'same'}]
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+        published = {'repo': 'old/plugin', 'first_seen': '2026-01-01', 'status': 'ok'}
+        (self.root / 'docs/data.json').write_text(json.dumps({'plugins': [published]}))
+        source = archive_input.ScanInput({'package.json': '{"name":"p"}'}, [], [])
+        with patch.object(pipeline.aliases, 'load', return_value={'old__plugin': 'new__plugin'}), \
+                patch.object(pipeline, 'fetch_files', return_value=source) as download:
+            pipeline.main(workers=1, budget=1)
+        self.assertEqual(download.call_args.args[0], 'new/plugin')
+        card = json.loads((self.root / 'docs/data.json').read_text())['plugins'][0]
+        self.assertEqual(card['repo'], 'new/plugin')
+        self.assertEqual(card['first_seen'], '2026-01-01')
+
     def test_environment_failure_is_not_written_as_a_successful_card(self):
         (self.root / 'data/scans').mkdir()
         repo = {'full_name': 'owner/plugin', 'stars': 1, 'description': '', 'pushed_at': 'same'}

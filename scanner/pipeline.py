@@ -80,18 +80,14 @@ def write_badge(card, alias_sources=None):
         (DOCS / 'badge' / f'{s}.json').write_text(body)
 
 
-def first_seen(slug, alias_map):
+def first_seen(slug, old_slugs, published):
     """The card's original first_seen, falling back across renames.
 
     The cache is keyed by slug, so after a rename the new card would otherwise
     carry the rename date and the feed would re-announce the plugin as new.
     """
-    card = load_cached(slug)
-    if card and card.get('first_seen'):
-        return card['first_seen']
-    for old_slug in alias_map:
-        if old_slug != slug and aliases.resolve(alias_map, old_slug) == slug:
-            card = load_cached(old_slug)
+    for candidate in [slug, *old_slugs]:
+        for card in (load_cached(candidate), published.get(candidate)):
             if card and card.get('first_seen'):
                 return card['first_seen']
     return None
@@ -150,21 +146,25 @@ def main(limit=None, workers=8, budget=None):
         else:
             todo.append(r)
 
+    published = {}
+    prev = DOCS / 'data.json'
+    if prev.exists() and (badge_aliases or (budget and len(todo) > budget)):
+        published = {p['repo'].replace('/', '__'): p for p in json.loads(prev.read_text())['plugins']}
+
     dropped = 0
     if budget and len(todo) > budget:
         dropped = len(todo) - budget
-        todo.sort(key=lambda r: -r['stars'])
+        # Give a moved card priority while the previous snapshot still has its
+        # old slug. Otherwise a cold cache can make the old URL lose its card
+        # before the new URL has been scanned.
+        moved = {target for target, sources in badge_aliases.items()
+                 if any(source in published for source in sources)}
+        todo.sort(key=lambda r: (r['full_name'].replace('/', '__') not in moved, -r['stars']))
         # Anything deferred keeps whatever we last published, so a cold cache or a
         # tight budget delays a refresh instead of deleting the plugin's page.
-        published = {}
-        prev = DOCS / 'data.json'
-        if prev.exists():
-            try:
-                published = {p['repo']: p for p in json.loads(prev.read_text())['plugins']}
-            except Exception:
-                published = {}
         for r in todo[budget:]:
-            stale = load_cached(r['full_name'].replace('/', '__')) or published.get(r['full_name'])
+            slug = r['full_name'].replace('/', '__')
+            stale = load_cached(slug) or published.get(slug)
             if stale:
                 if (stale.get('status') == 'ok' and stale.get('collect') == scan_core.COLLECT_VERSION
                         and 'behaviors' in stale):
@@ -176,8 +176,11 @@ def main(limit=None, workers=8, budget=None):
           + (f', {dropped} deferred to a later run (budget {budget})' if dropped else ''))
 
     with cf.ThreadPoolExecutor(workers) as pool:
-        futures = {pool.submit(scan_repo, r, first_seen(r['full_name'].replace('/', '__'),
-                                                        alias_map)): r for r in todo}
+        futures = {}
+        for repo in todo:
+            slug = repo['full_name'].replace('/', '__')
+            seen_at = first_seen(slug, badge_aliases.get(slug, []), published)
+            futures[pool.submit(scan_repo, repo, seen_at)] = repo
         for i, fut in enumerate(cf.as_completed(futures), 1):
             try:
                 results.append(fut.result())

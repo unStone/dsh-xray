@@ -31,8 +31,8 @@ def build(docs=DOCS):
     plugins = data['plugins']
     if data['total'] != len(plugins):
         raise ValueError(f"Snapshot total {data['total']} does not match {len(plugins)} cards")
-    names = [p['repo'] for p in plugins]
-    if len(set(names)) != len(names):
+    repo_names = {p['repo'] for p in plugins}
+    if len(repo_names) != len(plugins):
         raise ValueError('Snapshot contains duplicate repository names')
     page = (docs / 'registry.html').read_text()
     if page.count(START) != 1 or page.count(END) != 1 or page.index(START) >= page.index(END):
@@ -71,6 +71,10 @@ def build(docs=DOCS):
                 'details': {key: write_asset(f'detail-{key}', value) for key, value in shards.items()}}
     # Repeated builds keep the same previous generation, rather than expiring it.
     previous = old.get('previous') if old.get('current') == manifest else old.get('current')
+    if previous and any(row['repo'] not in repo_names
+                        for row in json.loads((docs / previous['index']).read_text())):
+        # An old search index would continue advertising removed card URLs.
+        previous = None
     bootstrap = encoded({**manifest, 'page_size': PAGE_SIZE, 'initial': index[:PAGE_SIZE]})
     bootstrap = bootstrap.replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
     script = (f'<script src="{manifest["i18n"]}"></script>\n'

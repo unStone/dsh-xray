@@ -3,29 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fei2411/DS-Bot — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Fei2411/DS-Bot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
-<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Fei2411__DS-Bot.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Fei2411/DS-Bot — dsh plugin capability card">
-<meta property="og:description" content="Fei2411/DS-Bot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
-<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Fei2411__DS-Bot.html">
-<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
-<meta name="twitter:card" content="summary_large_image">
+<title>Fei2411/DS-Bot has moved · dsh-xray</title>
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Fei-Craft__DS-Bot.html">
+<meta http-equiv="refresh" content="0; url=https://unstone.github.io/dsh-xray/p/Fei-Craft__DS-Bot.html">
+<meta name="robots" content="noarchive">
 <link rel="stylesheet" href="../style.css">
-<style>
-.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
-.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
-.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
-main { max-width:760px; }
-main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
-main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
-main th { background:var(--chip-bg); }
-main h2 { font-size:16px; margin:26px 0 6px; }
-.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
-.lede { color:var(--muted); margin:8px 0 4px; }
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DS-Bot", "identifier": "Fei2411/DS-Bot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Fei2411/DS-Bot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/Fei2411/DS-Bot", "url": "https://unstone.github.io/dsh-xray/p/Fei2411__DS-Bot.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -33,41 +15,17 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <a class="brand" href="../">dsh-<span>xray</span></a>
   <div class="links">
     <a href="../registry.html">Registry</a>
-    <a href="../report.html">Report</a>
-    <a href="../levels.html">Levels</a>
-    <a href="../guide/plugins.html">How it works</a>
-    <a href="../guide/changelog.html">Changelog</a>
     <a href="https://github.com/unStone/dsh-xray">GitHub</a>
   </div>
 </nav>
 <main>
-  <div class="plugin-head">
-    <h1>Fei2411/DS-Bot</h1>
-    <span class="lvl-pill">C3</span>
-  </div>
-  <p class="lede">A team of long-lived bots for DeepSeek Harness, with main bots, bot-to-bot messages and group chats.</p>
-  <p class="lede">★ 6.5k ·
-     <a href="https://github.com/Fei2411/DS-Bot" rel="nofollow ugc">Fei2411/DS-Bot source on GitHub</a>
-     · <a href="../registry.html#Fei2411__DS-Bot">this plugin in the registry</a></p>
-  <p>Fei2411/DS-Bot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
-  
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer, system-prompt/assemble, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×67 in authored code, e.g. docker/dev-supervisor.mjs:19, docker/dev-supervisor.mjs:48</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×7 in authored code, e.g. app/scripts/check-packed.mjs:552, app/scripts/icon.mjs:115</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×24 in authored code, e.g. app/scripts/check-packed.mjs:295, app/scripts/check-packed.mjs:298</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>BENCH_API_KEY, COOKIE_PORT, DS_BOT_GITHUB_OAUTH_CLIENT_ID, DS_BOT_GOOGLE_OAUTH_CLIENT_ID, DS_BOT_GOOGLE_OAUTH_CLIENT_SECRET, LEARN_EVAL_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>35 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>ds-bot/src/host/browser.js:257</code> tool factory</li><li><code>ds-bot/src/host/computer/index.js:940</code> tool factory</li><li><code>ds-bot/src/host/connectors/index.js:494</code> tool factory</li><li><code>ds-bot/src/host/connectors/index.js:515</code> tool factory</li><li><code>ds-bot/src/host/connectors/mail/index.js:149</code> tool factory</li><li><code>ds-bot/src/host/connectors/mail/index.js:168</code> tool factory</li><li><code>ds-bot/src/host/connectors/mail/index.js:209</code> tool factory</li><li><code>ds-bot/src/host/connectors/mail/index.js:225</code> tool factory</li><li><code>ds-bot/src/host/connectors/mail/index.js:296</code> tool factory</li><li><code>ds-bot/src/host/goals.js:672</code> tool factory</li><li><code>ds-bot/src/host/groups.js:959</code> tool factory</li><li><code>ds-bot/src/host/groups.js:1142</code> tool factory</li><li><code>ds-bot/src/host/groups.js:1197</code> tool factory</li><li><code>ds-bot/src/host/local-agents/index.js:175</code> tool factory</li><li><code>ds-bot/src/host/memory.js:1065</code> tool factory</li><li><code>ds-bot/src/host/memory.js:1104</code> tool factory</li><li><code>ds-bot/src/host/memory.js:1141</code> tool factory</li><li><code>ds-bot/src/host/secrets.js:422</code> tool factory</li><li><code>ds-bot/src/host/secrets.js:471</code> tool factory</li><li><code>ds-bot/src/host/tools.js:79</code> tool factory</li><li><code>ds-bot/src/host/tools.js:166</code> tool factory</li><li><code>ds-bot/src/host/tools.js:297</code> tool factory</li><li><code>ds-bot/src/host/tools.js:324</code> tool factory</li><li><code>ds-bot/src/host/tools.js:362</code> tool factory</li><li><code>ds-bot/src/host/tools.js:452</code> tool factory</li><li><code>ds-bot/src/host/tools.js:495</code> tool factory</li><li><code>ds-bot/src/host/tools.js:525</code> tool factory</li><li><code>ds-bot/src/host/tools.js:589</code> tool factory</li><li><code>ds-bot/src/host/tools.js:606</code> tool factory</li><li><code>ds-bot/src/host/tools.js:669</code> tool factory</li><li><code>ds-bot/src/host/tools.js:728</code> tool factory</li><li><code>ds-bot/src/host/tools.js:1136</code> tool factory</li><li><code>ds-bot/src/host/tools.js:1160</code> tool factory</li><li><code>ds-bot/src/host/tools.js:1190</code> tool factory</li><li><code>ds-bot/src/host/tools.js:1206</code> tool factory</li><li><code>ds-bot/src/host/browser/mount.js:124</code> Cannot establish the tools service binding</li><li><code>ds-bot/src/host/computer/index.js:260</code> Cannot establish the tools service binding</li><li><code>ds-bot/src/host/steer.js:136</code> Cannot establish the tools service binding</li><li><code>ds-bot/src/host/tools.js:837</code> Cannot establish the tools service binding</li><li><code>ds-bot/src/host/tools.js:871</code> Cannot establish the tools service binding</li><li><code>ds-bot/src/host/tools.js:929</code> Cannot establish the tools service binding</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
-  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>layout</span> <span>llm</span> <span>sessionController</span> <span>sessionTitle</span> <span>sessions</span> <span>skills</span> <span>slots</span> <span>systemPrompt</span> <span>theme</span> <span>tools</span> <span>uiConversation</span> <span>uiWorkspace</span> <span>web</span> <span>webServer</span> <span>workspaceRegistry</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/assistant-stream</span> <span>agent/created</span> <span>agent/disposed</span> <span>agent/inbox/discarded</span> <span>agent/pre-step</span> <span>agent/request-error</span> <span>agent/status</span> <span>approval/request</span> <span>llm/stream</span> <span>session/event</span> <span>subagent/end</span> <span>subagent/start</span> <span>system-prompt/assemble</span> <span>tools/change</span> <span>tools/execute</span> <span>tools/pre-execute</span> <span>tools/result</span> <span>user-questions/request</span> <span>workspace/session-activity</span> <span>workspace/session-stop</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>schemas.openxmlformats.org</span> <span>api.github.com</span> <span>arxiv.org</span> <span>api.deepseek.com</span> <span>schemas.microsoft.com</span> <span>opencode.ai</span> <span>token-plan.ap-southeast-1.maas.aliyuncs.com</span> <span>www.bing.com</span> <span>t.me</span> <span>open.feishu.cn</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DS_BOT_HOME</span> <span>APPDATA</span> <span>DS_BOT_APP</span> <span>LOCALAPPDATA</span> <span>DS_BOT_SHELL_DATA</span> <span>CHROME_BIN</span> <span>SHOT_DISPLAY</span> <span>DS_BOT_RUNTIME_CACHE</span> <span>DS_BOT_WORKSPACE</span> <span>BENCH_MODEL</span></p>
-  <h2>How to read this</h2>
-  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
-  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
-  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
-  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
-  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
-  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
-  flag cites the file and line it came from.</p>
+  <h1>Fei2411/DS-Bot has moved</h1>
+  <p class="lede">The repository or its owner was renamed. Its capability card now lives at
+     <a href="https://unstone.github.io/dsh-xray/p/Fei-Craft__DS-Bot.html">Fei-Craft/DS-Bot</a>.</p>
+  <p>You should be redirected automatically; if nothing happens, follow the link above.</p>
 </main>
 <footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
 </div>
+<script>location.replace("https://unstone.github.io/dsh-xray/p/Fei-Craft__DS-Bot.html");</script>
 </body>
 </html>

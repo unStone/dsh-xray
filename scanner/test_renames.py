@@ -45,6 +45,17 @@ class AliasMapTests(unittest.TestCase):
     def test_pathological_cycle_does_not_loop(self):
         self.assertEqual(aliases.resolve({'A__x': 'B__x', 'B__x': 'A__x'}, 'A__x'), 'A__x')
 
+    def test_repository_can_move_back_to_its_old_name(self):
+        previous = catalog(('R_1', 'B/repo'))
+        current = catalog(('R_1', 'A/repo'))
+        self.assertEqual(aliases.update(current, previous, {'A__repo': 'B__repo'}),
+                         {'B__repo': 'A__repo'})
+
+    def test_retired_quotemem_path_does_not_get_a_redirect(self):
+        previous = catalog(('R_1', 'edsml-jz2321/QuoteMem'))
+        current = catalog(('R_1', 'QuoteMem/QuoteMem'))
+        self.assertEqual(aliases.update(current, previous, {}), {})
+
     def test_detect_ignores_entries_without_node_id(self):
         # Catalogs written before node_id was recorded cannot prove a rename.
         previous = [{'full_name': 'Old/repo'}]
@@ -104,9 +115,17 @@ class AliasPageTests(unittest.TestCase):
         keep = self.kept('New__repo')
         (self.out / 'Old__repo.html').write_text('stale card')
         (self.out / 'Gone__repo.html').write_text('left the topic')
-        removed = render_pages.sweep_stale(keep, {'Old__repo': 'New__repo'}, self.out)
-        self.assertEqual(removed, ['Gone__repo.html'])
+        (self.out / 'Gone__redirect.html').write_text('redirect to a removed card')
+        removed = render_pages.sweep_stale(keep, {'Old__repo': 'New__repo',
+                                                 'Gone__redirect': 'Gone__repo'}, self.out)
+        self.assertEqual(sorted(removed), ['Gone__redirect.html', 'Gone__repo.html'])
         self.assertEqual((self.out / 'Old__repo.html').read_text(), 'stale card')
+
+    def test_feed_compares_renamed_card_with_its_previous_capabilities(self):
+        old = {'repo': 'Old/repo', 'level': 1, 'stars': 2, 'flags': []}
+        new = dict(old, repo='New/repo', level=2)
+        self.assertEqual(render_pages.diff_against([new], [old], {'Old__repo': 'New__repo'}),
+                         ([], [(new, 1)]))
 
 
 if __name__ == '__main__':

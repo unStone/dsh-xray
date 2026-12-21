@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPYfighting/dsh-science-plugin — capability card (C3) · dsh-xray</title>
+<meta name="description" content="SPYfighting/dsh-science-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, command execution in build output only.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/SPYfighting__dsh-science-plugin.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SPYfighting/dsh-science-plugin — dsh plugin capability card">
+<meta property="og:description" content="SPYfighting/dsh-science-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, command execution in build output only.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/SPYfighting__dsh-science-plugin.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-science-plugin", "identifier": "SPYfighting/dsh-science-plugin", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "SPYfighting/dsh-science-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, command execution in build output only.", "codeRepository": "https://github.com/SPYfighting/dsh-science-plugin", "url": "https://unstone.github.io/dsh-xray/p/SPYfighting__dsh-science-plugin.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>SPYfighting/dsh-science-plugin</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">🧪 Science team workbench for DeepSeek Harness — 9-role research agents, paper-blueprint workflow, task-flow DAG, DB/SSH/figures toolchains</p>
+  <p class="lede">★ 0 ·
+     <a href="https://github.com/SPYfighting/dsh-science-plugin" rel="nofollow ugc">SPYfighting/dsh-science-plugin source on GitHub</a>
+     · <a href="../registry.html#SPYfighting__dsh-science-plugin">this plugin in the registry</a></p>
+  <p>SPYfighting/dsh-science-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, command execution in build output only.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×4 in build output only, e.g. lib/skillmenu.js:19, lib/ssh.js:604</td></tr><tr><td>eval in build output only</td><td><code>eval_bundled</code></td><td>×1 in build output only, e.g. lib/vendor/ssh2.bundle.cjs:12978</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×8 in build output only, e.g. lib/ssh.js:67, lib/vendor/ssh2.bundle.cjs:5034</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>SSH_AUTH_SOCK</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>51 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/blueprint.js:830</code> tools.register</li><li><code>lib/blueprint.js:900</code> tools.register</li><li><code>lib/blueprint.js:933</code> tools.register</li><li><code>lib/blueprint.js:993</code> tools.register</li><li><code>lib/blueprint.js:1027</code> tools.register</li><li><code>lib/blueprint.js:1048</code> tools.register</li><li><code>lib/blueprint.js:1070</code> tools.register</li><li><code>lib/blueprint.js:1118</code> tools.register</li><li><code>lib/blueprint.js:1133</code> tools.register</li><li><code>lib/blueprint.js:1151</code> tools.register</li><li><code>lib/blueprint.js:1221</code> tools.register</li><li><code>lib/blueprint.js:1246</code> tools.register</li><li><code>lib/blueprint.js:1267</code> tools.register</li><li><code>lib/blueprint.js:1300</code> tools.register</li><li><code>lib/blueprint.js:1339</code> tools.register</li><li><code>lib/blueprint.js:1354</code> tools.register</li><li><code>lib/blueprint.js:1369</code> tools.register</li><li><code>lib/blueprint.js:1389</code> tools.register</li><li><code>lib/blueprint.js:1422</code> tools.register</li><li><code>lib/blueprint.js:1498</code> tools.register</li><li><code>lib/db.js:201</code> tools.register</li><li><code>lib/db.js:296</code> tools.register</li><li><code>lib/db.js:330</code> tools.register</li><li><code>lib/db.js:349</code> tools.register</li><li><code>lib/figures.js:411</code> tools.register</li><li><code>lib/figures.js:457</code> tools.register</li><li><code>lib/figures.js:634</code> tools.register</li><li><code>lib/figures.js:696</code> tools.register</li><li><code>lib/index.js:131</code> tools.register</li><li><code>lib/lit.js:73</code> tools.register</li><li><code>lib/skillmenu.js:899</code> tools.register</li><li><code>lib/skillmenu.js:947</code> tools.register</li><li><code>lib/skillmenu.js:975</code> tools.register</li><li><code>lib/skillmenu.js:991</code> tools.register</li><li><code>lib/ssh.js:257</code> tools.register</li><li><code>lib/ssh.js:329</code> tools.register</li><li><code>lib/ssh.js:361</code> tools.register</li><li><code>lib/ssh.js:390</code> tools.register</li><li><code>lib/ssh.js:498</code> tools.register</li><li><code>lib/ssh.js:535</code> tools.register</li><li><code>lib/ssh.js:564</code> tools.register</li><li><code>lib/ssh.js:642</code> tools.register</li><li><code>lib/ssh.js:661</code> tools.register</li><li><code>lib/team.js:583</code> tools.register</li><li><code>lib/team.js:602</code> tools.register</li><li><code>lib/team.js:633</code> tools.register</li><li><code>lib/team.js:727</code> tools.register</li><li><code>lib/team.js:774</code> tools.register</li><li><code>lib/team.js:852</code> tools.register</li><li><code>lib/team.js:910</code> tools.register</li><li><code>lib/team.js:951</code> tools.register</li><li><code>lib/action-cards.js:175</code> Cannot establish the tools service binding</li><li><code>lib/httpdata-auth.js:69</code> Cannot establish the tools service binding</li><li><code>lib/httpdata.js:536</code> Cannot establish the tools service binding</li><li><code>lib/httpdata.js:590</code> Cannot establish the tools service binding</li><li><code>lib/httpdata.js:673</code> Cannot establish the tools service binding</li><li><code>lib/httpdata.js:741</code> Cannot establish the tools service binding</li><li><code>lib/httpdata.js:792</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>actionCards</span> <span>agents</span> <span>commands</span> <span>conversation</span> <span>locale</span> <span>sessionPersistence</span> <span>sessions</span> <span>skills</span> <span>subagents</span> <span>systemPrompt</span> <span>tools</span> <span>uiConversation</span> <span>workingDirectory</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/status</span> <span>approval/request</span> <span>internal/service</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>research-figure-guide.nature.com</span> <span>www.biorender.com</span> <span>api.crossref.org</span> <span>doi.org</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_SCIENCE_AUTO_APPROVE</span> <span>DSH_SCIENCE_AUTO_REVIEW</span> <span>SSH_AUTH_SOCK</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>
