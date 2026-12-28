@@ -8,16 +8,31 @@ paths alive.
 """
 import json
 import pathlib
+import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import aliases
+import discover
 import render_pages
 
 
 def catalog(*specs):
     """Entries as discover.py writes them: (node_id, full_name) pairs."""
     return [{'node_id': n, 'full_name': f} for n, f in specs]
+
+
+def full_catalog_entry(node_id, full_name, stars=1):
+    return {'node_id': node_id, 'full_name': full_name, 'stars': stars,
+            'description': 'd', 'size_kb': 1, 'pushed_at': '2026-10-01T00:00:00Z',
+            'default_branch': 'main'}
+
+
+def api_repo(node_id, full_name, stars=1, topics=('dsh-plugin',)):
+    return {'node_id': node_id, 'full_name': full_name, 'stargazers_count': stars,
+            'description': 'd', 'size': 1, 'pushed_at': '2026-10-01T00:00:00Z',
+            'default_branch': 'main', 'topics': list(topics)}
 
 
 class AliasMapTests(unittest.TestCase):
@@ -126,6 +141,132 @@ class AliasPageTests(unittest.TestCase):
         new = dict(old, repo='New/repo', level=2)
         self.assertEqual(render_pages.diff_against([new], [old], {'Old__repo': 'New__repo'}),
                          ([], [(new, 1)]))
+
+
+class DiscoveryRenameIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        discover.reset_client()
+        intermediate = pathlib.Path(__file__).resolve().parent.parent / 'tmp'
+        intermediate.mkdir(exist_ok=True)
+        self.temp = tempfile.TemporaryDirectory(dir=intermediate)
+        self.root = pathlib.Path(self.temp.name)
+        self.catalog = self.root / 'repos.json'
+        self.aliases_file = self.root / 'aliases.json'
+        self.patches = [
+            patch.object(discover, 'OUT', self.catalog),
+            patch.object(discover, 'ALIASES', self.aliases_file),
+            patch.object(aliases, 'ALIASES', self.aliases_file),
+        ]
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        discover.reset_client()
+        for item in self.patches:
+            item.stop()
+        self.temp.cleanup()
+
+    def test_all_mode_catches_quiet_renames_across_stale_search_omitted_and_legacy(self):
+        previous = [
+            full_catalog_entry('R_STALE', 'Old/stale-in-search', stars=10),
+            full_catalog_entry('R_QUIET', 'Old/quiet-missing', stars=8),
+            full_catalog_entry(None, 'Legacy/stale-in-search', stars=6),
+            full_catalog_entry(None, 'Legacy/omitted', stars=4),
+        ]
+        self.catalog.write_text(json.dumps(previous))
+
+        def fake_query(q, page=1):
+            if 'stars:10..19' in q:
+                # Search index still serves the old name for R_STALE.
+                return {'total_count': 1, 'items': [api_repo('R_STALE', 'Old/stale-in-search', stars=10)]}
+            if 'stars:6..9' in q:
+                # Search returns legacy repo under old name, now carrying node_id R_LEG1;
+                # R_QUIET and Legacy/omitted are completely absent from search.
+                return {'total_count': 1, 'items': [api_repo('R_LEG1', 'Legacy/stale-in-search', stars=6)]}
+            return {'total_count': 0, 'items': []}
+
+        def fake_gql(query_str, variables=None):
+            data = {}
+            id_lookup = {
+                'R_STALE': {'id': 'R_STALE', 'nameWithOwner': 'New/stale-in-search'},
+                'R_QUIET': {'id': 'R_QUIET', 'nameWithOwner': 'New/quiet-missing'},
+                'R_LEG1': {'id': 'R_LEG1', 'nameWithOwner': 'New/legacy-stale'},
+            }
+            for var_name, ids in (variables or {}).items():
+                alias = 'b' + var_name[len('ids'):]
+                data[alias] = [id_lookup.get(nid) for nid in ids]
+            if 'Legacy' in query_str and 'omitted' in query_str:
+                # Find the rN alias used for Legacy/omitted.
+                for alias in re.findall(r'\b(r\d+):', query_str):
+                    data[alias] = {'id': 'R_LEG2', 'nameWithOwner': 'New/legacy-omitted'}
+            return {'data': data}, 0, ''
+
+        rest_repos = {
+            'repos/New/stale-in-search': api_repo('R_STALE', 'New/stale-in-search', stars=10),
+            'repos/New/quiet-missing': api_repo('R_QUIET', 'New/quiet-missing', stars=8),
+            'repos/New/legacy-stale': api_repo('R_LEG1', 'New/legacy-stale', stars=6),
+            'repos/New/legacy-omitted': api_repo('R_LEG2', 'New/legacy-omitted', stars=4),
+        }
+
+        with patch.object(discover, 'query', fake_query), \
+                patch.object(discover, '_execute_graphql_lookup', fake_gql), \
+                patch.object(discover, 'gh_json', side_effect=lambda p, **kw: rest_repos[p]):
+            discover.main(mode='all')
+
+        result = json.loads(self.catalog.read_text())
+        self.assertEqual([r['full_name'] for r in result], [
+            'New/stale-in-search',
+            'New/quiet-missing',
+            'New/legacy-stale',
+            'New/legacy-omitted',
+        ])
+        self.assertEqual(json.loads(self.aliases_file.read_text()), {
+            'Legacy__omitted': 'New__legacy-omitted',
+            'Legacy__stale-in-search': 'New__legacy-stale',
+            'Old__quiet-missing': 'New__quiet-missing',
+            'Old__stale-in-search': 'New__stale-in-search',
+        })
+
+    def test_renames_mode_records_aliases_across_concurrent_multi_batch_lookup(self):
+        previous = [full_catalog_entry(f'R_{i}', f'org/repo{i}', stars=i) for i in range(250)]
+        self.catalog.write_text(json.dumps(previous))
+
+        def fake_gql(query_str, variables=None):
+            data = {}
+            for var_name, ids in (variables or {}).items():
+                alias = 'b' + var_name[len('ids'):]
+                nodes = []
+                for nid in ids:
+                    if nid == 'R_5':
+                        nodes.append({'id': 'R_5', 'nameWithOwner': 'moved/repo5'})
+                    elif nid == 'R_240':
+                        nodes.append({'id': 'R_240', 'nameWithOwner': 'moved/repo240'})
+                    else:
+                        idx = nid.split('_')[1]
+                        nodes.append({'id': nid, 'nameWithOwner': f'org/repo{idx}'})
+                data[alias] = nodes
+            return {'data': data}, 0, ''
+
+        rest_repos = {
+            'repos/moved/repo5': api_repo('R_5', 'moved/repo5', stars=5),
+            'repos/moved/repo240': api_repo('R_240', 'moved/repo240', stars=240),
+        }
+
+        with patch.object(discover, '_execute_graphql_lookup', fake_gql), \
+                patch.object(discover, 'gh_json', side_effect=lambda p, **kw: rest_repos[p]):
+            discover.main(mode='renames')
+
+        result = json.loads(self.catalog.read_text())
+        names = {r['full_name'] for r in result}
+        self.assertEqual(len(result), 250)
+        self.assertIn('moved/repo5', names)
+        self.assertIn('moved/repo240', names)
+        self.assertNotIn('org/repo5', names)
+        self.assertNotIn('org/repo240', names)
+        self.assertEqual(json.loads(self.aliases_file.read_text()), {
+            'org__repo5': 'moved__repo5',
+            'org__repo240': 'moved__repo240',
+        })
 
 
 if __name__ == '__main__':
