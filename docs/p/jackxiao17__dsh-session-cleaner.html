@@ -45,17 +45,17 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>jackxiao17/dsh-session-cleaner</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DSH 会话清理：把会话连子代理整棵树搬进真回收站，删除即清干净（记账/置顶/归档/投影缓存行/定时任务），恢复回侧栏原位；已在 DSH 0.2.2-rc.1 复核 | DSH session cleaner: moves a session and its whole subagent tree into a real recycle bin, clears every trace on del</p>
-  <p class="lede">★ 5+ ·
+  <p class="lede">DSH 会话清理：可恢复回收站、确认后强制删除、定时任务恢复与彻底删除。验证基线 0.3.0-rc.5；engines.dsh 仅声明下限 &gt;=0.2.2-rc.5，不设上限 | DSH session cleaner; verified at 0.3.0-rc.5; DSH range lower bound &gt;=0.2.2-rc.5, no upper bound</p>
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/jackxiao17/dsh-session-cleaner" rel="nofollow ugc">jackxiao17/dsh-session-cleaner source on GitHub</a>
      · <a href="../registry.html#jackxiao17__dsh-session-cleaner">this plugin in the registry</a></p>
   <p>jackxiao17/dsh-session-cleaner is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, uses eval in development tooling the package does not ship.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. scripts/verify.mjs:705</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×2 in development tooling the package does not ship, e.g. scripts/verify-client-behavior.mjs:42, scripts/verify.mjs:846</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>dshHomePath</span> <span>locale</span> <span>sessions</span> <span>slots</span> <span>webServer</span> <span>workspaceRegistry</span></p>
-  
+  <h2>Services it injects</h2><p class="kv"><span>agentLoop</span> <span>agents</span> <span>connection</span> <span>dshHomePath</span> <span>locale</span> <span>sessionPersistence</span> <span>sessions</span> <span>slots</span> <span>webServer</span> <span>workspaceRegistry</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/disposed</span> <span>session/disposed</span></p>
   
   
   <h2>How to read this</h2>

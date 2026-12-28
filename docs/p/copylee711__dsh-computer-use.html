@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>copylee711/dsh-computer-use — capability card (C3) · dsh-xray</title>
-<meta name="description" content="copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.">
+<meta name="description" content="copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/copylee711__dsh-computer-use.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="copylee711/dsh-computer-use — dsh plugin capability card">
-<meta property="og:description" content="copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.">
+<meta property="og:description" content="copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/copylee711__dsh-computer-use.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-computer-use", "identifier": "copylee711/dsh-computer-use", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.", "codeRepository": "https://github.com/copylee711/dsh-computer-use", "url": "https://unstone.github.io/dsh-xray/p/copylee711__dsh-computer-use.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-computer-use", "identifier": "copylee711/dsh-computer-use", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/copylee711/dsh-computer-use", "url": "https://unstone.github.io/dsh-xray/p/copylee711__dsh-computer-use.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>copylee711/dsh-computer-use</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">DeepSeek Harness 的 Windows 电脑控制插件：截图、鼠标、键盘、窗口与剪贴板工具，按应用授权，Esc 暂停。</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">DeepSeek Harness 的 Windows 电脑控制插件：可以和你在屏幕上圈画协作，也可以完全在后台干活。四档工作模式；网页走后台标签页（AI 自带浏览器或一键扩展接入你的 Chrome/Edge），桌面程序跑在隐藏后台桌面，不抢鼠标键盘和前台。UIA 语义操控、OCR、Set-of-Marks、批量宏与应用技能，密码框硬保护。</p>
+  <p class="lede">★ 50+ ·
      <a href="https://github.com/copylee711/dsh-computer-use" rel="nofollow ugc">copylee711/dsh-computer-use source on GitHub</a>
      · <a href="../registry.html#copylee711__dsh-computer-use">this plugin in the registry</a></p>
-  <p>copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.</p>
+  <p>copylee711/dsh-computer-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. scripts/uia-chromium-smoke.mjs:4, scripts/uia-chromium-smoke.mjs:21</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×7 in authored code, e.g. scripts/helper-smoke.mjs:27, scripts/native-smoke.mjs:41</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>11 static tool registration point(s).</p><ul><li><code>src/index.ts:228</code> tools.register</li><li><code>src/tools.ts:117</code> tool factory</li><li><code>src/tools.ts:142</code> tool factory</li><li><code>src/tools.ts:208</code> tool factory</li><li><code>src/tools.ts:364</code> tool factory</li><li><code>src/tools.ts:416</code> tool factory</li><li><code>src/tools.ts:447</code> tool factory</li><li><code>src/tools.ts:468</code> tool factory</li><li><code>src/tools.ts:488</code> tool factory</li><li><code>src/tools.ts:512</code> tool factory</li><li><code>src/tools.ts:549</code> tool factory</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>attachments</span> <span>remote</span> <span>slots</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/assistant-stream</span> <span>agent/disposed</span> <span>agent/status</span> <span>tools/pre-execute</span></p>
-  
-  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>windir</span> <span>LOCALAPPDATA</span> <span>DSH_HOME</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×23 in authored code, e.g. bench/agent.mjs:13, bench/agent.mjs:78</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×10 in authored code, e.g. bench/bg.mjs:131, scripts/helper-smoke.mjs:27</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×5 in authored code, e.g. bench/lab-server.mjs:52, bench/lab-server.mjs:78</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>13 static tool registration point(s).</p><ul><li><code>src/index.ts:464</code> tools.register</li><li><code>src/tools.ts:217</code> tool factory</li><li><code>src/tools.ts:265</code> tool factory</li><li><code>src/tools.ts:363</code> tool factory</li><li><code>src/tools.ts:597</code> tool factory</li><li><code>src/tools.ts:657</code> tool factory</li><li><code>src/tools.ts:822</code> tool factory</li><li><code>src/tools.ts:849</code> tool factory</li><li><code>src/tools.ts:918</code> tool factory</li><li><code>src/tools.ts:945</code> tool factory</li><li><code>src/tools.ts:976</code> tool factory</li><li><code>src/tools.ts:1044</code> tool factory</li><li><code>src/tools.ts:1104</code> tool factory</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>attachments</span> <span>commands</span> <span>llm</span> <span>remote</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/assistant-stream</span> <span>agent/created</span> <span>agent/disposed</span> <span>agent/pre-step</span> <span>agent/status</span> <span>loader/volatile-update</span> <span>tools/execute</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>registry.npmmirror.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>LOCALAPPDATA</span> <span>DSH_CU_TRACE</span> <span>ProgramFiles</span> <span>DSH_HOME</span> <span>DSH_KOFFI_PATH</span> <span>SystemRoot</span> <span>windir</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

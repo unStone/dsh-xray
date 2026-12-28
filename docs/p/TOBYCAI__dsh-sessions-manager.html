@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>TOBYCAI/dsh-sessions-manager</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DSH 会话管理插件：设置面板 + 侧栏双入口，归档 / 恢复 / 跨工作区移动 / 回收站；子代理折叠与血缘、删父会话连带子代理、空白会话识别 + 清理，按标题·ID·工作区搜索，带磁盘占用与血缘详情。已适配 DSH 0.2.1-rc.2（v4 日志，向下兼容）。Session Manager for DeepSeek Harness — archive/restore/move/trash l</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">DSH 会话管理插件：回收站、跨工作区移动、子代理血缘、空白会话清理，外带磁盘占用与详情。适配 DSH 0.4.0-rc.1，向下兼容至 0.2.0。Session lifecycle for DeepSeek Harness: trash, move, lineage. macOS / Windows / Linux.</p>
+  <p class="lede">★ 50+ ·
      <a href="https://github.com/TOBYCAI/dsh-sessions-manager" rel="nofollow ugc">TOBYCAI/dsh-sessions-manager source on GitHub</a>
      · <a href="../registry.html#TOBYCAI__dsh-sessions-manager">this plugin in the registry</a></p>
   <p>TOBYCAI/dsh-sessions-manager is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×7 in development tooling the package does not ship, e.g. scripts/check-session-health.mjs:14, scripts/check-session-health.mjs:14</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×10 in development tooling the package does not ship, e.g. scripts/check-session-health.mjs:14, scripts/check-session-health.mjs:14</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   <h2>Services it injects</h2><p class="kv"><span>sessionPersistence</span> <span>sessionQuery</span> <span>slots</span> <span>storageDomain</span> <span>webServer</span> <span>workspaceRegistry</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>session/disposed</span> <span>session/event</span></p>
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_SESSIONS_MANAGER_STAR_DIR</span> <span>DSH_SESSIONS_MANAGER_PENDING_DIR</span> <span>DSH_SESSIONS_MANAGER_AUTO_ARCHIVE_DIR</span> <span>DSH_SESSIONS_MANAGER_TRASH_DIR</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_SESSIONS_MANAGER_STAR_DIR</span> <span>DSH_SESSIONS_MANAGER_PENDING_DIR</span> <span>DSH_SESSIONS_MANAGER_AUTO_ARCHIVE_DIR</span> <span>DSH_SESSIONS_MANAGER_SHADOW_READ</span> <span>DSH_SESSIONS_MANAGER_TRASH_DIR</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

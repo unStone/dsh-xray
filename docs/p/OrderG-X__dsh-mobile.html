@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrderG-X/dsh-mobile — capability card (C2) · dsh-xray</title>
-<meta name="description" content="OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.">
+<meta name="description" content="OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, network server in build output only.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/OrderG-X__dsh-mobile.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="OrderG-X/dsh-mobile — dsh plugin capability card">
-<meta property="og:description" content="OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.">
+<meta property="og:description" content="OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, network server in build output only.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/OrderG-X__dsh-mobile.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-mobile", "identifier": "OrderG-X/dsh-mobile", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.", "codeRepository": "https://github.com/OrderG-X/dsh-mobile", "url": "https://unstone.github.io/dsh-xray/p/OrderG-X__dsh-mobile.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-mobile", "identifier": "OrderG-X/dsh-mobile", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, network server in build output only.", "codeRepository": "https://github.com/OrderG-X/dsh-mobile", "url": "https://unstone.github.io/dsh-xray/p/OrderG-X__dsh-mobile.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,18 +45,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>OrderG-X/dsh-mobile</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">Use DeepSeek Harness (DSH) from your phone: scan a QR code, watch and steer the tasks on your computer from anywhere via a free Cloudflare tunnel. · DSH 手机端：扫码在手机浏览器里看电脑上的任务。</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">扫二维码在手机浏览器远程操控电脑上的 DSH 任务（内置 Cloudflare 隧道，随时审批和追问）· Use DeepSeek Harness from your phone: scan a QR code to watch, reply and approve tasks anywhere.</p>
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/OrderG-X/dsh-mobile" rel="nofollow ugc">OrderG-X/dsh-mobile source on GitHub</a>
      · <a href="../registry.html#OrderG-X__dsh-mobile">this plugin in the registry</a></p>
-  <p>OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.</p>
+  <p>OrderG-X/dsh-mobile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, network server in build output only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×4 in build output only, e.g. lib/tunnel.js:14, lib/tunnel.js:14</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×3 in build output only, e.g. lib/gateway.js:533, lib/tunnel.js:138</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×5 in build output only, e.g. lib/tunnel.js:14, lib/tunnel.js:14</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. lib/sw.js:289</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×4 in build output only, e.g. lib/gateway.js:722, lib/gateway.js:744</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span> <span>webServer</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/disposed</span> <span>agent/error</span> <span>agent/status</span> <span>approval/request</span> <span>user-questions/request</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>api.day.app</span> <span>ntfy.sh</span> <span>sctapi.ftqq.com</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>locale</span> <span>sessionProjections</span> <span>sessions</span> <span>slots</span> <span>uiWorkspace</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/disposed</span> <span>agent/error</span> <span>agent/status</span> <span>approval/request</span> <span>session/event</span> <span>user-questions/request</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>dsh.example.com</span> <span>api.day.app</span> <span>ntfy.sh</span> <span>sctapi.ftqq.com</span></p>
   
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin

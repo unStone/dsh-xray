@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>CalmSun/dsh-aupdate</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Scheduled updater for installed DSH plugins: reads dist-tags only, installs one package at a time, applies changes without a restart, and keeps an update history you can roll back.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">DSH 插件定时更新器：串行安装、就地生效不重启；逐版更新说明、按包备份恢复、冲突体检、一键卸载、安全回滚。Scheduled updater for DSH plugins — applied in place without a restart, with per-version notes, package backups, conflict checks, uninstall and sa</p>
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/CalmSun/dsh-aupdate" rel="nofollow ugc">CalmSun/dsh-aupdate source on GitHub</a>
      · <a href="../registry.html#CalmSun__dsh-aupdate">this plugin in the registry</a></p>
   <p>CalmSun/dsh-aupdate is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×2 in authored code, e.g. index.js:14, index.js:1232</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:1960</code> Cannot establish the tools service binding</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. index.js:14, index.js:107</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:6552</code> Cannot establish the tools service binding</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>slots</span></p>
   
-  
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_AUTO_UPDATE_LOG</span> <span>DSH_AUPDATE_SETTINGS</span> <span>LOCALAPPDATA</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>registry.example.com</span> <span>registry.npmmirror.com</span> <span>api.github.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>AUPDATE_HOME</span> <span>DSH_AUTO_UPDATE_LOG</span> <span>DSH_AUPDATE_SETTINGS</span> <span>LOCALAPPDATA</span> <span>AUPDATE_BACKUP_ROOT</span> <span>AUPDATE_VERSION_SNAPSHOT_ROOT</span> <span>DSH_AUPDATE_DATA_HOME</span> <span>AUPDATE_SNAPSHOT_ROOT</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

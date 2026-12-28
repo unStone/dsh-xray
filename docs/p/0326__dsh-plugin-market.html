@@ -52,12 +52,12 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p>0326/dsh-plugin-market is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, decodes base64 payloads, reads credential-class env vars.</p>
   
   <p class="lede"><b>No dsh integration found — this repository carries the dsh-plugin topic but shows no sign of connecting to dsh</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×5 in authored code, e.g. scripts/whitepaper/render-diagrams.mjs:4, scripts/whitepaper/render-diagrams.mjs:4</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/worker/github/client.ts:93</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>CLOUDFLARE_API_TOKEN</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. scripts/whitepaper/render-diagrams.mjs:4, scripts/whitepaper/render-diagrams.mjs:4</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/worker/github/client.ts:93</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>CLOUDFLARE_API_TOKEN, GITHUB_TOKEN, INTERNAL_API_SECRET, OFFLOAD_GITHUB_TOKEN</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   
   
-  <h2>Outbound domains</h2><p class="kv"><span>api.cloudflare.com</span> <span>dsh-plugin.market</span> <span>www.sitemaps.org</span> <span>api.github.com</span> <span>whitepaper.dsh-plugin.market</span> <span>deepseek-harness.github.io</span> <span>schema.org</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>CLOUDFLARE_ACCOUNT_ID</span> <span>CLOUDFLARE_API_TOKEN</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>dsh-plugin.market</span> <span>api.cloudflare.com</span> <span>www.sitemaps.org</span> <span>schema.org</span> <span>api.github.com</span> <span>whitepaper.dsh-plugin.market</span> <span>deepseek-harness.github.io</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>CLOUDFLARE_ACCOUNT_ID</span> <span>CLOUDFLARE_API_TOKEN</span> <span>OFFLOAD_GITHUB_TOKEN</span> <span>GITHUB_TOKEN</span> <span>MARKET_BASE_URL</span> <span>INTERNAL_API_SECRET</span> <span>PUPPETEER_EXECUTABLE_PATH</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

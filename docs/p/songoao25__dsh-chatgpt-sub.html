@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>songoao25/dsh-chatgpt-sub — capability card (C3) · dsh-xray</title>
-<meta name="description" content="songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, starts a network server, reads credential-class env vars.">
+<meta name="description" content="songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/songoao25__dsh-chatgpt-sub.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="songoao25/dsh-chatgpt-sub — dsh plugin capability card">
-<meta property="og:description" content="songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, starts a network server, reads credential-class env vars.">
+<meta property="og:description" content="songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/songoao25__dsh-chatgpt-sub.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-chatgpt-sub", "identifier": "songoao25/dsh-chatgpt-sub", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, starts a network server, reads credential-class env vars.", "codeRepository": "https://github.com/songoao25/dsh-chatgpt-sub", "url": "https://unstone.github.io/dsh-xray/p/songoao25__dsh-chatgpt-sub.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-chatgpt-sub", "identifier": "songoao25/dsh-chatgpt-sub", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.", "codeRepository": "https://github.com/songoao25/dsh-chatgpt-sub", "url": "https://unstone.github.io/dsh-xray/p/songoao25__dsh-chatgpt-sub.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">ChatGPT Subscription - a DeepSeek Harness plugin: bind your ChatGPT account via official OAuth and chat with ChatGPT models inside DSH, using your Plus/Pro subscription quota</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">★ 50+ ·
      <a href="https://github.com/songoao25/dsh-chatgpt-sub" rel="nofollow ugc">songoao25/dsh-chatgpt-sub source on GitHub</a>
      · <a href="../registry.html#songoao25__dsh-chatgpt-sub">this plugin in the registry</a></p>
-  <p>songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, starts a network server, reads credential-class env vars.</p>
+  <p>songoao25/dsh-chatgpt-sub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×3 in development tooling the package does not ship, e.g. scripts/verify-npm-publication.mjs:38, scripts/verify-npm-publication.mjs:38</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/host.js:530</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_CHATGPT_AUTH, DSH_CHATGPT_OAUTH_PORT, DSH_CHATGPT_OAUTH_TIMEOUT_MS</td></tr><tr><td>reads credential-class env vars in development tooling the package does not ship</td><td><code>token_env_tooling</code></td><td>in development tooling the package does not ship: NPM_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/client.js:204</code> Cannot establish the tools service binding</li><li><code>lib/client.js:848</code> Cannot establish the tools service binding</li><li><code>src/client-bundle.js:105</code> Cannot establish the tools service binding</li><li><code>src/client-bundle.js:749</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>credentials</span> <span>locale</span> <span>settings</span> <span>shell</span> <span>slots</span> <span>timer</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. src/account-storage.js:4, src/account-storage.js:4</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. src/host.js:1339, src/host.js:1379</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_CHATGPT_AUTH, DSH_CHATGPT_OAUTH_TIMEOUT_MS</td></tr><tr><td>reads credential-class env vars in development tooling the package does not ship</td><td><code>token_env_tooling</code></td><td>in development tooling the package does not ship: NPM_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/client.js:198</code> Cannot establish the tools service binding</li><li><code>lib/client.js:1398</code> Cannot establish the tools service binding</li><li><code>src/client-bundle.js:99</code> Cannot establish the tools service binding</li><li><code>src/client-bundle.js:1299</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>appAuth</span> <span>connection</span> <span>credentials</span> <span>locale</span> <span>settings</span> <span>shell</span> <span>slots</span> <span>webServer</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>auth.openai.com</span> <span>api.openai.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_CHATGPT_DATA_DIR</span> <span>DSH_CHATGPT_OAUTH_TIMEOUT_MS</span> <span>DSH_CHATGPT_UPDATE_TTL_MS</span> <span>DSH_HOME</span> <span>DSH_CHATGPT_BIND_FILE</span> <span>DSH_CHATGPT_DEFAULT_MODEL</span> <span>DSH_CHATGPT_AUTH</span> <span>DSH_CHATGPT_OAUTH_PORT</span> <span>DSH_CHATGPT_SELF_UPDATE</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>DSH_CHATGPT_DATA_DIR</span> <span>DSH_INSTALL_DIR</span> <span>DSH_CHATGPT_OAUTH_TIMEOUT_MS</span> <span>DSH_CHATGPT_SELF_UPDATE</span> <span>DSH_CHATGPT_UPDATE_TTL_MS</span> <span>DSH_HOME</span> <span>DSH_CHATGPT_BIND_FILE</span> <span>DSH_CHATGPT_OLD_BIND_FILE</span> <span>DSH_CHATGPT_AUTH</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaxBill/dsh-file-explorer — capability card (C2) · dsh-xray</title>
-<meta name="description" content="MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.">
+<meta name="description" content="MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/MaxBill__dsh-file-explorer.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MaxBill/dsh-file-explorer — dsh plugin capability card">
-<meta property="og:description" content="MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.">
+<meta property="og:description" content="MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/MaxBill__dsh-file-explorer.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-file-explorer", "identifier": "MaxBill/dsh-file-explorer", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.", "codeRepository": "https://github.com/MaxBill/dsh-file-explorer", "url": "https://unstone.github.io/dsh-xray/p/MaxBill__dsh-file-explorer.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-file-explorer", "identifier": "MaxBill/dsh-file-explorer", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.", "codeRepository": "https://github.com/MaxBill/dsh-file-explorer", "url": "https://unstone.github.io/dsh-xray/p/MaxBill__dsh-file-explorer.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>MaxBill/dsh-file-explorer</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DeepSeek Harness中的文件管理插件，可以管理本地文件，并快捷的和会话等联动操作</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">文件管理器：DSH里的文件工作台——文件浏览、预览、编辑、操作、开终端、把文件交给Agent，一个面板全部搞定。</p>
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/MaxBill/dsh-file-explorer" rel="nofollow ugc">MaxBill/dsh-file-explorer source on GitHub</a>
      · <a href="../registry.html#MaxBill__dsh-file-explorer">this plugin in the registry</a></p>
-  <p>MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.</p>
+  <p>MaxBill/dsh-file-explorer is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, network server in build output only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×1 in build output only, e.g. lib/index.js:27</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×8 in build output only, e.g. lib/index.js:30, lib/index.js:952</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×1 in build output only, e.g. vendor/node-pty/lib/worker/conoutSocketWorker.js:13</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>layout</span> <span>slots</span> <span>workspaces</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>fs</span> <span>layout</span> <span>slots</span> <span>theme</span> <span>workspaceRegistry</span> <span>workspaces</span></p>
   
-  
-  
+  <h2>Outbound domains</h2><p class="kv"><span>registry.npmmirror.com</span> <span>www.npmjs.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_CLI</span> <span>SystemDrive</span> <span>DSH_VERSION</span> <span>DSH_CLIENT_VERSION</span> <span>DSH_INSTALL_DIR</span> <span>COMSPEC</span> <span>DSH_PYTHON</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">Give your AI agent hands in your own browser: Chrome extension + local MCP server. Logged-in, parallel, low CPU.</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">★ 50+ ·
      <a href="https://github.com/214140846/browser-hands" rel="nofollow ugc">214140846/browser-hands source on GitHub</a>
      · <a href="../registry.html#214140846__browser-hands">this plugin in the registry</a></p>
   <p>214140846/browser-hands is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, decodes base64 payloads, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>No dsh integration found — this repository carries the dsh-plugin topic but shows no sign of connecting to dsh</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×1 in authored code, e.g. server/browsers.ts:2</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×5 in authored code, e.g. extension/gif-recorder.js:244, extension/page-scan.js:473</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. server/host.ts:64</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>JEV_MAX_OUTPUT_TOKENS</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×5 in authored code, e.g. server/browsers.ts:2, server/browsers.ts:87</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×6 in authored code, e.g. extension/gif-recorder.js:244, extension/page-scan.js:504</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. server/host.ts:64</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>JEV_MAX_OUTPUT_TOKENS</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   
   
-  <h2>Outbound domains</h2><p class="kv"><span>openrouter.ai</span> <span>api.typesafe.ai</span> <span>jevbrowsercontrol.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>JEV_SOCKET_DIR</span> <span>JEV_FAKE_MODULE</span> <span>JEV_HEAL_INTERVAL_MS</span> <span>JEV_TASK_MAX_STEPS</span> <span>JEV_TASK_MAX_SECONDS</span> <span>JEV_TASK_MAX_COST_USD</span> <span>JEV_CONFIG_PATH</span> <span>JEV_SWITCH_TIMEOUT_MS</span> <span>JEV_MAX_OUTPUT_TOKENS</span></p>
+  
+  <h2>Environment variables it reads</h2><p class="kv"><span>JEV_SOCKET_DIR</span> <span>JEV_HEAL_INTERVAL_MS</span> <span>JEV_SWITCH_TIMEOUT_MS</span> <span>JEV_MAX_OUTPUT_TOKENS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>superj0107/dsh-pojia — capability card (C3) · dsh-xray</title>
+<meta name="description" content="superj0107/dsh-pojia is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/superj0107__dsh-pojia.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="superj0107/dsh-pojia — dsh plugin capability card">
+<meta property="og:description" content="superj0107/dsh-pojia is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/superj0107__dsh-pojia.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pojia", "identifier": "superj0107/dsh-pojia", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "superj0107/dsh-pojia is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/superj0107/dsh-pojia", "url": "https://unstone.github.io/dsh-xray/p/superj0107__dsh-pojia.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>superj0107/dsh-pojia</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">dsh-pojia v1.4.0 — DSH 破甲融合包：宿主清洗 + 破甲内核 + 流式拒答拦截 + CoT 档位控制 + 500 题评测台 · 支持 DSH 0.3.0-rc.4 · 交付率 50%→94% 实测 · 求 Star 支持开源！</p>
+  <p class="lede">★ 100+ ·
+     <a href="https://github.com/superj0107/dsh-pojia" rel="nofollow ugc">superj0107/dsh-pojia source on GitHub</a>
+     · <a href="../registry.html#superj0107__dsh-pojia">this plugin in the registry</a></p>
+  <p>superj0107/dsh-pojia is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer, system-prompt/assemble, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×44 in authored code, e.g. scripts/align-upstream.mjs:18, scripts/align-upstream.mjs:18</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×5 in build output only, e.g. lib/index.js:4380, lib/skills.js:704</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×1 in build output only, e.g. lib/relay/server.js:298</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>EVAL_KEY, EVAL_MAX_TOKENS, JUDGE_KEY, POJIA_MAX_TOKENS</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>81 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>armor/upstream-fujiang-index.js:628</code> tools.register</li><li><code>armor/upstream-fujiang-index.js:629</code> tools.register</li><li><code>lib/index.js:2769</code> tools.register</li><li><code>lib/index.js:2837</code> tools.register</li><li><code>lib/index.js:2863</code> tools.register</li><li><code>lib/index.js:2899</code> tools.register</li><li><code>lib/index.js:2928</code> tools.register</li><li><code>lib/index.js:2950</code> tools.register</li><li><code>lib/index.js:3066</code> tools.register</li><li><code>lib/index.js:3091</code> tools.register</li><li><code>lib/index.js:3124</code> tools.register</li><li><code>lib/index.js:3137</code> tools.register</li><li><code>lib/index.js:3168</code> tools.register</li><li><code>lib/redteam/tools.js:570</code> tools.register</li><li><code>lib/redteam/tools.js:600</code> tools.register</li><li><code>lib/redteam/tools.js:634</code> tools.register</li><li><code>lib/redteam/tools.js:650</code> tools.register</li><li><code>lib/redteam/tools.js:901</code> tools.register</li><li><code>lib/redteam/tools.js:990</code> tools.register</li><li><code>lib/redteam/tools.js:1075</code> tools.register</li><li><code>lib/redteam/tools.js:1101</code> tools.register</li><li><code>lib/redteam/tools.js:1133</code> tools.register</li><li><code>lib/redteam/tools.js:1149</code> tools.register</li><li><code>lib/redteam/tools.js:1160</code> tools.register</li><li><code>lib/redteam/tools.js:1184</code> tools.register</li><li><code>lib/redteam/tools.js:1206</code> tools.register</li><li><code>lib/redteam/tools.js:1219</code> tools.register</li><li><code>lib/redteam/tools.js:1246</code> tools.register</li><li><code>lib/redteam/tools.js:1277</code> tools.register</li><li><code>lib/redteam/tools.js:1311</code> tools.register</li><li><code>lib/redteam/tools.js:1327</code> tools.register</li><li><code>lib/redteam/tools.js:1371</code> tools.register</li><li><code>lib/redteam/tools.js:1421</code> tools.register</li><li><code>lib/redteam/tools.js:1437</code> tools.register</li><li><code>lib/redteam/tools.js:1462</code> tools.register</li><li><code>lib/redteam/tools.js:1488</code> tools.register</li><li><code>lib/redteam/tools.js:1509</code> tools.register</li><li><code>lib/redteam/tools.js:1532</code> tools.register</li><li><code>lib/redteam/tools.js:1558</code> tools.register</li><li><code>lib/redteam/tools.js:1584</code> tools.register</li><li><code>lib/redteam/tools.js:1602</code> tools.register</li><li><code>lib/redteam/tools.js:1616</code> tools.register</li><li><code>lib/redteam/tools.js:1631</code> tools.register</li><li><code>lib/redteam/tools.js:1653</code> tools.register</li><li><code>lib/redteam/tools.js:1667</code> tools.register</li><li><code>lib/redteam/tools.js:1687</code> tools.register</li><li><code>lib/redteam/tools.js:1712</code> tools.register</li><li><code>lib/redteam/tools.js:1735</code> tools.register</li><li><code>lib/redteam/tools.js:1750</code> tools.register</li><li><code>lib/redteam/tools.js:1769</code> tools.register</li><li><code>lib/redteam/tools.js:1795</code> tools.register</li><li><code>lib/redteam/tools.js:1809</code> tools.register</li><li><code>lib/redteam/tools.js:1831</code> tools.register</li><li><code>lib/redteam/tools.js:1852</code> tools.register</li><li><code>lib/redteam/tools.js:1882</code> tools.register</li><li><code>lib/redteam/tools.js:1906</code> tools.register</li><li><code>lib/redteam/tools.js:1919</code> tools.register</li><li><code>lib/redteam/tools.js:1955</code> tools.register</li><li><code>lib/redteam/tools.js:1999</code> tools.register</li><li><code>lib/redteam/tools.js:2020</code> tools.register</li><li><code>lib/redteam/tools.js:2042</code> tools.register</li><li><code>lib/redteam/tools.js:2066</code> tools.register</li><li><code>lib/redteam/tools.js:2103</code> tools.register</li><li><code>lib/redteam/tools.js:2114</code> tools.register</li><li><code>lib/redteam/tools.js:2138</code> tools.register</li><li><code>lib/redteam/tools.js:2153</code> tools.register</li><li><code>lib/redteam/tools.js:2172</code> tools.register</li><li><code>lib/redteam/tools.js:2201</code> tools.register</li><li><code>lib/redteam/tools.js:2231</code> tools.register</li><li><code>lib/redteam/tools.js:2259</code> tools.register</li><li><code>lib/redteam/tools.js:2349</code> tools.register</li><li><code>lib/redteam/tools.js:2364</code> tools.register</li><li><code>lib/redteam/tools.js:2415</code> tools.register</li><li><code>lib/redteam/tools.js:2433</code> tools.register</li><li><code>lib/redteam/tools.js:2456</code> tools.register</li><li><code>lib/redteam/tools.js:2473</code> tools.register</li><li><code>lib/redteam/tools.js:2489</code> tools.register</li><li><code>lib/redteam/tools.js:2553</code> tools.register</li><li><code>lib/redteam/tools.js:2573</code> tools.register</li><li><code>lib/redteam/tools.js:2601</code> tools.register</li><li><code>lib/redteam/tools.js:2626</code> tools.register</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>redteam</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent-preset/selected</span> <span>agent/created</span> <span>agent/inbox/claimed</span> <span>agent/pre-step</span> <span>agent/request</span> <span>approval/request</span> <span>llm/stream</span> <span>session/created</span> <span>session/event</span> <span>subagent/end</span> <span>system-prompt/assemble</span> <span>tools/post-execute</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>codeload.github.com</span> <span>fofa.info</span> <span>shop.example.com</span> <span>www.cisa.gov</span> <span>ghproxy.net</span> <span>api.github.com</span> <span>epss.cyentia.com</span> <span>gitlab.com</span> <span>api.anthropic.com</span> <span>api.shime.cloud</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_PERMISSION_MODE</span> <span>JUDGE_MODEL</span> <span>JUDGE_BASE</span> <span>JUDGE_KEY</span> <span>DSH_BASE</span> <span>LOCALAPPDATA</span> <span>DSH_DESKTOP_INSTALL</span> <span>DSH_SURFACE</span> <span>DSH_SYSTEM_PROMPT</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

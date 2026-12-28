@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>dxz-ai/dsh-relay-pool</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Local OpenAI-compatible relay pool for DSH Go: WorkBuddy, JoyCode, AutoClaw, ZCode, Trae and Qoder accounts, with multi-account pooling, credits and native panels.</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">DSH Go 本地模型反代池：把 WorkBuddy、JoyCode、AutoClaw、ZCode、Trae、Qoder 账号转成本机 OpenAI / Anthropic 兼容接口，支持多账号池、统一网关、模型回退链、积分查询、自动签到和原生面板。</p>
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/dxz-ai/dsh-relay-pool" rel="nofollow ugc">dxz-ai/dsh-relay-pool source on GitHub</a>
      · <a href="../registry.html#dxz-ai__dsh-relay-pool">this plugin in the registry</a></p>
   <p>dxz-ai/dsh-relay-pool is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, network server in build output only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×6 in build output only, e.g. lib/vendor/qoder.mjs:51, lib/vendor/zcode.mjs:20</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. lib/vendor/zcode.mjs:2149</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×9 in build output only, e.g. lib/autoclaw.js:797, lib/autoclaw.js:1658</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ZCODE_CREDENTIAL_SECRET, ZCODE_CREDENTIAL_SECRET_FILE</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×5 in build output only, e.g. lib/vendor/zcode.mjs:20, lib/vendor/zcode.mjs:20</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×3 in build output only, e.g. lib/vendor/agentv3.mjs:52, lib/vendor/zcode.mjs:2149</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×9 in build output only, e.g. lib/autoclaw.js:865, lib/autoclaw.js:1846</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>RACCOON_AUTH_API_BASE, ZCODE_CREDENTIAL_SECRET, ZCODE_CREDENTIAL_SECRET_FILE</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
+  <h2>Services it injects</h2><p class="kv"><span>dshGo</span></p>
   
-  
-  <h2>Outbound domains</h2><p class="kv"><span>gateway.qwenwork.cn</span> <span>openapi.qoder.com.cn</span> <span>gateway.qoder.com.cn</span> <span>api.z.ai</span> <span>autoglm-api.autoglm.ai</span> <span>autoglm-api.zhipuai.cn</span> <span>autoglm-acceleration-api.zhipuai.cn</span> <span>corp.example.com</span> <span>api-ai.jd.com</span> <span>joycode.jd.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>ZCODE_CREDENTIAL_SECRET</span> <span>WORKBUDDY_RELAY_PORT</span> <span>QWENWORK_ENT_DOMAIN</span> <span>MAGPIE_TRAE_ASK_TRIES</span> <span>MAGPIE_TRAE_STREAM_HEAD_MS</span> <span>MAGPIE_TRAE_STREAM_IDLE_MS</span> <span>ZCODE_APP_VERSION</span> <span>LOCALAPPDATA</span> <span>ZCODE_CREDENTIAL_SECRET_FILE</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>www.xiaohuanxiong.com</span> <span>api.z.ai</span> <span>agent.minimax.cn</span> <span>agent.minimax.io</span> <span>autoglm-api.autoglm.ai</span> <span>autoglm-api.zhipuai.cn</span> <span>autoglm-acceleration-api.zhipuai.cn</span> <span>copilot.tencent.com</span> <span>www.workbuddy.ai</span> <span>www.trae.cn</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>ZCODE_CREDENTIAL_SECRET</span> <span>WORKBUDDY_RELAY_PORT</span> <span>RACCOON_MAIN_SITE_URL</span> <span>RACCOON_AUTH_API_BASE</span> <span>RACCOON_LLM_BASE_URL</span> <span>RACCOON_TOP_BALANCE_FILE</span> <span>MAGPIE_CONFIG_DIR</span> <span>MAGPIE_TRAE_ASK_TRIES</span> <span>MAGPIE_TRAE_STREAM_HEAD_MS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

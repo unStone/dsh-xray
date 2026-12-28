@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>regrevia/dsh-fast-mode — capability card (C3) · dsh-xray</title>
-<meta name="description" content="regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, reads credential-class env vars.">
+<meta name="description" content="regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/regrevia__dsh-fast-mode.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="regrevia/dsh-fast-mode — dsh plugin capability card">
-<meta property="og:description" content="regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, reads credential-class env vars.">
+<meta property="og:description" content="regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/regrevia__dsh-fast-mode.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-fast-mode", "identifier": "regrevia/dsh-fast-mode", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, reads credential-class env vars.", "codeRepository": "https://github.com/regrevia/dsh-fast-mode", "url": "https://unstone.github.io/dsh-xray/p/regrevia__dsh-fast-mode.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-fast-mode", "identifier": "regrevia/dsh-fast-mode", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/regrevia/dsh-fast-mode", "url": "https://unstone.github.io/dsh-xray/p/regrevia__dsh-fast-mode.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,12 +49,12 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 10+ ·
      <a href="https://github.com/regrevia/dsh-fast-mode" rel="nofollow ugc">regrevia/dsh-fast-mode source on GitHub</a>
      · <a href="../registry.html#regrevia__dsh-fast-mode">this plugin in the registry</a></p>
-  <p>regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, reads credential-class env vars.</p>
+  <p>regrevia/dsh-fast-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×8 in authored code, e.g. index.js:58, audit/run.mjs:41</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>USAGE_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:663</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>remote</span> <span>slots</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×8 in authored code, e.g. index.js:58, audit/run.mjs:41</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>USAGE_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:735</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>remote</span> <span>sessions</span> <span>settings</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent/assistant-stream</span> <span>agent/pre-step</span> <span>agent/request</span> <span>session/event</span> <span>tools/execute</span> <span>tools/post-execute</span> <span>tools/pre-execute</span></p>
   
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_FAST_MODE_METRICS_FILE</span> <span>DSH_PROFILE</span> <span>ComSpec</span> <span>USAGE_BASE</span> <span>USAGE_TOKEN</span> <span>DSH_FAST_MODE_METRICS_MAX_BYTES</span></p>

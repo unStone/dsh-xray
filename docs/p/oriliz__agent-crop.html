@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oriliz/agent-crop — capability card (C2) · dsh-xray</title>
-<meta name="description" content="oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.">
+<meta name="description" content="oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, command execution in build output only.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/oriliz__agent-crop.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="oriliz/agent-crop — dsh plugin capability card">
-<meta property="og:description" content="oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.">
+<meta property="og:description" content="oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, command execution in build output only.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/oriliz__agent-crop.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "agent-crop", "identifier": "oriliz/agent-crop", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.", "codeRepository": "https://github.com/oriliz/agent-crop", "url": "https://unstone.github.io/dsh-xray/p/oriliz__agent-crop.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "agent-crop", "identifier": "oriliz/agent-crop", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, command execution in build output only.", "codeRepository": "https://github.com/oriliz/agent-crop", "url": "https://unstone.github.io/dsh-xray/p/oriliz__agent-crop.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>oriliz/agent-crop</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">给 AI 编程助手一根马鞭：本地 trace 记录时间去向，推它反思、自证优化。Local tracing for AI coding agents — where the time actually goes. DSH / Claude Code / Codex.</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">给 AI 编程助手一根马鞭：本地记录时间去向，把复盘写回 agent 指令/技能/工具；改没改好，用数据说话。 | A whip for coding agents: local timing, red-line nudges, and an evidence-backed, auditable self-improvement loop. DSH / Claude Code / Codex.</p>
+  <p class="lede">★ 100+ ·
      <a href="https://github.com/oriliz/agent-crop" rel="nofollow ugc">oriliz/agent-crop source on GitHub</a>
      · <a href="../registry.html#oriliz__agent-crop">this plugin in the registry</a></p>
-  <p>oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.</p>
+  <p>oriliz/agent-crop is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, command execution in build output only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×4 in build output only, e.g. dsh/lib/index.js:8, dsh/lib/index.js:8</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>7 static tool registration point(s).</p><ul><li><code>dsh/lib/index.js:480</code> tools.register</li><li><code>dsh/lib/index.js:481</code> tools.register</li><li><code>dsh/lib/index.js:482</code> tools.register</li><li><code>dsh/lib/index.js:483</code> tools.register</li><li><code>dsh/lib/index.js:484</code> tools.register</li><li><code>dsh/lib/index.js:485</code> tools.register</li><li><code>dsh/lib/index.js:486</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×4 in build output only, e.g. dsh/lib/index.js:8, dsh/lib/index.js:8</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>9 static tool registration point(s).</p><ul><li><code>dsh/lib/index.js:958</code> tools.register</li><li><code>dsh/lib/index.js:959</code> tools.register</li><li><code>dsh/lib/index.js:960</code> tools.register</li><li><code>dsh/lib/index.js:961</code> tools.register</li><li><code>dsh/lib/index.js:962</code> tools.register</li><li><code>dsh/lib/index.js:963</code> tools.register</li><li><code>dsh/lib/index.js:964</code> tools.register</li><li><code>dsh/lib/index.js:965</code> tools.register</li><li><code>dsh/lib/index.js:966</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>skills</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>session/event</span></p>
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>KIT_MISS_MIN</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>KIT_MISS_MIN</span> <span>KIT_DEBUG_CALLS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

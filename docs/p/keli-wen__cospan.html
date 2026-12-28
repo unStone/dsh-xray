@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>keli-wen/cospan — capability card (C3) · dsh-xray</title>
-<meta name="description" content="keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta name="description" content="keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/keli-wen__cospan.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="keli-wen/cospan — dsh plugin capability card">
-<meta property="og:description" content="keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta property="og:description" content="keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/keli-wen__cospan.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "cospan", "identifier": "keli-wen/cospan", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.", "codeRepository": "https://github.com/keli-wen/cospan", "url": "https://unstone.github.io/dsh-xray/p/keli-wen__cospan.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "cospan", "identifier": "keli-wen/cospan", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.", "codeRepository": "https://github.com/keli-wen/cospan", "url": "https://unstone.github.io/dsh-xray/p/keli-wen__cospan.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>keli-wen/cospan</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Orchestrate every model in its native harness — unified async delegation across Antigravity, Codex, Claude Code, and DeepSeek Harness.</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">Unified coding agent orchestration — CLI, plugin &amp; MCP for async delegation and programmable workflows across Antigravity, Codex, Claude Code, DeepSeek Harness, and Grok.</p>
+  <p class="lede">★ 100+ ·
      <a href="https://github.com/keli-wen/cospan" rel="nofollow ugc">keli-wen/cospan source on GitHub</a>
      · <a href="../registry.html#keli-wen__cospan">this plugin in the registry</a></p>
-  <p>keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.</p>
+  <p>keli-wen/cospan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×31 in authored code, e.g. src/contract-check.mjs:1, src/contract-check.mjs:1</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>dsh/index.mjs:87</code> tools.register</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×41 in authored code, e.g. src/cli/admin.mjs:3, src/cli/admin.mjs:70</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/hosts/sidebar/sidecar-server.mjs:245</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ANTIGRAVITY_SIDECAR_UI_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>dsh/index.mjs:110</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>connection</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>skills</span> <span>slots</span> <span>tools</span></p>
   
-  
-  <h2>Outbound domains</h2><p class="kv"><span>agent-plugins.org</span> <span>antigravity.google</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>COSPAN_HOME</span> <span>COSPAN_CONFIG_DIR</span> <span>COSPAN_BIN</span> <span>COSPAN_CONFIG</span> <span>COSPAN_AGY_PLUGINS_DIR</span> <span>COSPAN_CODEX_MARKETPLACE_DIR</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>kiro.dev</span> <span>agent-plugins.org</span> <span>antigravity.google</span> <span>x.ai</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>COSPAN_PARENT_JOB_ID</span> <span>COSPAN_FLOW_ID</span> <span>COSPAN_UPDATE_URL</span> <span>COSPAN_BIN</span> <span>COSPAN_NO_UPDATE_CHECK</span> <span>NODE_TEST_CONTEXT</span> <span>COSPAN_CALLER_HOST</span> <span>COSPAN_DEV_CODER</span> <span>COSPAN_DEV_EFFORT</span> <span>ANTIGRAVITY_CONVERSATION_ID</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shuanglongdujian/dsh-doubao-signin — capability card (C3) · dsh-xray</title>
+<meta name="description" content="shuanglongdujian/dsh-doubao-signin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/shuanglongdujian__dsh-doubao-signin.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="shuanglongdujian/dsh-doubao-signin — dsh plugin capability card">
+<meta property="og:description" content="shuanglongdujian/dsh-doubao-signin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/shuanglongdujian__dsh-doubao-signin.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-doubao-signin", "identifier": "shuanglongdujian/dsh-doubao-signin", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "shuanglongdujian/dsh-doubao-signin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/shuanglongdujian/dsh-doubao-signin", "url": "https://unstone.github.io/dsh-xray/p/shuanglongdujian__dsh-doubao-signin.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>shuanglongdujian/dsh-doubao-signin</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">零 API Key · 零第三方依赖 · 100% 开源的 DeepSeek Harness 豆包多模态与签到插件：doubao-smart 智能省流、豆包之眼 8 模式识图、Seedream/Seedance 无水印生图生视频、免客户端隐身/全号签到、多账号池、一键体检与 OpenAI/Anthropic/MCP/ComfyUI 网关（仅限个人学习研究）</p>
+  <p class="lede">★ 10+ ·
+     <a href="https://github.com/shuanglongdujian/dsh-doubao-signin" rel="nofollow ugc">shuanglongdujian/dsh-doubao-signin source on GitHub</a>
+     · <a href="../registry.html#shuanglongdujian__dsh-doubao-signin">this plugin in the registry</a></p>
+  <p>shuanglongdujian/dsh-doubao-signin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×33 in authored code, e.g. index.js:18, index.js:2133</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×11 in authored code, e.g. src/doubao-checkin.js:941, src/doubao-checkin.js:1221</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. scripts/mcp-stdio.mjs:127, src/openai-gateway.js:1108</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DOUBAO_FALLBACK_IMAGE_KEY, DOUBAO_GATEWAY_KEY, DOUBAO_GPT_IMAGE_API_KEY, META_API_KEY, MODEL_API_KEY, MUSE_API_KEY</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>11 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:812</code> tools.register</li><li><code>index.js:911</code> tools.register</li><li><code>index.js:979</code> tools.register</li><li><code>index.js:1050</code> tools.register</li><li><code>index.js:1096</code> tools.register</li><li><code>index.js:1173</code> tools.register</li><li><code>index.js:1295</code> tools.register</li><li><code>index.js:1336</code> tools.register</li><li><code>index.js:1407</code> tools.register</li><li><code>index.js:1490</code> tools.register</li><li><code>index.js:1553</code> tools.register</li><li><code>client/src/entry.js:18</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>llm</span> <span>locale</span> <span>slots</span> <span>tools</span> <span>uiConversation</span> <span>webServer</span></p>
+  
+  <h2>Outbound domains</h2><p class="kv"><span>www.doubao.com</span> <span>api.openai.com</span> <span>api.meta.ai</span> <span>auth.meta.com</span> <span>muse.ai</span> <span>registry.npmmirror.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>NODE_TEST_CONTEXT</span> <span>DSH_HOME</span> <span>DOUBAO_GATEWAY_KEY</span> <span>LOCALAPPDATA</span> <span>PROGRAMFILES</span> <span>DSH_DOUBAO_DEBUG</span> <span>DOUBAO_GATEWAY_HOST</span> <span>DOUBAO_GATEWAY_PORT</span> <span>DOUBAO_CDP_PORT</span> <span>DOUBAO_RELAUNCH</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

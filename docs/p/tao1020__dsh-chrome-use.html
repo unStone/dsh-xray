@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tao1020/dsh-chrome-use — capability card (C3) · dsh-xray</title>
-<meta name="description" content="tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, decodes base64 payloads, starts a network server.">
+<meta name="description" content="tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval in development tooling the package does not ship, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/tao1020__dsh-chrome-use.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="tao1020/dsh-chrome-use — dsh plugin capability card">
-<meta property="og:description" content="tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, decodes base64 payloads, starts a network server.">
+<meta property="og:description" content="tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval in development tooling the package does not ship, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/tao1020__dsh-chrome-use.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-chrome-use", "identifier": "tao1020/dsh-chrome-use", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/tao1020/dsh-chrome-use", "url": "https://unstone.github.io/dsh-xray/p/tao1020__dsh-chrome-use.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-chrome-use", "identifier": "tao1020/dsh-chrome-use", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval in development tooling the package does not ship, decodes base64 payloads.", "codeRepository": "https://github.com/tao1020/dsh-chrome-use", "url": "https://unstone.github.io/dsh-xray/p/tao1020__dsh-chrome-use.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">Chrome extension and DeepSeek Harness plugin for browser control and debugging. Initial version under development.</p>
-  <p class="lede">★ 5+ ·
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/tao1020/dsh-chrome-use" rel="nofollow ugc">tao1020/dsh-chrome-use source on GitHub</a>
      · <a href="../registry.html#tao1020__dsh-chrome-use">this plugin in the registry</a></p>
-  <p>tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, decodes base64 payloads, starts a network server.</p>
+  <p>tao1020/dsh-chrome-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval in development tooling the package does not ship, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×6 in development tooling the package does not ship, e.g. scripts/check.mjs:2, scripts/check.mjs:2</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. extension/controller.js:991, src/index.js:137</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/bridge.js:42</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.js:107</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>remote</span> <span>slots</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×2 in authored code, e.g. src/keep-awake.js:1, src/keep-awake.js:48</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×3 in development tooling the package does not ship, e.g. scripts/bench-content.mjs:22, scripts/bench-extraction.mjs:9</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×6 in authored code, e.g. extension/feishu.js:712, extension/network-body.js:37</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/bridge.js:125</td></tr><tr><td>reads credential-class env vars in development tooling the package does not ship</td><td><code>token_env_tooling</code></td><td>in development tooling the package does not ship: DSH_BENCH_TOKENIZER_DIR</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>src/tool-catalog.js:8</code> tools.register</li><li><code>src/tool-catalog.js:16</code> tools.register</li><li><code>src/tool-catalog.js:32</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>inputTriggers</span> <span>locale</span> <span>remote</span> <span>skills</span> <span>slots</span> <span>tools</span> <span>typert</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>chromewebstore.google.com</span> <span>api.github.com</span></p>
-  
+  <h2>Outbound domains</h2><p class="kv"><span>chromewebstore.google.com</span> <span>api.github.com</span> <span>schemas.openxmlformats.org</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_CHROME_USE_AX_RENDER</span> <span>DSH_CHROME_USE_ALLOWED_ACTIONS</span> <span>DSH_CHROME_USE_TOOL_MODE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

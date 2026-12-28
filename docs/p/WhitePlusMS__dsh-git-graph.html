@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>WhitePlusMS/dsh-git-graph</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Read-only Git Graph sidebar for DeepSeek Harness Web: commit history, file diffs, two-commit comparison and full historical source. DSH 原生侧栏 Git 可视化插件。</p>
-  <p class="lede">★ 5+ ·
+  <p class="lede">Git Graph for DeepSeek Harness Web — commit history, diffs, branches and multi-directory repository switching. Supports DSH 0.2.x (from 0.2.0-rc.1), 0.3.x and 0.4.0 RC1. DSH 侧栏 Git 客户端，支持 0.2、0.3 全部已发</p>
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/WhitePlusMS/dsh-git-graph" rel="nofollow ugc">WhitePlusMS/dsh-git-graph source on GitHub</a>
      · <a href="../registry.html#WhitePlusMS__dsh-git-graph">this plugin in the registry</a></p>
   <p>WhitePlusMS/dsh-git-graph is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, systemPrompt</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×1 in authored code, e.g. src/git.ts:94</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>4 static tool registration point(s).</p><ul><li><code>lib/runtime.js:93</code> tools.register</li><li><code>lib/runtime.js:93</code> tool factory</li><li><code>src/runtime.ts:102</code> tools.register</li><li><code>src/runtime.ts:102</code> tool factory</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, systemPrompt</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×19 in authored code, e.g. src/git.ts:327, scripts/acceptance/stage-1/browser.mjs:2</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. scripts/verify-package.mjs:51</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/client/GitGraphView.tsx:5368</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. scripts/acceptance/stage-1/stash.mjs:46, scripts/acceptance/stage-1/stash.mjs:49</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GIT_AUTHOR_DATE</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>4 static tool registration point(s).</p><ul><li><code>lib/runtime.js:100</code> tools.register</li><li><code>lib/runtime.js:100</code> tool factory</li><li><code>src/runtime.ts:108</code> tools.register</li><li><code>src/runtime.ts:108</code> tool factory</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>remote</span> <span>sidebarRightTabs</span> <span>slots</span> <span>subprocess</span> <span>systemPrompt</span> <span>tools</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>www.gravatar.com</span> <span>avatars.githubusercontent.com</span> <span>api.github.com</span></p>
-  
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_CLI_JS</span> <span>CHROME_PATH</span> <span>DSH_GRAPH_MULTI_DIR</span> <span>GIT_AUTHOR_DATE</span> <span>DSH_ACCEPTANCE_BASE</span> <span>DSH_GRAPH_UI_WAIT_MS</span> <span>DSH_GIT_GRAPH_INITIAL_WAIT_MS</span> <span>GIT_COMMITTER_DATE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

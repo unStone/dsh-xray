@@ -50,7 +50,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
      <a href="https://github.com/niobium617/dsh-vibecode-studio" rel="nofollow ugc">niobium617/dsh-vibecode-studio source on GitHub</a>
      · <a href="../registry.html#niobium617__dsh-vibecode-studio">this plugin in the registry</a></p>
   <p>niobium617/dsh-vibecode-studio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.</p>
-  
+  <p class="lede">Refresh pending; showing the previous scan.</p>
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>[&#x27;./cordis.patch.yml&#x27;, &#x27;./presets/vibe-studio/cordis.patch.yml&#x27;]</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×5 in authored code, e.g. spikes/s8/run.ts:14, spikes/s8/run.ts:15</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×5 in authored code, e.g. src/client/api/ResponseView.tsx:65, src/client/api/curl.ts:384</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×11 in authored code, e.g. spikes/s1/run.ts:167, spikes/s1/run.ts:212</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/host/agent/tools/register.ts:166</code> tools.register</li></ul>

@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>KurutoDenzeru/tersio</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">✂️ Token saver &amp; usage tracker for coding agents: terse caveman replies, compact RTK shell output, lean Ponytail code, Headroom compression, pstack rigor, and a gain dashboard — one-command combos ove</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">✂️ Token saver &amp; usage tracker for coding agents: Caveman, RTK, Ponytail, Headroom, pstack, CodeGraph, and a gain dashboard — one-command combos over one shared extension tree.</p>
+  <p class="lede">★ 50+ ·
      <a href="https://github.com/KurutoDenzeru/tersio" rel="nofollow ugc">KurutoDenzeru/tersio source on GitHub</a>
      · <a href="../registry.html#KurutoDenzeru__tersio">this plugin in the registry</a></p>
   <p>KurutoDenzeru/tersio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./extensions/dsh/cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×79 in authored code, e.g. cli/codex-hook.ts:2, cli/codex-hook.ts:46</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. cli/dashboard.ts:1053, extensions/shared/cache-store.ts:46</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×3 in authored code, e.g. cli/dashboard.ts:1079, cli/dashboard.ts:1081</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>extensions/dsh/index.ts:561</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>tools/execute</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>cdn.jsdelivr.net</span> <span>cdn-avatars.huggingface.co</span> <span>api.anthropic.com</span> <span>unpkg.com</span> <span>www.npmjs.com</span> <span>reflection.ai</span> <span>groq.com</span> <span>poolside.ai</span> <span>upload.wikimedia.org</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>XDG_CONFIG_HOME</span> <span>TERSIO_SESSIONS_DIR</span> <span>ComSpec</span> <span>USERPROFILE</span> <span>PI_OFFLINE</span> <span>TERSIO_OPENCODE_DIR</span> <span>TERSIO_OPENCODE_DB</span> <span>LOCALAPPDATA</span> <span>CODEGRAPH_LIB_PATH</span> <span>PI_CODING_AGENT_DIR</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./extensions/dsh/cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×105 in authored code, e.g. cli/codex-hook.ts:2, cli/codex-hook.ts:46</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. cli/dashboard.ts:1132, extensions/shared/cache-store.ts:53</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×6 in authored code, e.g. cli/dashboard.ts:1158, cli/dashboard.ts:1160</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>extensions/dsh/index.ts:291</code> tools.register</li><li><code>extensions/dsh/index.ts:698</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>session/event</span> <span>tools/execute</span> <span>tools/post-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>api.openai.com</span> <span>cdn.jsdelivr.net</span> <span>cdn-avatars.huggingface.co</span> <span>api.anthropic.com</span> <span>unpkg.com</span> <span>www.npmjs.com</span> <span>reflection.ai</span> <span>groq.com</span> <span>poolside.ai</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>XDG_CONFIG_HOME</span> <span>ComSpec</span> <span>TERSIO_PRICES_OVERRIDE_FILE</span> <span>TERSIO_SESSIONS_DIR</span> <span>OMP_PROFILE</span> <span>PI_CONFIG_DIR</span> <span>PI_PROFILE</span> <span>PI_OFFLINE</span> <span>TERSIO_PRICES_FILE</span> <span>PI_CODEX_WEBSOCKET</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

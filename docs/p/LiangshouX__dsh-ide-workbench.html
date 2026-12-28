@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiangshouX/dsh-ide-workbench — capability card (C3) · dsh-xray</title>
-<meta name="description" content="LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands.">
+<meta name="description" content="LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/LiangshouX__dsh-ide-workbench.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LiangshouX/dsh-ide-workbench — dsh plugin capability card">
-<meta property="og:description" content="LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands.">
+<meta property="og:description" content="LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/LiangshouX__dsh-ide-workbench.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-ide-workbench", "identifier": "LiangshouX/dsh-ide-workbench", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands.", "codeRepository": "https://github.com/LiangshouX/dsh-ide-workbench", "url": "https://unstone.github.io/dsh-xray/p/LiangshouX__dsh-ide-workbench.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-ide-workbench", "identifier": "LiangshouX/dsh-ide-workbench", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/LiangshouX/dsh-ide-workbench", "url": "https://unstone.github.io/dsh-xray/p/LiangshouX__dsh-ide-workbench.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,13 +46,13 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">JetBrains-style IDE workbench for DeepSeek Harness (DSH): Project, Commit, Git and Terminal tool windows, embedded editor, chat file links and send-to-chat.</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/LiangshouX/dsh-ide-workbench" rel="nofollow ugc">LiangshouX/dsh-ide-workbench source on GitHub</a>
      · <a href="../registry.html#LiangshouX__dsh-ide-workbench">this plugin in the registry</a></p>
-  <p>LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands.</p>
+  <p>LiangshouX/dsh-ide-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can spawn subprocesses, executes system commands, uses eval / new Function.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×17 in authored code, e.g. scripts/make-offline.mjs:27, scripts/make-offline.mjs:27</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×19 in authored code, e.g. scripts/make-offline.mjs:27, scripts/make-offline.mjs:27</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. scripts/verify-split.mjs:320</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
   <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>locale</span> <span>slots</span> <span>subprocess</span> <span>webServer</span> <span>workspaceRegistry</span></p>
   

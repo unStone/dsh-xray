@@ -53,11 +53,11 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×2 in build output only, e.g. lib/executors/process.js:5, lib/executors/process.js:22</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>index.js:166</code> tools.register</li><li><code>index.js:191</code> tools.register</li><li><code>index.js:221</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>tools</span></p>
+  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>index.js:170</code> tools.register</li><li><code>index.js:195</code> tools.register</li><li><code>index.js:225</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>tools</span> <span>webServer</span></p>
   
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_BLENDER_EXE</span> <span>DSH_HOME</span> <span>DSH_UNITY_ADAPTER</span> <span>DSH_ENABLE_TEXTURE</span> <span>DSH_TEXTURE_RESOLUTION</span> <span>DSH_TEXTURE_OBJECTS</span> <span>DSH_SCENE_SOURCE</span> <span>DSH_LAYOUT_OBJECTS</span> <span>DSH_ASSET_LIBRARY</span> <span>DSH_ASSET_MODEL</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_BLENDER_EXE</span> <span>DSH_HOME</span> <span>PROGRAMFILES</span> <span>PREFIX</span> <span>DSH_UNITY_ADAPTER</span> <span>DSH_ENABLE_TEXTURE</span> <span>DSH_TEXTURE_RESOLUTION</span> <span>DSH_TEXTURE_OBJECTS</span> <span>DSH_SCENE_SOURCE</span> <span>DSH_LAYOUT_OBJECTS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

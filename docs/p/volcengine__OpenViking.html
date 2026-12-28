@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>volcengine/OpenViking — capability card (C2) · dsh-xray</title>
-<meta name="description" content="volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, reads credential-class env vars, powerful capability in test/example code only.">
+<meta name="description" content="volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, decodes base64 payloads, reads credential-class env vars.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/volcengine__OpenViking.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="volcengine/OpenViking — dsh plugin capability card">
-<meta property="og:description" content="volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, reads credential-class env vars, powerful capability in test/example code only.">
+<meta property="og:description" content="volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, decodes base64 payloads, reads credential-class env vars.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/volcengine__OpenViking.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenViking", "identifier": "volcengine/OpenViking", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, reads credential-class env vars, powerful capability in test/example code only.", "codeRepository": "https://github.com/volcengine/OpenViking", "url": "https://unstone.github.io/dsh-xray/p/volcengine__OpenViking.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenViking", "identifier": "volcengine/OpenViking", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, decodes base64 payloads, reads credential-class env vars.", "codeRepository": "https://github.com/volcengine/OpenViking", "url": "https://unstone.github.io/dsh-xray/p/volcengine__OpenViking.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,17 +46,17 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.</p>
-  <p class="lede">★ 41k+ ·
+  <p class="lede">★ 44k+ ·
      <a href="https://github.com/volcengine/OpenViking" rel="nofollow ugc">volcengine/OpenViking source on GitHub</a>
      · <a href="../registry.html#volcengine__OpenViking">this plugin in the registry</a></p>
-  <p>volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, reads credential-class env vars, powerful capability in test/example code only.</p>
+  <p>volcengine/OpenViking is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It runs code at install time, executes system commands, decodes base64 payloads, reads credential-class env vars.</p>
   
   <p class="lede"><b>A skill, not an installable plugin — ships SKILL.md with no plugin manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>runs code at install time</td><td><code>install_script</code></td><td>postinstall: node bin/postinstall.mjs</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×2 in authored code, e.g. bot/vikingbot/sandbox/backends/srt-wrapper.mjs:202, bot/vikingbot/sandbox/backends/srt-wrapper.mjs:357</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>AUTH_DIR, BRIDGE_TOKEN</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: tools/pre-execute</td></tr><tr><td>installable-looking manifest in fixtures only</td><td><code>dev_manifest</code></td><td>installable-looking manifest in fixtures only: examples/dsh-memory-plugin/package.json</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">917 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>runs code at install time</td><td><code>install_script</code></td><td>postinstall: node bin/postinstall.mjs</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×11 in authored code, e.g. bot/vikingbot/sandbox/backends/srt-wrapper.mjs:202, bot/vikingbot/sandbox/backends/srt-wrapper.mjs:357</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. frontend/packages/agentic-ui/src/voice/realtime/protocol.ts:122, frontend/packages/agentic-ui/src/components/file-viewer/adapters/diff/parse-envelope.ts:41</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>AUTH_DIR, BRIDGE_TOKEN</td></tr><tr><td>installable-looking manifest in fixtures only</td><td><code>dev_manifest</code></td><td>installable-looking manifest in fixtures only: examples/dsh-memory-plugin/package.json</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">4173 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
   
   
-  
+  <h2>Outbound domains</h2><p class="kv"><span>lf-data-3d.bytetos.com</span> <span>lf3-static.bytednsdoc.com</span> <span>api.vikingdb.cn-beijing.volces.com</span> <span>docs.openviking.net</span></p>
   <h2>Environment variables it reads</h2><p class="kv"><span>OPENVIKING_EXTRA_HEADERS</span> <span>BRIDGE_PORT</span> <span>AUTH_DIR</span> <span>BRIDGE_TOKEN</span> <span>OPENVIKING_PLUGIN_DIR</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin

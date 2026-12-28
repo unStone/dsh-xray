@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>STARDUSTLC666/deepseek-computer-use</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DSH 社区 Windows 桌面插件：窗口截图、界面控件、鼠标键盘、会话授权与操作审计。欢迎提交 issues 和 PR。</p>
+  <p class="lede">让 DeepSeek Harness 操作获准的 Windows 应用。查看窗口和控件，执行点击与输入，随时中断并回看操作记录。</p>
   <p class="lede">★ 5+ ·
      <a href="https://github.com/STARDUSTLC666/deepseek-computer-use" rel="nofollow ugc">STARDUSTLC666/deepseek-computer-use source on GitHub</a>
      · <a href="../registry.html#STARDUSTLC666__deepseek-computer-use">this plugin in the registry</a></p>
   <p>STARDUSTLC666/deepseek-computer-use is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, powerful capability in test/example code only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×10 in build output only, e.g. lib/bridge.js:2, lib/bridge.js:56</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. lib/tools.js:609</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: approval</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/index.js:131</code> tools.register</li><li><code>lib/index.js:51</code> Context or tools service passed to an unresolved helper</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>remote</span> <span>slots</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>dispose</span> <span>session/disposed</span> <span>session/event</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×7 in build output only, e.g. lib/bridge.js:2, lib/bridge.js:73</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. lib/tools.js:1025</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: approval</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>4 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/cua-scopes.js:69</code> tools.register</li><li><code>lib/cua-scopes.js:71</code> tools.register</li><li><code>lib/cua-scopes.js:76</code> tools.register</li><li><code>lib/index.js:339</code> tools.register</li><li><code>lib/cua-scopes.js:97</code> Cannot establish the tools service binding</li><li><code>lib/updater.js:52</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>computerUse</span> <span>connection</span> <span>locale</span> <span>ptcRuntime</span> <span>remote</span> <span>slots</span> <span>tools</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>theme/change</span></p>
   
-  
+  <h2>Environment variables it reads</h2><p class="kv"><span>LOCALAPPDATA</span> <span>DSH_HOME</span> <span>DSH_PROFILE</span> <span>DSH_CU_AUDIO</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

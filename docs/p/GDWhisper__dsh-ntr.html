@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GDWhisper/dsh-ntr — capability card (C3) · dsh-xray</title>
-<meta name="description" content="GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.">
+<meta name="description" content="GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/GDWhisper__dsh-ntr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="GDWhisper/dsh-ntr — dsh plugin capability card">
-<meta property="og:description" content="GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.">
+<meta property="og:description" content="GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/GDWhisper__dsh-ntr.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-ntr", "identifier": "GDWhisper/dsh-ntr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.", "codeRepository": "https://github.com/GDWhisper/dsh-ntr", "url": "https://unstone.github.io/dsh-xray/p/GDWhisper__dsh-ntr.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-ntr", "identifier": "GDWhisper/dsh-ntr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/GDWhisper/dsh-ntr", "url": "https://unstone.github.io/dsh-xray/p/GDWhisper__dsh-ntr.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>GDWhisper/dsh-ntr</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">让你的Deepseek harness成为一个统一的agent入口，轻松接入codebuddy、claude code、opencode、qoder | Make your Deepseek harness a unified agent gateway for easy integration with CodeBuddy, Claude Code, OpenCode, Qoder, and m</p>
+  <p class="lede">让你的Deepseek harness成为一个统一的agent入口，轻松接入codebuddy、claude code、opencode、qoder、codex、Antigravity | Make your Deepseek harness a unified agent gateway for easy integration with CodeBuddy, Claude Code, Open</p>
   <p class="lede">★ 100+ ·
      <a href="https://github.com/GDWhisper/dsh-ntr" rel="nofollow ugc">GDWhisper/dsh-ntr source on GitHub</a>
      · <a href="../registry.html#GDWhisper__dsh-ntr">this plugin in the registry</a></p>
-  <p>GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.</p>
+  <p>GDWhisper/dsh-ntr is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>[&#x27;./cordis.patch.yml&#x27;, &#x27;./presets/acp/acp.patch.yml&#x27;]</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. src/bridge.ts:10, src/bridge.ts:10</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. src/impl.ts:1684, src/impl.ts:1686</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>presets/acp/acp-guard.mjs:453</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>slots</span> <span>webServer</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/inbox/claimed</span> <span>agent/inbox/inserted</span> <span>agent/pre-step</span> <span>agent/request</span> <span>internal/service</span> <span>slots/changed</span> <span>tools/execute</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>cdn.jsdelivr.net</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>VITEST</span> <span>DSH_NTR_STATE_DIR</span> <span>PATHEXT</span> <span>DSH_ACP_CONFIG_FILE</span> <span>DSH_ACP_CATALOG_FILE</span> <span>ComSpec</span> <span>COMSPEC</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>[&#x27;./cordis.patch.yml&#x27;, &#x27;./presets/acp/acp.patch.yml&#x27;]</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×19 in authored code, e.g. src/bridge/advisor-diff.ts:11, src/bridge/agent-bridge.ts:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. src/impl/image.ts:99, src/impl/image.ts:101</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. src/bridge/interop-mcp-http.ts:138, src/bridge/interop-mcp-http.ts:144</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_NTR_INTEROP_TOKEN</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: tools/pre-execute</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>presets/acp/acp-guard.mjs:589</code> Cannot establish the tools service binding</li><li><code>presets/acp/acp-guard.mjs:603</code> Context or tools service passed to an unresolved helper</li><li><code>presets/acp/acp-guard.mjs:770</code> Cannot establish the tools service binding</li><li><code>src/bridge/advisor-tool.ts:201</code> Cannot establish the tools service binding</li><li><code>src/bridge/delegate-registration.ts:246</code> Cannot establish the tools service binding</li><li><code>src/bridge/virtual-tool-registration.ts:256</code> Cannot establish the tools service binding</li></ul><p class="lede">84 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>agentDefaultModel</span> <span>connection</span> <span>slots</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/inbox/claimed</span> <span>agent/inbox/inserted</span> <span>agent/pre-step</span> <span>agent/request</span> <span>internal/service</span> <span>slots/changed</span> <span>tools/change</span> <span>tools/execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>cursor.com</span> <span>antigravity.google</span> <span>junie.jetbrains.com</span> <span>opencode.ai</span> <span>cli.kiro.dev</span> <span>mistral.ai</span> <span>api.github.com</span> <span>cdn.jsdelivr.net</span> <span>pi.dev</span> <span>copilot.tencent.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>VITEST</span> <span>DSH_NTR_INTEROP_URL</span> <span>DSH_NTR_INTEROP_TOKEN</span> <span>DSH_ACP_CATALOG_FILE</span> <span>ComSpec</span> <span>COMSPEC</span> <span>DSH_ACP_CONFIG_FILE</span> <span>PATHEXT</span> <span>DSH_NTR_STATE_DIR</span> <span>XDG_DATA_HOME</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

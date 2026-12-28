@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaudi-XIX/dsh-agy-cli — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta name="description" content="Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Gaudi-XIX__dsh-agy-cli.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gaudi-XIX/dsh-agy-cli — dsh plugin capability card">
-<meta property="og:description" content="Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:description" content="Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Gaudi-XIX__dsh-agy-cli.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-agy-cli", "identifier": "Gaudi-XIX/dsh-agy-cli", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/Gaudi-XIX/dsh-agy-cli", "url": "https://unstone.github.io/dsh-xray/p/Gaudi-XIX__dsh-agy-cli.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-agy-cli", "identifier": "Gaudi-XIX/dsh-agy-cli", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.", "codeRepository": "https://github.com/Gaudi-XIX/dsh-agy-cli", "url": "https://unstone.github.io/dsh-xray/p/Gaudi-XIX__dsh-agy-cli.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>Gaudi-XIX/dsh-agy-cli</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">模型接入层：把本机已登录的 AGY 账号接成 DSH 的一个模型来源。生成流量由官方二进制签名发出；agent 循环、工具执行、审批与沙箱全部留在 DSH 里——只取它的模型，不把它的 agent 一起搬过来。仅支持 Windows。</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">在 DSH 里直接用你本机已登录的 Gemini 账号跑模型：每一轮请求由官方 Antigravity CLI 的 agy.exe 经官方 ACP 通道自己发出并签名，不反代、不模拟协议、不改二进制，凭据留在你本机的 Windows 凭据管理器；工具执行、权限审批和工作区沙箱仍归 DSH，每一步可见可拦；额度在面板里直接看，常用项在插件详情页里改；无输出默认 30 分钟自动收尾。走原来的套餐，不用</p>
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/Gaudi-XIX/dsh-agy-cli" rel="nofollow ugc">Gaudi-XIX/dsh-agy-cli source on GitHub</a>
      · <a href="../registry.html#Gaudi-XIX__dsh-agy-cli">this plugin in the registry</a></p>
-  <p>Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
+  <p>Gaudi-XIX/dsh-agy-cli is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×31 in authored code, e.g. scripts/agy-protocol-experiment.mjs:1, scripts/agy-protocol-experiment.mjs:65</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. src/agy/keepalive.ts:132, src/agy/keepalive.ts:160</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. scripts/dsh-permission-matrix-smoke.mjs:369, scripts/dsh-permission-matrix-smoke.mjs:377</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_AGY_KEYRING_BLOB</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×31 in authored code, e.g. probes/agy-plugin-probe.mjs:4, probes/agy-plugin-probe.mjs:60</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. scripts/build-client-smoke.mjs:30</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. probes/agy-plugin-probe.mjs:81, src/agy/keepalive.ts:133</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. scripts/dsh-permission-matrix-smoke.mjs:369, scripts/dsh-permission-matrix-smoke.mjs:377</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_AGY_KEYRING_BLOB</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>approval</span> <span>llm</span> <span>locale</span> <span>permissionPresets</span> <span>sandboxPolicy</span> <span>sessions</span> <span>slots</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>approval</span> <span>configForms</span> <span>llm</span> <span>locale</span> <span>permissionPresets</span> <span>sandboxPolicy</span> <span>sessions</span> <span>slots</span> <span>webServer</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>antigravity.google</span> <span>daily-cloudcode-pa.googleapis.com</span> <span>cloudcode-pa.googleapis.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>AGY_QUOTA_EXPERIMENT</span> <span>LOCALAPPDATA</span> <span>DSH_SMOKE_PROVIDER_SPEC</span> <span>npm_execpath</span> <span>DSH_SMOKE_TEMP_ROOT</span> <span>npm_config_cache</span> <span>NPM_CONFIG_CACHE</span> <span>TEMP</span> <span>DSH_SMOKE_DSH_ENTRY</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>daily-cloudcode-pa.googleapis.com</span> <span>antigravity.google</span> <span>cloudcode-pa.googleapis.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>AGY_QUOTA_EXPERIMENT</span> <span>LOCALAPPDATA</span> <span>DSH_HOME</span> <span>DSH_SMOKE_PROVIDER_SPEC</span> <span>npm_execpath</span> <span>DSH_SMOKE_TEMP_ROOT</span> <span>npm_config_cache</span> <span>NPM_CONFIG_CACHE</span> <span>TEMP</span> <span>DSH_SMOKE_DSH_ENTRY</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

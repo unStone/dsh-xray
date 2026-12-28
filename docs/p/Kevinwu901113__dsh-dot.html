@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevinwu901113/dsh-dot — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.">
+<meta name="description" content="Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Kevinwu901113__dsh-dot.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kevinwu901113/dsh-dot — dsh plugin capability card">
-<meta property="og:description" content="Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.">
+<meta property="og:description" content="Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Kevinwu901113__dsh-dot.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-dot", "identifier": "Kevinwu901113/dsh-dot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.", "codeRepository": "https://github.com/Kevinwu901113/dsh-dot", "url": "https://unstone.github.io/dsh-xray/p/Kevinwu901113__dsh-dot.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-dot", "identifier": "Kevinwu901113/dsh-dot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.", "codeRepository": "https://github.com/Kevinwu901113/dsh-dot", "url": "https://unstone.github.io/dsh-xray/p/Kevinwu901113__dsh-dot.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">住在自己手机上的角色，DeepSeek Harness (dsh) 插件：自带 Android 手机、她自己的 QQ、来自真实事件的记忆与日记、两次对话之间的生活（幕间）、可选 VM 电脑。A character who lives on her own phone, for DSH.</p>
-  <p class="lede">★ 5+ ·
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/Kevinwu901113/dsh-dot" rel="nofollow ugc">Kevinwu901113/dsh-dot source on GitHub</a>
      · <a href="../registry.html#Kevinwu901113__dsh-dot">this plugin in the registry</a></p>
-  <p>Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 payloads.</p>
+  <p>Kevinwu901113/dsh-dot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×16 in authored code, e.g. src/doctor.js:5, src/computer/docker.js:3</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/qq/qq.js:842</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. scripts/prompts.mjs:290</td></tr><tr><td>reads credential-class env vars in development tooling the package does not ship</td><td><code>token_env_tooling</code></td><td>in development tooling the package does not ship: DEEPSEEK_API_KEY, DSH_BENCH_MAX_TOKENS_CAP</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>8 static tool registration point(s).</p><ul><li><code>src/interlude/core.js:1278</code> tools.register</li><li><code>src/interlude/core.js:1291</code> tools.register</li><li><code>src/memory/memory.js:667</code> tools.register</li><li><code>src/memory/memory.js:696</code> tools.register</li><li><code>src/phone/phone.js:946</code> tools.register</li><li><code>src/phone/phone.js:967</code> tools.register</li><li><code>src/qq/qq.js:1286</code> tools.register</li><li><code>src/qq/qq.js:1298</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agentDefaultModel</span> <span>dshComputer</span> <span>llm</span> <span>locale</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>approval/request</span> <span>session/event</span> <span>tools/post-execute</span> <span>tools/pre-execute</span> <span>tools/result</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>dl.google.com</span> <span>ghfast.top</span> <span>typ0.space</span> <span>developer.android.com</span> <span>api.siliconflow.cn</span> <span>dashscope.aliyuncs.com</span> <span>hf-mirror.com</span> <span>gh-proxy.com</span> <span>mirror.ghproxy.com</span> <span>api.github.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_COMPUTER_MSB</span> <span>PORT</span> <span>DSH_DOT_HOME</span> <span>DSH_COMPUTER_DOCKER</span> <span>HF_ENDPOINT</span> <span>MOBILEMCP_LEGACY_ROBOT</span> <span>MSB_HOME</span> <span>HTTPS_PROXY</span> <span>https_proxy</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>webServer, system-prompt/assemble, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×24 in authored code, e.g. src/doctor.js:5, src/computer/docker.js:3</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/qq/qq.js:734</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. scripts/prompts.mjs:223</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>4 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/computer/vm.js:408</code> tools.register</li><li><code>src/phone/phone.js:1115</code> tools.register</li><li><code>src/phone/phone.js:1136</code> tools.register</li><li><code>src/qq/qq.js:1197</code> tools.register</li><li><code>src/compat/tools.js:17</code> Context or tools service passed to an unresolved helper</li><li><code>src/trunk/index.js:437</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>connection</span> <span>dshComputer</span> <span>dshPhone</span> <span>dshQq</span> <span>locale</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>subagents</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/pre-step</span> <span>llm/stream</span> <span>page</span> <span>session/event</span> <span>system-prompt/assemble</span> <span>tools/change</span> <span>tools/execute</span> <span>tools/pre-execute</span> <span>tools/result</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>www.example.com</span> <span>dl.google.com</span> <span>ghfast.top</span> <span>developer.android.com</span> <span>tmpfiles.org</span> <span>api.deepseek.com</span> <span>api.siliconflow.cn</span> <span>dashscope.aliyuncs.com</span> <span>hf-mirror.com</span> <span>qqdl.gtimg.cn</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_DOT_HOME</span> <span>DSH_HOME</span> <span>DSH_COMPUTER_MSB</span> <span>PORT</span> <span>DSH_COMPUTER_DOCKER</span> <span>DSH_DOT_FACTS</span> <span>HF_ENDPOINT</span> <span>MSB_HOME</span> <span>HTTPS_PROXY</span> <span>https_proxy</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

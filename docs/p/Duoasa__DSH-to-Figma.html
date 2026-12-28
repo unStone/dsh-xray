@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>Duoasa/DSH-to-Figma</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">让 DeepSeek Harness 用自然语言读取、创建和编辑 Figma 设计，支持组件与变量、原生动效、截图与素材导出，并提供能力检测、文件重连和内置指南。本地模式不消耗官方 Figma MCP 调用额度。Native Figma design &amp; motion tools for DSH.</p>
-  <p class="lede">★ 50+ ·
+  <p class="lede">让 DSH 等 Agent 用自然语言读取、创建和编辑 Figma 设计，支持组件与变量、原生动效、截图与素材导出，并提供能力检测、文件重连和内置指南。本地模式不消耗官方 Figma MCP 调用额度。 原生支持 DSH ， 也可搭配 Codex / ClaudeCode 等其他 Agent 使用。</p>
+  <p class="lede">★ 100+ ·
      <a href="https://github.com/Duoasa/DSH-to-Figma" rel="nofollow ugc">Duoasa/DSH-to-Figma source on GitHub</a>
      · <a href="../registry.html#Duoasa__DSH-to-Figma">this plugin in the registry</a></p>
   <p>Duoasa/DSH-to-Figma is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. cli.mjs:7, cli.mjs:7</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. companion/code.js:497, companion/runtime.js:279</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. lib/assets.mjs:17</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×2 in build output only, e.g. lib/bridge.mjs:23, lib/oauth.mjs:32</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.mjs:61</code> tools.register</li><li><code>index.mjs:59</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. cli.mjs:7, cli.mjs:7</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. companion/code.js:2533, companion/runtime.js:451</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. companion/compare.js:27</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×2 in build output only, e.g. lib/bridge.mjs:44, lib/oauth.mjs:32</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.mjs:73</code> tools.register</li><li><code>index.mjs:71</code> Context or tools service passed to an unresolved helper</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>skills</span> <span>systemPrompt</span> <span>tools</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent/disposed</span> <span>internal/plugin</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>www.figma.com</span> <span>figma.com</span> <span>developers.figma.com</span> <span>mcp.figma.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_FIGMA_DISABLED</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>PROGRAMFILES</span> <span>LOCALAPPDATA</span> <span>DSH_HOME</span> <span>DSH_FIGMA_DISABLED</span> <span>DSH_FIGMA_BROWSER_EXECUTABLE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

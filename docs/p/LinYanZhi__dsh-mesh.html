@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>LinYanZhi/dsh-mesh</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Multi-node AI network for DeepSeek Harness: PC + phone mesh, cross-device delegation, and direct desktop control.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">dsh-mesh：把你自己多台电脑/手机上的 DSH 连成一个 AI 网络——局域网优先、跨机文件传输、AI 互相委托（Windows 优先，Early 0.x）。 | LAN-first multi-node AI network for DeepSeek Harness: cross-machine file transfer and agent-to-agent delegation.</p>
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/LinYanZhi/dsh-mesh" rel="nofollow ugc">LinYanZhi/dsh-mesh source on GitHub</a>
      · <a href="../registry.html#LinYanZhi__dsh-mesh">this plugin in the registry</a></p>
   <p>LinYanZhi/dsh-mesh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×55 in authored code, e.g. tools/ops/mesh-restart.mjs:12, tools/ops/mesh-restart.mjs:12</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×15 in authored code, e.g. tools/pc-helper/pc-desktop-helper.mjs:44, tools/phone-kit/phone-pc-daemon.mjs:42</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_MESH_HOST_TOKEN_FILE, SAKURA_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./packages/dsh-mesh/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×39 in authored code, e.g. packages/dsh-mesh-node/scripts/mesh-health.mjs:12, packages/dsh-mesh-node/scripts/mesh-health.mjs:12</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×15 in authored code, e.g. packages/dsh-mesh-node/src/e2e-channel.js:62, packages/dsh-mesh-node/src/e2e-channel.js:169</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_MESH_HOST_TOKEN_FILE, SAKURA_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/dsh-mesh-ui/lib/client.js:4566</code> Cannot establish the tools service binding</li><li><code>packages/dsh-mesh/lib/client.js:4566</code> Cannot establish the tools service binding</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>relay.example.com</span> <span>api.natfrp.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_MESH_HOME</span> <span>DSH_MESH_REPO</span> <span>DSH_MESH_HOST_TOKEN_FILE</span> <span>DSH_HOME</span> <span>DSH_MESH_HOST_PORT</span> <span>LOCALAPPDATA</span> <span>USERPROFILE</span> <span>DSH_NODE_EXEC</span> <span>COMPUTERNAME</span> <span>HOSTNAME</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_MESH_HOME</span> <span>DSH_HOME</span> <span>DSH_MESH_HOST_TOKEN_FILE</span> <span>DSH_MESH_HOST_PORT</span> <span>DSH_MESH_ALERT_DEDUPE_MS</span> <span>DSH_MESH_ALERTS_MAX_BYTES</span> <span>LOCALAPPDATA</span> <span>DSH_MESH_REPO</span> <span>USERPROFILE</span> <span>DSH_NODE_EXEC</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

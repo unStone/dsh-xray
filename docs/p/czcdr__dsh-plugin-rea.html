@@ -46,7 +46,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">第三方适配插件：把上游 REA（github.com/morluto/rea）的 MCP 服务接入 DeepSeek Harness，提供 mcp__rea__* 工具。2.x 会自动准备 Node、REA CLI、JDK 与 Ghidra 并把那一行接好；逆向分析能力全部由上游 REA 提供。</p>
-  <p class="lede">★ 50+ ·
+  <p class="lede">★ 100+ ·
      <a href="https://github.com/czcdr/dsh-plugin-rea" rel="nofollow ugc">czcdr/dsh-plugin-rea source on GitHub</a>
      · <a href="../registry.html#czcdr__dsh-plugin-rea">this plugin in the registry</a></p>
   <p>czcdr/dsh-plugin-rea is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, reads credential-class env vars.</p>
@@ -54,7 +54,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×29 in authored code, e.g. bin/rea-shim.mjs:17, bin/rea-shim.mjs:17</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. scripts/audit-manifest.mjs:240, scripts/audit-manifest.mjs:309</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>REA_BUNDLE_LOCK_TOKEN</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.mjs:64</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>webServer</span></p>
   
   
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>REA_BUNDLE_ROOT</span> <span>REA_BUNDLE_AUTO_PROVISION</span> <span>SystemRoot</span> <span>SYSTEMROOT</span> <span>ProgramFiles</span> <span>ComSpec</span> <span>COMSPEC</span> <span>REA_BUNDLE_SHIM_REEXEC</span> <span>USERPROFILE</span></p>

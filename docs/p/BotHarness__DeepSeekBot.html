@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BotHarness/DeepSeekBot — capability card (C2) · dsh-xray</title>
-<meta name="description" content="BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, decodes base64 payloads, starts a network server, reads credential-class env vars.">
+<meta name="description" content="BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, uses eval / new Function, decodes base64 payloads, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/BotHarness__DeepSeekBot.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BotHarness/DeepSeekBot — dsh plugin capability card">
-<meta property="og:description" content="BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, decodes base64 payloads, starts a network server, reads credential-class env vars.">
+<meta property="og:description" content="BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, uses eval / new Function, decodes base64 payloads, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/BotHarness__DeepSeekBot.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DeepSeekBot", "identifier": "BotHarness/DeepSeekBot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, decodes base64 payloads, starts a network server, reads credential-class env vars.", "codeRepository": "https://github.com/BotHarness/DeepSeekBot", "url": "https://unstone.github.io/dsh-xray/p/BotHarness__DeepSeekBot.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DeepSeekBot", "identifier": "BotHarness/DeepSeekBot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, uses eval / new Function, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/BotHarness/DeepSeekBot", "url": "https://unstone.github.io/dsh-xray/p/BotHarness__DeepSeekBot.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">Open-source GrokBot alternative built on DeepSeek Harness. Build your personal bot team: multiple personal agents with persistent memory, identities and permissions, extensible through DSH plugins.｜基于</p>
-  <p class="lede">★ 500+ ·
+  <p class="lede">★ 1.1k ·
      <a href="https://github.com/BotHarness/DeepSeekBot" rel="nofollow ugc">BotHarness/DeepSeekBot source on GitHub</a>
      · <a href="../registry.html#BotHarness__DeepSeekBot">this plugin in the registry</a></p>
-  <p>BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, decodes base64 payloads, starts a network server, reads credential-class env vars.</p>
+  <p>BotHarness/DeepSeekBot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, uses eval / new Function, decodes base64 payloads, starts a network server.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×62 in authored code, e.g. apps/mobile/app.config.js:1, apps/mobile/app.config.js:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×9 in authored code, e.g. .agents/skills/answer-me-with-html/scripts/am.mjs:11723, .agents/skills/answer-me-with-html/scripts/am.mjs:11759</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. apps/mobile/scripts/stream-replay.mjs:59, apps/mobile/scripts/tob-authkit-browser.mjs:43</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>EXPO_PUBLIC_MOBILE_POSTHOG_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">3522 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×69 in authored code, e.g. apps/mobile/app.config.js:1, apps/mobile/app.config.js:1</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. .agents/skills/answer-me-with-html/scripts/am.mjs:27</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×7 in authored code, e.g. .agents/skills/answer-me-with-html/scripts/am.mjs:11723, .agents/skills/answer-me-with-html/scripts/am.mjs:11759</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. apps/mobile/scripts/stream-replay.mjs:66, apps/mobile/scripts/tob-authkit-browser.mjs:44</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>EXPO_PUBLIC_MOBILE_POSTHOG_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">7272 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
   
   
-  <h2>Outbound domains</h2><p class="kv"><span>api.workos.com</span> <span>market.botharness.ai</span> <span>schemas.android.com</span> <span>openfontlicense.org</span> <span>answer-me-with-html.com</span> <span>api.elevenlabs.io</span> <span>tailscale.com</span> <span>mise.jdx.dev</span> <span>connect.botharness.ai</span> <span>my-mac.tailnet.ts.net</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>EXPO_PUBLIC_BUILD_COMMIT</span> <span>EXPO_PUBLIC_BUILD_BRANCH</span> <span>EXPO_PUBLIC_BUILD_TIME</span> <span>GOOGLE_SERVICES_JSON</span> <span>DEEPSEEKBOT_APP_VARIANT</span> <span>BOTHARNESS_BUILD_SHA</span> <span>EAS_BUILD_GIT_COMMIT_HASH</span> <span>BOTHARNESS_BUILD_TIME</span> <span>BOTHARNESS_MOBILE_WEB_PREVIEW</span> <span>XDG_CACHE_HOME</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.workos.com</span> <span>tobs.app</span> <span>market.botharness.ai</span> <span>botharness.ai</span> <span>schemas.android.com</span> <span>openfontlicense.org</span> <span>answer-me-with-html.com</span> <span>api.elevenlabs.io</span> <span>tailscale.com</span> <span>mise.jdx.dev</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>EXPO_PUBLIC_BUILD_COMMIT</span> <span>EXPO_PUBLIC_BUILD_BRANCH</span> <span>EXPO_PUBLIC_BUILD_TIME</span> <span>GOOGLE_SERVICES_JSON</span> <span>BOTHARNESS_MOBILE_ACCOUNT_PREVIEW</span> <span>DEEPSEEKBOT_APP_VARIANT</span> <span>BOTHARNESS_BUILD_SHA</span> <span>EAS_BUILD_GIT_COMMIT_HASH</span> <span>BOTHARNESS_BUILD_TIME</span> <span>BOTHARNESS_MOBILE_WEB_PREVIEW</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

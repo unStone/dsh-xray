@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YunzhouLi-hub/dsh-overall-mcp — capability card (C3) · dsh-xray</title>
-<meta name="description" content="YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta name="description" content="YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval in development tooling the package does not ship.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/YunzhouLi-hub__dsh-overall-mcp.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="YunzhouLi-hub/dsh-overall-mcp — dsh plugin capability card">
-<meta property="og:description" content="YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta property="og:description" content="YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval in development tooling the package does not ship.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/YunzhouLi-hub__dsh-overall-mcp.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-overall-mcp", "identifier": "YunzhouLi-hub/dsh-overall-mcp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.", "codeRepository": "https://github.com/YunzhouLi-hub/dsh-overall-mcp", "url": "https://unstone.github.io/dsh-xray/p/YunzhouLi-hub__dsh-overall-mcp.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-overall-mcp", "identifier": "YunzhouLi-hub/dsh-overall-mcp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval in development tooling the package does not ship.", "codeRepository": "https://github.com/YunzhouLi-hub/dsh-overall-mcp", "url": "https://unstone.github.io/dsh-xray/p/YunzhouLi-hub__dsh-overall-mcp.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,15 +49,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 10+ ·
      <a href="https://github.com/YunzhouLi-hub/dsh-overall-mcp" rel="nofollow ugc">YunzhouLi-hub/dsh-overall-mcp source on GitHub</a>
      · <a href="../registry.html#YunzhouLi-hub__dsh-overall-mcp">this plugin in the registry</a></p>
-  <p>YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.</p>
+  <p>YunzhouLi-hub/dsh-overall-mcp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval in development tooling the package does not ship.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×2 in authored code, e.g. index.js:13, index.js:1219</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>13 static tool registration point(s).</p><ul><li><code>index.js:3697</code> tool factory</li><li><code>index.js:3704</code> tool factory</li><li><code>index.js:3713</code> tool factory</li><li><code>index.js:3734</code> tool factory</li><li><code>index.js:3746</code> tool factory</li><li><code>index.js:3763</code> tool factory</li><li><code>index.js:3783</code> tool factory</li><li><code>index.js:3795</code> tool factory</li><li><code>index.js:3809</code> tool factory</li><li><code>index.js:3816</code> tool factory</li><li><code>index.js:3832</code> tool factory</li><li><code>index.js:3848</code> tool factory</li><li><code>index.js:3862</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. index.js:19, index.js:1050</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×2 in development tooling the package does not ship, e.g. tools/render-detail.mjs:44, tools/render-market-tab.mjs:729</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. index.js:5263, index.js:5265</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>13 static tool registration point(s).</p><ul><li><code>index.js:13297</code> tool factory</li><li><code>index.js:13304</code> tool factory</li><li><code>index.js:13313</code> tool factory</li><li><code>index.js:13330</code> tool factory</li><li><code>index.js:13342</code> tool factory</li><li><code>index.js:13359</code> tool factory</li><li><code>index.js:13379</code> tool factory</li><li><code>index.js:13391</code> tool factory</li><li><code>index.js:13405</code> tool factory</li><li><code>index.js:13412</code> tool factory</li><li><code>index.js:13428</code> tool factory</li><li><code>index.js:13444</code> tool factory</li><li><code>index.js:13453</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>llm</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>session/event</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>smithery.ai</span> <span>hub.docker.com</span> <span>clawhub.ai</span> <span>pypi.org</span> <span>cdn.jsdelivr.net</span> <span>registry.smithery.ai</span> <span>0sand1s.co.uk</span> <span>api.skillhub.cn</span> <span>images.weserv.nl</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_BIN</span> <span>DSH_HOME</span> <span>APPDATA</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>clawhub.ai</span> <span>hub.docker.com</span> <span>0sand1s.co.uk</span> <span>cdn.jsdelivr.net</span> <span>registry.smithery.ai</span> <span>skillhub.cn</span> <span>api.skillhub.cn</span> <span>pypi.org</span> <span>smithery.ai</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>APPDATA</span> <span>DSH_HOME</span> <span>DSH_BIN</span> <span>DSH_OVERALL_MCP_UPDATE_CDN</span> <span>DSH_OVERALL_MCP_AUTO_INSTALL</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

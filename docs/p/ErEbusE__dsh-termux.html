@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ErEbusE/dsh-termux — capability card (C2) · dsh-xray</title>
-<meta name="description" content="ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands.">
+<meta name="description" content="ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, reads credential-class env vars.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/ErEbusE__dsh-termux.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ErEbusE/dsh-termux — dsh plugin capability card">
-<meta property="og:description" content="ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands.">
+<meta property="og:description" content="ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, reads credential-class env vars.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/ErEbusE__dsh-termux.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-termux", "identifier": "ErEbusE/dsh-termux", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands.", "codeRepository": "https://github.com/ErEbusE/dsh-termux", "url": "https://unstone.github.io/dsh-xray/p/ErEbusE__dsh-termux.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-termux", "identifier": "ErEbusE/dsh-termux", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, reads credential-class env vars.", "codeRepository": "https://github.com/ErEbusE/dsh-termux", "url": "https://unstone.github.io/dsh-xray/p/ErEbusE__dsh-termux.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>ErEbusE/dsh-termux</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">在 Termux(Android)上运行 DeepSeek Harness(dsh)。Run DeepSeek Harness(dsh) on Termux (Android).</p>
-  <p class="lede">★ 5+ ·
+  <p class="lede">Run DeepSeek Harness (dsh) on Android Termux (arm64) via glibc — no root, no proot, no native rebuilds.</p>
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/ErEbusE/dsh-termux" rel="nofollow ugc">ErEbusE/dsh-termux source on GitHub</a>
      · <a href="../registry.html#ErEbusE__dsh-termux">this plugin in the registry</a></p>
-  <p>ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands.</p>
+  <p>ErEbusE/dsh-termux is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, reads credential-class env vars.</p>
   
   <p class="lede"><b>No dsh integration found — this repository carries the dsh-plugin topic but shows no sign of connecting to dsh</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. patches/apply.mjs:11, patches/apply.mjs:11</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. patches/apply.mjs:11, patches/apply.mjs:11</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   
   <h2>Hooks it attaches</h2><p class="kv"><span>webserver/authorize</span></p>
-  
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_PATCH_RULES</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>GITHUB_TOKEN</span> <span>GH_TOKEN</span> <span>DSH_PATCH_RULES</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

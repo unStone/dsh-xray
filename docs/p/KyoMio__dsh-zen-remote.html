@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KyoMio/dsh-zen-remote — capability card (C3) · dsh-xray</title>
-<meta name="description" content="KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta name="description" content="KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/KyoMio__dsh-zen-remote.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="KyoMio/dsh-zen-remote — dsh plugin capability card">
-<meta property="og:description" content="KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:description" content="KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/KyoMio__dsh-zen-remote.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-zen-remote", "identifier": "KyoMio/dsh-zen-remote", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/KyoMio/dsh-zen-remote", "url": "https://unstone.github.io/dsh-xray/p/KyoMio__dsh-zen-remote.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-zen-remote", "identifier": "KyoMio/dsh-zen-remote", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.", "codeRepository": "https://github.com/KyoMio/dsh-zen-remote", "url": "https://unstone.github.io/dsh-xray/p/KyoMio__dsh-zen-remote.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>KyoMio/dsh-zen-remote</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Use DeepSeek Harness from your phone or another computer. Host: mobile UI, pairing-code gateway, PWA and Web Push, plus sharing chosen sessions. Client: those sessions appear in another DSH desktop&#x27;s </p>
+  <p class="lede">Mobile PWA, lock-screen Web Push, and E2EE multi-machine remote control for DeepSeek Harness (DSH). Zero public IP, self-hostable. DeepSeek Harness 手机免装 PWA 远程操控、锁屏推送与多机加密互联插件。</p>
   <p class="lede">★ 10+ ·
      <a href="https://github.com/KyoMio/dsh-zen-remote" rel="nofollow ugc">KyoMio/dsh-zen-remote source on GitHub</a>
      · <a href="../registry.html#KyoMio__dsh-zen-remote">this plugin in the registry</a></p>
-  <p>KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
+  <p>KyoMio/dsh-zen-remote is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×8 in authored code, e.g. lan-gate.mjs:121, scripts/cdp-probe.mjs:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×4 in authored code, e.g. pwa/inject.js:113, src/invoke-binary.ts:85</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×7 in authored code, e.g. scripts/cdp-probe.mjs:7, scripts/cdp-probe.mjs:8</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>LAN_GATE_RELAY_SECRET, LAN_GATE_UPSTREAM_TOKEN_URL</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>2 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>dsh-push.mjs:394</code> tools.register</li><li><code>dsh-push.mjs:394</code> tool factory</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
-  <h2>Services it injects</h2><p class="kv"><span>layout</span> <span>locale</span> <span>sessionLogDownload</span> <span>sessions</span> <span>slots</span> <span>workspaces</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>loader/volatile-update</span> <span>session/event</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>dsh.example.com</span> <span>tea.example.com</span> <span>myserver.example.com</span> <span>caddyserver.com</span> <span>dash.cloudflare.com</span> <span>h.example.com</span> <span>mybox.example.com</span> <span>www.cloudflare.com</span> <span>developers.cloudflare.com</span> <span>gh-proxy.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_CLIENT_VERSION</span> <span>LC_ALL</span> <span>DSH_PUSH_LANG</span> <span>DSH_PUSH_APPROVAL_GRACE_MS</span> <span>DSH_DESKTOP_NODE_EXECUTABLE</span> <span>LAN_GATE_UPSTREAM_TOKEN_URL</span> <span>LAN_GATE_RELAY_SECRET</span> <span>LAN_GATE_ALLOW_HTTP_PUSH</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, systemPrompt, webServer</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×16 in authored code, e.g. lan-gate.mjs:230, gateway-server/src/bootstrap.ts:19</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×11 in authored code, e.g. pwa/direct-client.js:330, pwa/inject.js:2181</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×10 in authored code, e.g. lan-gate-server.cjs:5214, lan-gate-server.cjs:5280</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>LAN_GATE_HOSTED_KEY_PATH, LAN_GATE_HOSTED_SECRET, LAN_GATE_RELAY_SECRET, LAN_GATE_UPSTREAM_TOKEN_URL, ZR_GATEWAY_SECRET</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>dsh-push.mjs:367</code> tools.register</li><li><code>dsh-push.mjs:367</code> tool factory</li><li><code>lan-gate.mjs:201</code> Context or tools service passed to an unresolved helper</li><li><code>lan-gate.mjs:207</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>configForms</span> <span>connection</span> <span>fileUploads</span> <span>layout</span> <span>locale</span> <span>sessionLogDownload</span> <span>sessionPersistence</span> <span>sessionQuery</span> <span>sessions</span> <span>slots</span> <span>subprocess</span> <span>systemPrompt</span> <span>tools</span> <span>typertGateway</span> <span>uiWorkspace</span> <span>webServer</span> <span>workspaces</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>loader/volatile-update</span> <span>session/event</span> <span>webserver/request</span> <span>workspace/session-deleted</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>zen-remote.com</span> <span>zr.example.com</span> <span>dsh.example.com</span> <span>tea.example.com</span> <span>api.github.com</span> <span>dash.cloudflare.com</span> <span>caddyserver.com</span> <span>gh-proxy.com</span> <span>ghfast.top</span> <span>console.zen-remote.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>LAN_GATE_HOSTED_PORT</span> <span>ZR_GATEWAY_SECRET</span> <span>DSH_PUSH_LANG</span> <span>DSH_PUSH_APPROVAL_GRACE_MS</span> <span>LAN_GATE_PROFILE_NODE_MODULES</span> <span>LAN_GATE_UPSTREAM_TOKEN_URL</span> <span>LAN_GATE_RELAY_SECRET</span> <span>LAN_GATE_HOSTED_SECRET</span> <span>LAN_GATE_HOSTED_ENABLED</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">DeepSeek Harness (DeepSeek 官方 agent 浏览器 UI) fnOS 应用 — 本地常驻服务</p>
-  <p class="lede">★ 50+ ·
+  <p class="lede">★ 100+ ·
      <a href="https://github.com/techysy/deepseek-harness-fnos" rel="nofollow ugc">techysy/deepseek-harness-fnos source on GitHub</a>
      · <a href="../registry.html#techysy__deepseek-harness-fnos">this plugin in the registry</a></p>
   <p>techysy/deepseek-harness-fnos is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It executes system commands, uses eval / new Function, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>Not a plugin — depends on dsh packages but declares no plugin manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×16 in authored code, e.g. cmd/dashboard.js:21, cmd/dashboard.js:21</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. scripts/test_polyfill_header.js:39</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. cmd/dashboard.js:1612</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>TRIM_API_TOKEN</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>executes system commands</td><td><code>exec</code></td><td>×22 in authored code, e.g. cmd/dashboard.js:21, cmd/dashboard.js:21</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×3 in authored code, e.g. scripts/smoke-test.mjs:212, scripts/test_polyfill_header.js:39</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×6 in authored code, e.g. cmd/dashboard.js:2186, cmd/dashboard.js:2448</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>TRIM_API_TOKEN</td></tr><tr><td>ships no manifest</td><td><code>no_manifest</code></td><td>uses 4 services, 0 tool regs, no manifest</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>locale</span> <span>slots</span> <span>webServer</span></p>
   
-  
-  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>registry.npmmirror.com</span> <span>gitee.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DATA_DIR</span> <span>WORK_HOME</span> <span>TRIM_DATA_SHARE_PATHS</span> <span>APP_DIR</span> <span>TRIM_API_TOKEN</span> <span>DSH_HOME</span> <span>DSH_PORT</span> <span>DASH_PORT</span> <span>CMD_MAIN</span> <span>MANIFEST</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>registry.npmmirror.com</span> <span>gitee.com</span> <span>applink.feishu.cn</span> <span>office.app.5ddd.com</span> <span>a.b.techysy.fnos.net</span> <span>bad.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DATA_DIR</span> <span>FNOS_CONTROL_SOCK</span> <span>WORK_HOME</span> <span>TRIM_DATA_SHARE_PATHS</span> <span>APP_DIR</span> <span>DASH_PORT</span> <span>TRIM_API_TOKEN</span> <span>COREPACK_HOME</span> <span>NPM_CONFIG_STORE_DIR</span> <span>DSH_FNOS_DATA_DIR</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

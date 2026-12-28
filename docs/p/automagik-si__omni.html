@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>automagik-si/omni — capability card (C3) · dsh-xray</title>
+<meta name="description" content="automagik-si/omni is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, can spawn subprocesses.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/automagik-si__omni.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="automagik-si/omni — dsh plugin capability card">
+<meta property="og:description" content="automagik-si/omni is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, can spawn subprocesses.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/automagik-si__omni.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "omni", "identifier": "automagik-si/omni", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "automagik-si/omni is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, can spawn subprocesses.", "codeRepository": "https://github.com/automagik-si/omni", "url": "https://unstone.github.io/dsh-xray/p/automagik-si__omni.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>automagik-si/omni</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">Universal event-driven omnichannel platform for AI agents to communicate across any messaging platform</p>
+  <p class="lede">★ 50+ ·
+     <a href="https://github.com/automagik-si/omni" rel="nofollow ugc">automagik-si/omni source on GitHub</a>
+     · <a href="../registry.html#automagik-si__omni">this plugin in the registry</a></p>
+  <p>automagik-si/omni is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, can spawn subprocesses.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>runs code at install time</td><td><code>install_script</code></td><td>postinstall: node scripts/postinstall-pin-version.cjs</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, systemPrompt, tools/pre-execute</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×30 in authored code, e.g. apps/automagik.mjs:15, apps/automagik.mjs:15</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×23 in authored code, e.g. apps/omni-canvas-dsh/client.js:1231, apps/omni-canvas-dsh/client.js:2791</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. deploy/admin-ui/server.mjs:206</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>EVENT_STREAM_MAX_PER_KEY, META_APP_SECRET, META_VERIFY_TOKEN, OMNI_API_KEY</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>26 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>apps/omni-canvas-dsh/src/host/canvas.js:31</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/backfill.js:577</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/backfill.js:592</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/backfill.js:599</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/commitments.js:256</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/commitments.js:269</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/commitments.js:275</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/needs-staff.js:82</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:443</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:466</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:556</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:737</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:758</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/reading.js:501</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/reading.js:519</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:288</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:856</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:877</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:890</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:921</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:942</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:389</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:417</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:439</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:672</code> tool factory</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:821</code> tool factory</li><li><code>apps/omni-canvas-dsh/src/host/canvas.js:31</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/backfill.js:577</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/backfill.js:592</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/backfill.js:599</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/commitments.js:256</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/commitments.js:269</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/commitments.js:275</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/needs-staff.js:82</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:443</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:466</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:556</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:737</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/omni-api.js:758</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/reading.js:501</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/reading.js:519</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:288</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:856</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:877</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:890</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:921</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/subscriptions.js:942</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:389</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:417</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:439</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:672</code> Cannot establish the tools service binding</li><li><code>apps/omni-channels-dsh/src/host/thread-tools.js:821</code> Cannot establish the tools service binding</li></ul><p class="lede">1556 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>omniChannels</span> <span>omniTeam</span> <span>sessionTitle</span> <span>sessions</span> <span>settings</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>subprocess</span> <span>systemPrompt</span> <span>tools</span> <span>workspaceRegistry</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/inbox/claimed</span> <span>agent/inbox/discarded</span> <span>agent/pre-step</span> <span>approval/request</span> <span>session/event</span> <span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.openai.com</span> <span>api.slack.com</span> <span>apigw.ascbrazil.com.br</span> <span>api.kapso.ai</span> <span>omni.example.com</span> <span>chat.whatsapp.com</span> <span>zod.dev</span> <span>sac-notredame.ascbrazil.com.br</span> <span>api.twilio.com</span> <span>t.me</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>MEDIA_STORAGE_PATH</span> <span>DATABASE_URL</span> <span>OMNI_CLIENT_ID</span> <span>A2A_ENABLED</span> <span>API_PORT</span> <span>API_HOST</span> <span>NATS_URL</span> <span>TRUSTED_PROXY_HEADER</span> <span>DEBUG_PAYLOADS</span> <span>OMNI_PACKAGES_DIR</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

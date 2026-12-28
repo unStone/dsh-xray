@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">DeepSeek Harness 本地模型插件：按电脑配置推荐模型，一键下载、启动并接入 DSH</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">★ 50+ ·
      <a href="https://github.com/JayceHuang/dsh-hxm-bdmx" rel="nofollow ugc">JayceHuang/dsh-hxm-bdmx source on GitHub</a>
      · <a href="../registry.html#JayceHuang__dsh-hxm-bdmx">this plugin in the registry</a></p>
   <p>JayceHuang/dsh-hxm-bdmx is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. src/paths.js:3, src/paths.js:45</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. src/remote.js:25, src/remote.js:26</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/server.js:38</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×8 in authored code, e.g. src/memory.js:3, src/memory.js:18</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. src/remote.js:27, src/remote.js:28</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×3 in authored code, e.g. src/server.js:45, wb/daemon.js:84</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>webServer</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>bdmx.ai</span> <span>hf-mirror.com</span> <span>huggingface.co</span> <span>modelscope.cn</span> <span>gh-proxy.com</span> <span>aka.ms</span> <span>registry.npmmirror.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>windir</span> <span>LOCAL_MODEL_CATALOG_URL</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>windir</span> <span>LOCAL_MODEL_CATALOG_URL</span> <span>LOCAL_MODEL_WATCH_PID</span> <span>LOCAL_MODEL_HOME</span> <span>DSH_HOME</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

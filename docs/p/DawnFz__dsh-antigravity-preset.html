@@ -46,16 +46,16 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">Google Antigravity 行为规范与工具集，支持双模型 Orchestrator、原生 Swarm 协作与 9 段式压缩。</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">★ 10+ ·
      <a href="https://github.com/DawnFz/dsh-antigravity-preset" rel="nofollow ugc">DawnFz/dsh-antigravity-preset source on GitHub</a>
      · <a href="../registry.html#DawnFz__dsh-antigravity-preset">this plugin in the registry</a></p>
   <p>DawnFz/dsh-antigravity-preset is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, gates tool execution, executes system commands.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×1 in authored code, e.g. swarm-worktree.js:10</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>4 static tool registration point(s).</p><ul><li><code>focus.js:81</code> tools.register</li><li><code>orchestrator.js:253</code> tools.register</li><li><code>swarm.js:408</code> tools.register</li><li><code>tools.js:334</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>fs</span> <span>jobs</span> <span>llm</span> <span>locale</span> <span>sessionProjections</span> <span>sessions</span> <span>shell</span> <span>shellEnv</span> <span>slots</span> <span>subagents</span> <span>systemPrompt</span> <span>tokenMeter</span> <span>tools</span> <span>uiConversation</span> <span>workingDirectory</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>agent/turn-stopping</span> <span>approval/request</span> <span>command/executed</span> <span>connection/reset</span> <span>session/event</span> <span>tools/post-execute</span> <span>tools/pre-execute</span> <span>tools/result</span></p>
+  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>adapters.js:80</code> tools.register</li><li><code>focus.js:116</code> tools.register</li><li><code>tools.js:421</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>connection</span> <span>fs</span> <span>inputTriggers</span> <span>jobs</span> <span>llm</span> <span>locale</span> <span>remote</span> <span>sessionProjections</span> <span>sessions</span> <span>shell</span> <span>shellEnv</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>storageDomain</span> <span>subagents</span> <span>systemPrompt</span> <span>tokenMeter</span> <span>tools</span> <span>uiConversation</span> <span>workingDirectory</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>agent/request-finish</span> <span>agent/turn-stopping</span> <span>approval/request</span> <span>command/executed</span> <span>connection/reset</span> <span>session/event</span> <span>tools/post-execute</span> <span>tools/pre-execute</span> <span>tools/result</span></p>
   
   
   <h2>How to read this</h2>

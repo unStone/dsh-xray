@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>strukto-ai/mirage — capability card (C3) · dsh-xray</title>
-<meta name="description" content="strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta name="description" content="strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/strukto-ai__mirage.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="strukto-ai/mirage — dsh plugin capability card">
-<meta property="og:description" content="strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:description" content="strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/strukto-ai__mirage.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mirage", "identifier": "strukto-ai/mirage", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/strukto-ai/mirage", "url": "https://unstone.github.io/dsh-xray/p/strukto-ai__mirage.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mirage", "identifier": "strukto-ai/mirage", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.", "codeRepository": "https://github.com/strukto-ai/mirage", "url": "https://unstone.github.io/dsh-xray/p/strukto-ai__mirage.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>strukto-ai/mirage</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">The World&#x27;s First Virtual Terminal for AI Agents</p>
-  <p class="lede">★ 3.8k ·
+  <p class="lede">A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.</p>
+  <p class="lede">★ 4.1k ·
      <a href="https://github.com/strukto-ai/mirage" rel="nofollow ugc">strukto-ai/mirage source on GitHub</a>
      · <a href="../registry.html#strukto-ai__mirage">this plugin in the registry</a></p>
-  <p>strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
+  <p>strukto-ai/mirage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×69 in authored code, e.g. integ/linear_conformance.ts:2, integ/linear_conformance.ts:2</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×13 in authored code, e.g. integ/server/github/contents.ts:264, integ/server/github/pulls.ts:1006</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×12 in authored code, e.g. integ/cloudflare/run.ts:610, integ/cloudflare/run.ts:611</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, E2B_API_KEY, HF_TOKEN, LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">3864 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×72 in authored code, e.g. integ/gws_conformance.ts:16, integ/himalaya_conformance.ts:22</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×15 in authored code, e.g. typescript/packages/core/src/cache/index/redis.ts:882, typescript/packages/core/src/cache/index/redis.ts:906</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×6 in authored code, e.g. integ/server/mcp/main.ts:239, integ/server/mcp/main.ts:375</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×6 in authored code, e.g. integ/config/run.ts:181, integ/config/run.ts:185</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, E2B_API_KEY, LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, MIRAGE_INTEG_ENV_SECRET</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><p class="lede">4312 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
   
   
-  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>docs.github.com</span> <span>linear.app</span> <span>huggingface.co</span> <span>hf.co</span> <span>avatars.githubusercontent.com</span> <span>www.yamllint.com</span> <span>docs.google.com</span> <span>www.notion.so</span> <span>airtable.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>S3_ENDPOINT</span> <span>AWS_ACCESS_KEY_ID</span> <span>AWS_SECRET_ACCESS_KEY</span> <span>REDIS_URL</span> <span>CHROME_PATH</span> <span>S3_REGION</span> <span>MONGODB_URI</span> <span>HTTP_ENDPOINT</span> <span>S3_BUCKET</span> <span>MCP_URL</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>linear.app</span> <span>storage.googleapis.com</span> <span>s3.wasabisys.com</span> <span>owncloud.org</span> <span>www.notion.so</span> <span>airtable.com</span> <span>api.wandb.ai</span> <span>api.strukto.ai</span> <span>rustup.rs</span> <span>s3.oss</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>S3_ENDPOINT</span> <span>AWS_ACCESS_KEY_ID</span> <span>AWS_SECRET_ACCESS_KEY</span> <span>REDIS_URL</span> <span>CHROME_PATH</span> <span>S3_REGION</span> <span>GWS_URL</span> <span>MCP_URL</span> <span>HTTP_ENDPOINT</span> <span>MONGODB_URI</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

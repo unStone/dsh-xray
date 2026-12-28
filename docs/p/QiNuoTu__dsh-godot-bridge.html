@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>QiNuoTu/dsh-godot-bridge</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DSH 插件：Godot 4.x 全栈游戏开发。12 个工具通过 TCP 交互服务器驱动引擎——场景检视、场景搭建、输入注入、截图、eval、无头运行、项目文件编辑与导出。</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">DSH插件：Godot 4.x 全栈游戏开发。让AI通过 TCP 交互服务器精确操作引擎。场景检视、场景搭建、输入注入、截图观看，回归测试与性能、项目文件编辑与导出。</p>
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/QiNuoTu/dsh-godot-bridge" rel="nofollow ugc">QiNuoTu/dsh-godot-bridge source on GitHub</a>
      · <a href="../registry.html#QiNuoTu__dsh-godot-bridge">this plugin in the registry</a></p>
   <p>QiNuoTu/dsh-godot-bridge is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, command execution in build output only.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, systemPrompt</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×6 in build output only, e.g. plugin/lib/runtime.mjs:275, plugin/lib/runtime.mjs:583</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×3 in development tooling the package does not ship, e.g. scripts/diagnose-dsh-resolution.mjs:39, scripts/diagnose-dsh-resolution.mjs:39</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>plugin/dsh-godot-bridge.mjs:100</code> tools.register</li><li><code>plugin/lib/tool-wrapper.mjs:66</code> tool factory</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>fs</span> <span>locale</span> <span>sandboxPolicy</span> <span>slots</span> <span>subprocess</span> <span>systemPrompt</span> <span>timer</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/disposed</span> <span>session/event</span> <span>tools/result</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, systemPrompt</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×8 in build output only, e.g. plugin/lib/runtime.mjs:485, plugin/lib/runtime.mjs:494</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×3 in development tooling the package does not ship, e.g. scripts/diagnose-dsh-resolution.mjs:39, scripts/diagnose-dsh-resolution.mjs:39</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. plugin/lib/runtime.mjs:1321</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>plugin/lib/tool-wrapper.mjs:83</code> tool factory</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>attachments</span> <span>configEditor</span> <span>configForms</span> <span>fs</span> <span>locale</span> <span>sandboxPolicy</span> <span>skills</span> <span>slots</span> <span>subprocess</span> <span>systemPrompt</span> <span>timer</span> <span>tools</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>session/event</span> <span>tools/result</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>docs.godotengine.org</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>APPDATA</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>APPDATA</span> <span>SystemRoot</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

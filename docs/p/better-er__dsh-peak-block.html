@@ -45,7 +45,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>better-er/dsh-peak-block</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">「DSH·禁止梁文峰」：北京时间工作日高峰时段拦截发往官方 DeepSeek 的模型请求，避开高峰双倍计价，法定节假日全天谷价不拦。</p>
+  <p class="lede">「DSH·禁止梁文峰」：拦截官方 DeepSeek API 请求：北京时间工作日高峰时段 09:00-12:00、14:00-18:00，中国法定节假日全天谷价不拦截，自动拦截发往官方 provider `deepseek-official` 与 `deepseek-account` 的模型请求，可切换到第三方中转或预留的本机转 API 端口，未配置则阻止并把未发出的消息放回输入框；非高峰不拦、正</p>
   <p class="lede">★ 5+ ·
      <a href="https://github.com/better-er/dsh-peak-block" rel="nofollow ugc">better-er/dsh-peak-block source on GitHub</a>
      · <a href="../registry.html#better-er__dsh-peak-block">this plugin in the registry</a></p>
@@ -54,8 +54,8 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/request</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>agent/request</span></p>
   
   
   <h2>How to read this</h2>

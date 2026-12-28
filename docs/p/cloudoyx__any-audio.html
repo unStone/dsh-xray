@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cloudoyx/any-audio — capability card (C3) · dsh-xray</title>
-<meta name="description" content="cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.">
+<meta name="description" content="cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/cloudoyx__any-audio.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="cloudoyx/any-audio — dsh plugin capability card">
-<meta property="og:description" content="cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.">
+<meta property="og:description" content="cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/cloudoyx__any-audio.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "any-audio", "identifier": "cloudoyx/any-audio", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.", "codeRepository": "https://github.com/cloudoyx/any-audio", "url": "https://unstone.github.io/dsh-xray/p/cloudoyx__any-audio.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "any-audio", "identifier": "cloudoyx/any-audio", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/cloudoyx/any-audio", "url": "https://unstone.github.io/dsh-xray/p/cloudoyx__any-audio.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing.</p>
-  <p class="lede">★ 10+ ·
+  <p class="lede">★ 100+ ·
      <a href="https://github.com/cloudoyx/any-audio" rel="nofollow ugc">cloudoyx/any-audio source on GitHub</a>
      · <a href="../registry.html#cloudoyx__any-audio">this plugin in the registry</a></p>
-  <p>cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.</p>
+  <p>cloudoyx/any-audio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×11 in authored code, e.g. src/audio/tts-providers.js:1, src/audio/tts-providers.js:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/audio/tts-providers.js:320</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>MIMO_API_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/tools/mix.js:345</code> Cannot establish the tools service binding</li><li><code>src/tools/music.js:180</code> Cannot establish the tools service binding</li><li><code>src/tools/sfx.js:314</code> Cannot establish the tools service binding</li><li><code>src/tools/sources.js:219</code> Cannot establish the tools service binding</li><li><code>src/tools/tts.js:173</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span> <span>tools</span></p>
-  
-  <h2>Outbound domains</h2><p class="kv"><span>api.xiaomimimo.com</span> <span>ftp.osuosl.org</span> <span>freepats.zenvoid.org</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>ANYAUDIO_FONT</span> <span>MIMO_API_KEY</span> <span>ANYAUDIO_CONFIG</span> <span>ANYAUDIO_FONT_DIR</span> <span>ANYAUDIO_FONTS</span> <span>ANYAUDIO_NODE</span> <span>DSH_DESKTOP_NODE_EXECUTABLE</span> <span>ANYAUDIO_STATE</span> <span>TEMP</span> <span>TMP</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×58 in authored code, e.g. scripts/build-sfx-pack.mjs:24, scripts/build-sfx-pack.mjs:59</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/audio/tts-providers.js:506</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. codex/bridge/server.mjs:200, workbuddy/bridge/server.mjs:200</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DEEPSEEK_API_KEY, MIMO_API_KEY</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/tools/ears.js:1829</code> Cannot establish the tools service binding</li><li><code>src/tools/index.js:68</code> Context or tools service passed to an unresolved helper</li><li><code>src/tools/music.js:752</code> Cannot establish the tools service binding</li><li><code>src/tools/project.js:700</code> Cannot establish the tools service binding</li><li><code>src/tools/sfx.js:812</code> Cannot establish the tools service binding</li><li><code>src/tools/sing.js:425</code> Cannot establish the tools service binding</li><li><code>src/tools/sources.js:398</code> Cannot establish the tools service binding</li><li><code>src/tools/tts.js:458</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>attachments</span> <span>llm</span> <span>locale</span> <span>slots</span> <span>tools</span> <span>webServer</span> <span>workingDirectory</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>pan.baidu.com</span> <span>pan.quark.cn</span> <span>pypi.tuna.tsinghua.edu.cn</span> <span>freesound.org</span> <span>gh-proxy.com</span> <span>ghproxy.net</span> <span>modelscope.cn</span> <span>ftp.osuosl.org</span> <span>drive.google.com</span> <span>console.x6.ai</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>ANYAUDIO_BRIDGE_PORT_BASE</span> <span>ANYAUDIO_HOME</span> <span>ANYAUDIO_FONT</span> <span>ANYAUDIO_CONFIG</span> <span>ANYAUDIO_WORKSPACE</span> <span>MIMO_API_KEY</span> <span>DEEPSEEK_API_KEY</span> <span>LOCALAPPDATA</span> <span>ANYAUDIO_BRIDGE_DATA</span> <span>ANYAUDIO_BRIDGE_ROOTS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

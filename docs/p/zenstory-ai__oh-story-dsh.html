@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zenstory-ai/oh-story-dsh — capability card (C3) · dsh-xray</title>
-<meta name="description" content="zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.">
+<meta name="description" content="zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/zenstory-ai__oh-story-dsh.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="zenstory-ai/oh-story-dsh — dsh plugin capability card">
-<meta property="og:description" content="zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.">
+<meta property="og:description" content="zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/zenstory-ai__oh-story-dsh.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "oh-story-dsh", "identifier": "zenstory-ai/oh-story-dsh", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.", "codeRepository": "https://github.com/zenstory-ai/oh-story-dsh", "url": "https://unstone.github.io/dsh-xray/p/zenstory-ai__oh-story-dsh.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "oh-story-dsh", "identifier": "zenstory-ai/oh-story-dsh", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/zenstory-ai/oh-story-dsh", "url": "https://unstone.github.io/dsh-xray/p/zenstory-ai__oh-story-dsh.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>zenstory-ai/oh-story-dsh</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">DeepSeek Harness 故事创作插件：一站式集成网文连载、短剧漫剧、小说改游戏与视频解说四大工作台 ｜ Community DeepSeek Harness plugin for web novels, short dramas, games &amp; video recaps</p>
+  <p class="lede">DeepSeek Harness 故事创作插件：集成网文写作、短剧漫剧、小说改游戏与视频解说四个可视化工作台 ｜ DeepSeek Harness plugin for novels, short dramas, games &amp; video recaps</p>
   <p class="lede">★ 500+ ·
      <a href="https://github.com/zenstory-ai/oh-story-dsh" rel="nofollow ugc">zenstory-ai/oh-story-dsh source on GitHub</a>
      · <a href="../registry.html#zenstory-ai__oh-story-dsh">this plugin in the registry</a></p>
-  <p>zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
+  <p>zenstory-ai/oh-story-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×32 in authored code, e.g. scripts/build-dsh-plugin.ts:1, scripts/build-dsh-plugin.ts:1</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. scripts/native-dsh-real.ts:21, scripts/native-dsh-real.ts:22</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DEEPSEEK_API_KEY, DEEPSEEK_API_KEY_FILE, GITHUB_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>6 static tool registration point(s).</p><ul><li><code>packages/dsh-plugin/src/production-tool.ts:20</code> tool factory</li><li><code>packages/dsh-plugin/src/production-tool.ts:55</code> tools.register</li><li><code>packages/dsh-plugin/src/reference-tool.ts:51</code> tool factory</li><li><code>packages/dsh-plugin/src/role-tool.ts:135</code> tool factory</li><li><code>packages/dsh-plugin/src/role-tool.ts:206</code> tools.register</li><li><code>packages/dsh-plugin/src/role-tool.ts:232</code> tools.register</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×41 in authored code, e.g. scripts/asset-sync-utils.ts:1, scripts/build-dsh-plugin.ts:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. scripts/render-readme-images.ts:174</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. scripts/native-dsh-smoke/mock-deepseek.ts:357</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DEEPSEEK_API_KEY, DEEPSEEK_API_KEY_FILE, GITHUB_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>8 static tool registration point(s).</p><ul><li><code>packages/dsh-plugin/src/media-run-tool.ts:199</code> tool factory</li><li><code>packages/dsh-plugin/src/media-run-tool.ts:313</code> tools.register</li><li><code>packages/dsh-plugin/src/production-tool.ts:21</code> tool factory</li><li><code>packages/dsh-plugin/src/production-tool.ts:64</code> tools.register</li><li><code>packages/dsh-plugin/src/reference-tool.ts:51</code> tool factory</li><li><code>packages/dsh-plugin/src/role-tool.ts:224</code> tool factory</li><li><code>packages/dsh-plugin/src/role-tool.ts:300</code> tools.register</li><li><code>packages/dsh-plugin/src/role-tool.ts:316</code> tools.register</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>conversation</span> <span>sessions</span> <span>skills</span> <span>slots</span> <span>subagents</span> <span>tools</span> <span>typert</span> <span>webServer</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>fanqienovel.com</span> <span>api.github.com</span> <span>www.ishugui.com</span> <span>www.ciweimao.com</span> <span>www.jjwxc.net</span> <span>www.qidian.com</span> <span>www.qimao.com</span> <span>manage.zhangwenpindu.cn</span> <span>api.deepseek.com</span> <span>uploads.github.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DEEPSEEK_API_KEY</span> <span>GITHUB_TOKEN</span> <span>DRAMA_PYTHON</span> <span>DRAMA_SKILLS_UPSTREAM_DIR</span> <span>NOVEL_TO_GAME_UPSTREAM_DIR</span> <span>OH_STORY_UPSTREAM_DIR</span> <span>VIDEO_RECAP_UPSTREAM_DIR</span> <span>DSH_TEST_VERSION</span> <span>DEEPSEEK_API_KEY_FILE</span> <span>OH_STORY_DEMO_FRAMES_DIR</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span> <span>fanqienovel.com</span> <span>api.minimax.io</span> <span>api.minimaxi.com</span> <span>www.ishugui.com</span> <span>www.ciweimao.com</span> <span>www.jjwxc.net</span> <span>www.qidian.com</span> <span>www.qimao.com</span> <span>manage.zhangwenpindu.cn</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DEEPSEEK_API_KEY</span> <span>NOVEL_TO_GAME_UPSTREAM_DIR</span> <span>OH_STORY_UPSTREAM_DIR</span> <span>GITHUB_TOKEN</span> <span>DRAMA_PYTHON</span> <span>DRAMA_SKILLS_UPSTREAM_DIR</span> <span>VIDEO_RECAP_UPSTREAM_DIR</span> <span>GITHUB_OUTPUT</span> <span>DSH_TEST_VERSION</span> <span>DEEPSEEK_API_KEY_FILE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
