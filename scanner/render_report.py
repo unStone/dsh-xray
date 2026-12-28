@@ -57,8 +57,9 @@ def types_block(zh=False):
 
 
 def patch_block(zh=False):
-    n = len(has('runtime_patch'))
-    ex = sorted(has('runtime_patch'), key=lambda p: -p['stars'])[:5]
+    matched = has('runtime_patch')
+    n = len(matched)
+    ex = sorted(matched, key=lambda p: -p['stars'])[:5]
     lst = '\n'.join(f'- [{p["repo"]}](https://github.com/{p["repo"]}) — {p["stars"]:,}★' for p in ex)
     if zh:
         return (f'**{n} 个插件({pct(n)})通过 `manifest.bundle.patch` 给 dsh 运行时本体打补丁。**\n\n'
@@ -90,7 +91,8 @@ def footer(zh=False):
 
 
 def render(path, zh):
-    text = path.read_text()
+    original = path.read_text()
+    text = original
     for marker, fn in (('STATS_TYPES', types_block), ('STATS_LEVELS', levels_block), ('STATS_PATCH', patch_block),
                        ('STATS_TOKEN', token_block), ('FOOTER', footer)):
         text = re.sub(rf'<!--{marker}-->.*?<!--/{marker}-->',
@@ -98,8 +100,10 @@ def render(path, zh):
         text = text.replace(f'<!--{marker}-->\n<!--/{marker}-->', '')
         if f'<!--{marker}-->' in text and f'<!--/{marker}-->' not in text:
             text = text.replace(f'<!--{marker}-->', f'<!--{marker}-->\n{fn(zh)}<!--/{marker}-->')
-    path.write_text(text)
-    print(f'rendered {path.name} (N={N})')
+    changed = text != original
+    if changed:
+        path.write_text(text)
+    print(f'rendered {path.name} (N={N}, {"updated" if changed else "unchanged"})', flush=True)
 
 
 if __name__ == '__main__':

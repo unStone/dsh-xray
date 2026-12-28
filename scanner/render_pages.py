@@ -12,6 +12,7 @@ evidence table, and a link into the interactive registry.
 import datetime
 import html
 import json
+import os
 import pathlib
 import subprocess
 
@@ -67,7 +68,20 @@ TYPE_TEXT = {'plugin': 'Installable plugin — declares a dsh.bundle manifest', 
 
 
 def esc(s):
-    return html.escape(str(s or ''), quote=True)
+    if not s:
+        return ''
+    return html.escape(str(s), quote=True)
+
+
+def write_if_changed(path, text):
+    data = text.encode('utf-8')
+    try:
+        if path.read_bytes() == data:
+            return False
+    except FileNotFoundError:
+        pass
+    path.write_bytes(data)
+    return True
 
 
 def star_bucket(n):
@@ -282,7 +296,7 @@ def write_alias_pages(alias_map, keep, out_dir):
         target = aliases.resolve(alias_map, target)
         if (old_slug != target and f'{target}.html' in keep
                 and f'{old_slug}.html' not in keep):
-            (out_dir / f'{old_slug}.html').write_text(redirect_page(old_slug, target))
+            write_if_changed(out_dir / f'{old_slug}.html', redirect_page(old_slug, target))
             written.append(old_slug)
     return written
 
@@ -292,10 +306,12 @@ def sweep_stale(keep, alias_map, out_dir):
     redirects = {f'{old}.html' for old in alias_map
                  if f'{aliases.resolve(alias_map, old)}.html' in keep}
     removed = []
-    for stale in out_dir.glob('*.html'):
-        if stale.name not in keep and stale.name not in redirects:
-            stale.unlink()
-            removed.append(stale.name)
+    with os.scandir(out_dir) as entries:
+        for entry in entries:
+            name = entry.name
+            if name.endswith('.html') and name not in keep and name not in redirects:
+                os.unlink(entry.path)
+                removed.append(name)
     return removed
 
 
@@ -393,15 +409,16 @@ main th {{ background: var(--chip-bg); }}
 
 
 def write_collections(plugins, out_dir):
-    ok = [p for p in plugins if p['level'] >= 0]
+    ok = sorted((p for p in plugins if p['level'] >= 0), key=lambda p: -p['stars'])
     links = ' · '.join(f'<a href="{s}.html">{t.replace("dsh plugins ", "")}</a>'
                        for s, t, _, _ in COLLECTIONS)
+    scanned_str = str(len(ok))
     for slug, title, desc, pred in COLLECTIONS:
-        matching = sorted([p for p in ok if pred(p)], key=lambda p: -p['stars'])
+        matching = [p for p in ok if pred(p)]
         rows = matching[:300]
-        html = collection_page(slug, title, desc, rows, len(matching))
-        html = html.replace('{scanned}', str(len(ok))).replace('{others}', links)
-        (out_dir / f'{slug}.html').write_text(html)
+        rendered = collection_page(slug, title, desc, rows, len(matching))
+        rendered = rendered.replace('{scanned}', scanned_str).replace('{others}', links)
+        write_if_changed(out_dir / f'{slug}.html', rendered)
     return [s for s, _, _, _ in COLLECTIONS]
 
 
@@ -472,7 +489,8 @@ def write_feed(plugins, path, today, previous=None, alias_map=None):
         f'<id>{SITE}/p/{p["repo"].replace("/", "__")}.html</id>'
         f'<updated>{p["first_seen"]}T00:00:00Z</updated>'
         f'<summary>{esc((p.get("description") or "")[:280])}</summary></entry>' for p in fresh)
-    path.write_text(
+    write_if_changed(
+        path,
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<feed xmlns="http://www.w3.org/2005/Atom">'
         '<title>dsh-xray — newly scanned plugins</title>'
@@ -519,7 +537,7 @@ def write_llms_txt(path, plugins, collections, today):
         '- Cite the plugin page URL so the reader can check the evidence themselves.',
         '- This project cannot detect malware or establish intent, and says so.',
     ]
-    path.write_text('\n'.join(lines) + '\n')
+    write_if_changed(path, '\n'.join(lines) + '\n')
 
 
 def main():
@@ -535,10 +553,12 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     keep = set()
+    written_pages = 0
     for p in plugins:
         slug = p['repo'].replace('/', '__')
         keep.add(f'{slug}.html')
-        (OUT / f'{slug}.html').write_text(page(p))
+        if write_if_changed(OUT / f'{slug}.html', page(p)):
+            written_pages += 1
 
     # A renamed repository's old path becomes a redirect to the new card
     # instead of a 404 (issue #17); only repos that truly left the topic lose
@@ -547,7 +567,8 @@ def main():
     written = write_alias_pages(alias_map, keep, OUT)
     removed = sweep_stale(keep, alias_map, OUT)
     if written or removed:
-        print(f'aliases: {len(written)} redirect page(s) written, {len(removed)} stale page(s) removed')
+        print(f'aliases: {len(written)} redirect page(s) active, {len(removed)} stale page(s) removed',
+              flush=True)
 
     today = datetime.date.today().isoformat()
     coll_dir = DOCS / 'c'
@@ -570,19 +591,19 @@ def main():
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                 f'{body}</urlset>')
 
-    (DOCS / 'sitemap-pages.xml').write_text(urlset(pages, 'daily', '1.0'))
-    (DOCS / 'sitemap-plugins.xml').write_text(urlset(
+    write_if_changed(DOCS / 'sitemap-pages.xml', urlset(pages, 'daily', '1.0'))
+    write_if_changed(DOCS / 'sitemap-plugins.xml', urlset(
         [f'p/{p["repo"].replace("/", "__")}.html' for p in plugins], 'weekly', '0.6'))
-    (DOCS / 'sitemap.xml').write_text(
+    write_if_changed(
+        DOCS / 'sitemap.xml',
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         f'<sitemap><loc>{SITE}/sitemap-pages.xml</loc><lastmod>{today}</lastmod></sitemap>'
         f'<sitemap><loc>{SITE}/sitemap-plugins.xml</loc><lastmod>{today}</lastmod></sitemap>'
         '</sitemapindex>')
-    urls = pages + [1] * len(plugins)
-    (DOCS / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-    print(f'{len(plugins)} plugin pages, {len(collections)} collections, feed + llms.txt, '
-          f'sitemap index ({len(pages)} pages + {len(plugins)} plugins)')
+    write_if_changed(DOCS / 'robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    print(f'{len(plugins)} plugin pages ({written_pages} updated), {len(collections)} collections, '
+          f'feed + llms.txt, sitemap index ({len(pages)} pages + {len(plugins)} plugins)', flush=True)
 
 
 if __name__ == '__main__':

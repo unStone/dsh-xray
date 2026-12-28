@@ -18,6 +18,20 @@ on:
         description: 'Validate the first 100 catalog repositories without committing site data'
         type: boolean
         default: false
+      budget:
+        description: 'Max repositories to fetch this run (integer or "all")'
+        type: string
+        default: '2500'
+      shards:
+        description: 'Parallel scan shards (ignored when probe_only is true)'
+        type: choice
+        default: '4'
+        options:
+          - '1'
+          - '2'
+          - '4'
+          - '6'
+          - '8'
 permissions:
   contents: write
   issues: write
@@ -25,11 +39,20 @@ concurrency:
   group: scheduled-scan
   cancel-in-progress: false
 jobs:
-  scan:
+  discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 90
+    outputs:
+      budget: ${{ steps.plan.outputs.budget }}
+      shard_total: ${{ steps.plan.outputs.shard_total }}
+      shards_json: ${{ steps.plan.outputs.shards_json }}
     steps:
+      # Sparse checkout skips 80k+ generated files in docs/ during tests and discovery.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scanner
+            data
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -40,14 +63,6 @@ jobs:
           cache-dependency-path: scanner/package-lock.json
       - name: scanner dependencies
         run: npm ci --prefix scanner --ignore-scripts
-      # The per-repo cards drive incremental scanning. Keeping them in the cache
-      # rather than in git stops a 35MB tree from being rewritten every day; a
-      # cache miss just means one slower full sweep.
-      - uses: actions/cache/restore@v6
-        with:
-          path: data/scans
-          key: scans-${{ github.run_id }}
-          restore-keys: scans-
       - name: rule tests
         run: |
           npm --prefix scanner test
@@ -61,9 +76,6 @@ jobs:
         run: |
           mode="${{ inputs.discovery }}"
           if [ -z "$mode" ]; then
-            # Search API answers 30 requests/minute, so full enumeration is
-            # inherently sleep-paced; Sunday's cron is the only scheduled
-            # run that enumerates the whole topic and checks canonical names.
             if [ "$XRAY_SCHEDULE" = "0 2 * * 0" ]; then mode=full; else mode=delta; fi
           fi
           if [ "$mode" = "delta" ]; then
@@ -71,28 +83,159 @@ jobs:
           else
             python scanner/discover.py all
           fi
-      - name: scan + render
+      - name: plan shards
+        id: plan
         env:
           XRAY_PROBE_ONLY: ${{ inputs.probe_only }}
+          XRAY_BUDGET: ${{ inputs.budget }}
+          XRAY_SHARDS: ${{ inputs.shards }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          probe = os.environ.get('XRAY_PROBE_ONLY', '').lower() == 'true'
+          raw_budget = os.environ.get('XRAY_BUDGET', '').strip() or '2500'
+          if raw_budget != 'all':
+              value = int(raw_budget)
+              if value < 1:
+                  raise SystemExit(f'Invalid budget: {raw_budget!r}')
+              budget = str(value)
+          else:
+              budget = 'all'
+
+          raw_shards = os.environ.get('XRAY_SHARDS', '').strip() or '4'
+          shard_total = 1 if probe else int(raw_shards)
+          if shard_total < 1 or shard_total > 16:
+              raise SystemExit(f'Invalid shards: {raw_shards!r}')
+
+          shards_json = json.dumps(list(range(shard_total)))
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f'budget={budget}\n')
+              out.write(f'shard_total={shard_total}\n')
+              out.write(f'shards_json={shards_json}\n')
+          print(f'plan: probe_only={probe} budget={budget} shards={shard_total} ({shards_json})',
+                flush=True)
+          PY
+      - name: stage catalog
+        run: |
+          mkdir -p tmp/catalog
+          cp data/repos.json data/aliases.json tmp/catalog/
+      - name: upload catalog
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalog
+          path: tmp/catalog
+          if-no-files-found: error
+          retention-days: 1
+
+  scan:
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.discover.outputs.shards_json) }}
+    steps:
+      # Only docs/data.json is needed alongside scanner/ and data/ to preserve
+      # first_seen timestamps and prioritize renamed repos on cold caches.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /scanner/
+            /data/
+            /docs/data.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+          cache-dependency-path: scanner/package-lock.json
+      - name: scanner dependencies
+        run: npm ci --prefix scanner --ignore-scripts
+      - name: download catalog
+        uses: actions/download-artifact@v8
+        with:
+          name: catalog
+          path: data
+      # The per-repo cards drive incremental scanning. Keeping them in the cache
+      # rather than in git stops a 35MB tree from being rewritten every day; a
+      # cache miss just means one slower full sweep.
+      - uses: actions/cache/restore@v6
+        with:
+          path: data/scans
+          key: scans-${{ github.run_id }}
+          restore-keys: scans-
+      - name: scan shard ${{ matrix.shard }}/${{ needs.discover.outputs.shard_total }}
+        env:
+          XRAY_PROBE_ONLY: ${{ inputs.probe_only }}
+          XRAY_BUDGET: ${{ needs.discover.outputs.budget }}
+          XRAY_SHARD: ${{ matrix.shard }}/${{ needs.discover.outputs.shard_total }}
         run: |
           if [ "$XRAY_PROBE_ONLY" = "true" ]; then
-            cd scanner && python pipeline.py 100 8
+            cd scanner && python pipeline.py 100 16
             exit 0
           fi
-          # Recollect every old-schema card; a budget must not strand old evidence.
-          # Each analysis request owns its Node process and stdio streams.
-          # The budget caps how many repos are fetched in one run: normally
-          # unused (a day's pushes fit well under it), but after a cache miss
-          # it bounds the run and the remaining cards converge over the
-          # following days instead of blowing the job timeout.
-          cd scanner && python pipeline.py all 16 2500
+          # Decouple high download concurrency (20 threads) from CPU-bound Node
+          # analysis workers (bounded to runner vCPU count in pipeline.py).
+          mkdir -p tmp/shard-out
+          cd scanner && python pipeline.py all 20 "$XRAY_BUDGET" \
+            --shard "$XRAY_SHARD" \
+            --scan-only \
+            --shard-out ../tmp/shard-out
+      - name: upload shard cards
+        if: always() && inputs.probe_only != true
+        uses: actions/upload-artifact@v7
+        with:
+          name: shard-cards-${{ matrix.shard }}
+          path: tmp/shard-out
+          if-no-files-found: ignore
+          retention-days: 1
+
+  publish:
+    needs: [discover, scan]
+    if: success() && inputs.probe_only != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: download catalog
+        uses: actions/download-artifact@v8
+        with:
+          name: catalog
+          path: data
+      - uses: actions/cache/restore@v6
+        with:
+          path: data/scans
+          key: scans-${{ github.run_id }}
+          restore-keys: scans-
+      - name: download shard cards
+        uses: actions/download-artifact@v8
+        with:
+          pattern: shard-cards-*
+          merge-multiple: true
+          path: tmp/shards
+      - name: finalize + render
+        env:
+          XRAY_BUDGET: ${{ needs.discover.outputs.budget }}
+        run: |
+          mkdir -p tmp/shards
+          cd scanner
+          python pipeline.py all 16 "$XRAY_BUDGET" --finalize --merge-dir ../tmp/shards
           python render_report.py
           python render_docs.py
           python render_i18n_defaults.py
           python render_pages.py
           python render_registry.py
       - name: commit results
-        if: inputs.probe_only != true
         run: |
           git config user.name 'dsh-xray-bot'
           git config user.email 'bot@dsh-xray'
@@ -113,25 +256,101 @@ jobs:
           done
           echo "push failed after 3 attempts - conflicting changes need a human"
           exit 1
-
+      - name: close resolved failure issues
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          open_issues=$(gh issue list --repo "$GITHUB_REPOSITORY" --label scan-failure --state open --limit 20 --json number --jq '.[].number')
+          for num in $open_issues; do
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "Recovered: scan succeeded and published in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          done
       - name: preserve collected cards
         if: always()
+        continue-on-error: true
         uses: actions/cache/save@v6
         with:
           path: data/scans
           key: scans-${{ github.run_id }}
 
+  report-failure:
+    needs: [discover, scan, publish]
+    # GitHub Actions marks timed-out jobs as `cancelled`, so treat both
+    # `failure` and `cancelled` as unsuccessful runs that need reporting.
+    if: >-
+      always() && inputs.probe_only != true && (
+      needs.discover.result == 'failure' || needs.discover.result == 'cancelled' ||
+      needs.scan.result == 'failure' || needs.scan.result == 'cancelled' ||
+      needs.publish.result == 'failure' || needs.publish.result == 'cancelled'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: checkout scanner for partial cache merge
+        if: needs.scan.result == 'failure' || needs.scan.result == 'cancelled'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scanner
+      - name: setup python for partial cache merge
+        if: needs.scan.result == 'failure' || needs.scan.result == 'cancelled'
+        continue-on-error: true
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: restore previous scan cache
+        if: needs.scan.result == 'failure' || needs.scan.result == 'cancelled'
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: data/scans
+          key: scans-${{ github.run_id }}
+          restore-keys: scans-
+      - name: download completed shard cards
+        if: needs.scan.result == 'failure' || needs.scan.result == 'cancelled'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: shard-cards-*
+          merge-multiple: true
+          path: tmp/shards
+      - name: merge completed shard cards into cache
+        if: needs.scan.result == 'failure' || needs.scan.result == 'cancelled'
+        continue-on-error: true
+        run: |
+          mkdir -p tmp/shards
+          python scanner/pipeline.py --merge-only --merge-dir tmp/shards
+      - name: preserve partial collected cards
+        if: needs.scan.result == 'failure' || needs.scan.result == 'cancelled'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: data/scans
+          key: scans-${{ github.run_id }}
       - name: report failure
-        if: failure()
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCOVER_RESULT: ${{ needs.discover.result }}
+          SCAN_RESULT: ${{ needs.scan.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
         run: |
           # Without this a broken scan just leaves the site on stale data quietly.
-          existing=$(gh issue list --label scan-failure --state open --limit 1 --json number --jq '.[0].number')
-          body="The scheduled scan failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
-          The site is serving the previous scan until this is fixed."
+          failed=""
+          for pair in "discover:$DISCOVER_RESULT" "scan:$SCAN_RESULT" "publish:$PUBLISH_RESULT"; do
+            name="${pair%%:*}"
+            status="${pair#*:}"
+            if [ "$status" = "failure" ] || [ "$status" = "cancelled" ]; then
+              entry="${name} (${status})"
+              failed="${failed:+${failed}, }${entry}"
+            fi
+          done
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label scan-failure --state open --limit 1 --json number --jq '.[0].number')
+          body=$(printf 'The scheduled scan failed in job(s): `%s`\nRun: %s/%s/actions/runs/%s\nThe site is serving the previous scan until this is fixed.' \
+            "$failed" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
           else
-            gh issue create --title "Scheduled scan failed" --label scan-failure --body "$body"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Scheduled scan failed" --label scan-failure --body "$body"
           fi

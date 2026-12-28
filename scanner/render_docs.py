@@ -183,6 +183,17 @@ mdview.swapLocale('{up}', '{PAGES[slug][0]}');
 """
 
 
+def write_if_changed(path, text):
+    data = text.encode('utf-8')
+    try:
+        if path.read_bytes() == data:
+            return False
+    except FileNotFoundError:
+        pass
+    path.write_bytes(data)
+    return True
+
+
 def main():
     for slug, (stem, out_rel, desc) in PAGES.items():
         src = DOCS / f'{stem}.md'
@@ -193,8 +204,9 @@ def main():
         body = md_to_html(text)
         out = DOCS / out_rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(shell(slug, title, desc, body, out_rel.count('/')))
-        print(f'{out_rel}  ({len(body)} bytes of prose)')
+        changed = write_if_changed(out, shell(slug, title, desc, body, out_rel.count('/')))
+        print(f'{out_rel}  ({len(body)} bytes of prose, {"updated" if changed else "unchanged"})',
+              flush=True)
 
 
 if __name__ == '__main__':

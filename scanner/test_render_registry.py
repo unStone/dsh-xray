@@ -1,5 +1,6 @@
 import gzip
 import json
+import os
 import pathlib
 import tempfile
 import unittest
@@ -129,6 +130,22 @@ class RegistryBuildTests(unittest.TestCase):
         self.assertNotEqual(first['app'], second['app'])
         self.assertTrue((self.docs / first['app']).exists())
         self.assertEqual((self.docs / second['app']).read_text(), 'window.registryReady = 2;')
+
+    def test_repeated_build_skips_rewriting_unchanged_files(self):
+        data = dataset()
+        self.build(data)
+        tracked = [
+            self.docs / 'registry.html',
+            self.docs / 'stats.json',
+            self.docs / 'registry-manifest.json',
+            *(self.docs / 'registry').iterdir(),
+        ]
+        old_ts = 1_700_000_000
+        for path in tracked:
+            os.utime(path, (old_ts, old_ts))
+        self.build(data)
+        for path in tracked:
+            self.assertEqual(int(path.stat().st_mtime), old_ts)
 
 
 if __name__ == '__main__':
