@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>TryToFindHeart/dsh-feishu-mcp</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DeepSeek Harness 飞书插件：私聊指挥 DSH（文本/图片/文件/文件夹），每轮结果卡片强提醒；扫码建应用、长连接无需公网回调。模型小字与 /model 切换、/id 会话状态、审批/提问卡、Typing、会话按钮切换，群 Webhook 与应用机器人双通道。</p>
+  <p class="lede">在飞书里用一个机器人指挥 DeepSeek Harness 干活：私聊发文本、图片、文件或文件夹，机器人每轮用卡片回报结果。应用机器人长连接，扫码建应用即可用，无需公网回调。支持点卡片审批/回答问题、四档权限按对话隔离、会话绑定与静默跟随；/model 切换模型、/id 查看状态、/last 随时找回上一条回复（过滤思考过程、保留格式、超长自动分页）。</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/TryToFindHeart/dsh-feishu-mcp" rel="nofollow ugc">TryToFindHeart/dsh-feishu-mcp source on GitHub</a>
      · <a href="../registry.html#TryToFindHeart__dsh-feishu-mcp">this plugin in the registry</a></p>
   <p>TryToFindHeart/dsh-feishu-mcp is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×3 in build output only, e.g. lib/restart.js:11, lib/restart.js:53</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>index.js:948</code> tools.register</li><li><code>index.js:957</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span></p>
+  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>index.js:994</code> tools.register</li><li><code>index.js:1003</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>slots</span> <span>tools</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>approval/request</span> <span>session/event</span> <span>user-questions/request</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>open.feishu.cn</span> <span>accounts.feishu.cn</span> <span>accounts.larksuite.com</span> <span>open.larksuite.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_FEISHU_MCP_TRACE</span> <span>DSH_WORKSPACE</span> <span>XDG_RUNTIME_DIR</span> <span>DBUS_SESSION_BUS_ADDRESS</span> <span>USERPROFILE</span> <span>FEISHU_WEBHOOK</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_WORKSPACE</span> <span>DSH_FEISHU_MCP_TRACE</span> <span>XDG_RUNTIME_DIR</span> <span>DBUS_SESSION_BUS_ADDRESS</span> <span>USERPROFILE</span> <span>FEISHU_WEBHOOK</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

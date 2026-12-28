@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>JiewiW/dsh-step-governor</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">实验·未发布：DSH 确定性步数治理插件（pre-step reject / pre-execute deny），shadow 默认、fail-open</p>
+  <p class="lede">DSH 确定性步数治理插件（L2）：步级熔断（pre-step reject）+ 工具支线熔断（pre-execute deny），五档模式默认 g1g2 强拦截，fail-open</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/JiewiW/dsh-step-governor" rel="nofollow ugc">JiewiW/dsh-step-governor source on GitHub</a>
      · <a href="../registry.html#JiewiW__dsh-step-governor">this plugin in the registry</a></p>
   <p>JiewiW/dsh-step-governor is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, gates tool execution.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>webServer</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>agent/soft-cut-suppressed</span> <span>session/event</span> <span>tools/pre-execute</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>session/event</span> <span>tools/pre-execute</span></p>
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_GOVERNOR_MODE</span> <span>DSH_GOVERNOR_SETTINGS_PATH</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_GOVERNOR_MODE</span> <span>DSH_GOVERNOR_WATCHDOG_GRACE_MS</span> <span>DSH_GOVERNOR_SETTINGS_PATH</span> <span>DSH_TRACE_CONFIG_ROOT</span> <span>DSH_TRACE_RUN_ID</span> <span>DSH_TRACE_GROUP_ID</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

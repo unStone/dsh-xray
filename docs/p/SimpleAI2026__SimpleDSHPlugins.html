@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleAI2026/SimpleDSHPlugins — capability card (C3) · dsh-xray</title>
+<meta name="description" content="SimpleAI2026/SimpleDSHPlugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/SimpleAI2026__SimpleDSHPlugins.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SimpleAI2026/SimpleDSHPlugins — dsh plugin capability card">
+<meta property="og:description" content="SimpleAI2026/SimpleDSHPlugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/SimpleAI2026__SimpleDSHPlugins.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SimpleDSHPlugins", "identifier": "SimpleAI2026/SimpleDSHPlugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "SimpleAI2026/SimpleDSHPlugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/SimpleAI2026/SimpleDSHPlugins", "url": "https://unstone.github.io/dsh-xray/p/SimpleAI2026__SimpleDSHPlugins.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>SimpleAI2026/SimpleDSHPlugins</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">DeepSeek Harness (DSH) plugin collection · DSH 插件集合：MyCreator 创作工作台（图片、视频、灵感、游戏、小说）与 Star500 精选插件市场（GitHub Stars &gt; 500）</p>
+  <p class="lede">★ 1+ ·
+     <a href="https://github.com/SimpleAI2026/SimpleDSHPlugins" rel="nofollow ugc">SimpleAI2026/SimpleDSHPlugins source on GitHub</a>
+     · <a href="../registry.html#SimpleAI2026__SimpleDSHPlugins">this plugin in the registry</a></p>
+  <p>SimpleAI2026/SimpleDSHPlugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×88 in authored code, e.g. MulticaPlugin/scripts/audit-test-processes.mjs:2, MulticaPlugin/scripts/audit-test-processes.mjs:2</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. MyCreatorPlugin/scripts/check-bundle.mjs:51</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×10 in authored code, e.g. MyCreatorPlugin/src/client/domain/media-reference-input.ts:68, MyCreatorPlugin/src/host/media/private-assets.ts:116</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. MulticaPlugin/src/host/agent/bridge/server.ts:57</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_MULTICA_BRIDGE_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>47 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>KnowledgeNotesPlugin/lib/index.js:1807</code> tools.register</li><li><code>KnowledgeNotesPlugin/lib/index.js:1836</code> tool factory</li><li><code>KnowledgeNotesPlugin/lib/index.js:1856</code> tool factory</li><li><code>KnowledgeNotesPlugin/lib/index.js:1877</code> tool factory</li><li><code>KnowledgeNotesPlugin/lib/index.js:1913</code> tool factory</li><li><code>KnowledgeNotesPlugin/lib/index.js:1930</code> tool factory</li><li><code>KnowledgeNotesPlugin/lib/index.js:1948</code> tool factory</li><li><code>KnowledgeNotesPlugin/lib/index.js:1975</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:53</code> tools.register</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:88</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:109</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:131</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:168</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:186</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:205</code> tool factory</li><li><code>KnowledgeNotesPlugin/src/host/tools.ts:233</code> tool factory</li><li><code>MulticaPlugin/src/host/tools/inbox-team.ts:10</code> tool factory</li><li><code>MulticaPlugin/src/host/tools/inbox-team.ts:75</code> tool factory</li><li><code>MulticaPlugin/src/host/tools/open.ts:8</code> tool factory</li><li><code>MulticaPlugin/src/host/tools/register.ts:44</code> tools.register</li><li><code>MulticaPlugin/src/host/tools/run.ts:9</code> tool factory</li><li><code>MulticaPlugin/src/host/tools/workspace-issue.ts:9</code> tool factory</li><li><code>MulticaPlugin/src/host/tools/workspace-issue.ts:50</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12408</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12521</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12582</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12630</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12678</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12727</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12796</code> tool factory</li><li><code>MyCreatorPlugin/lib/index.js:12860</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/novel.ts:35</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:56</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:118</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:167</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:216</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:266</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:336</code> tool factory</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:401</code> tool factory</li><li><code>WechatArticlePlugin/lib/index.js:1161</code> tools.register</li><li><code>WechatArticlePlugin/lib/index.js:1211</code> tool factory</li><li><code>WechatArticlePlugin/lib/index.js:1226</code> tool factory</li><li><code>WechatArticlePlugin/lib/index.js:1271</code> tool factory</li><li><code>WechatArticlePlugin/src/host/tools.ts:50</code> tools.register</li><li><code>WechatArticlePlugin/src/host/tools.ts:110</code> tool factory</li><li><code>WechatArticlePlugin/src/host/tools.ts:126</code> tool factory</li><li><code>WechatArticlePlugin/src/host/tools.ts:172</code> tool factory</li><li><code>MulticaPlugin/lib/bridge-cli.js:2</code> Cannot parse source: Unexpected token (2:0)</li><li><code>MulticaPlugin/scripts/real-agent-smoke.mjs:67</code> Cannot establish the tools service binding</li><li><code>MyCreatorPlugin/lib/index.js:12408</code> Cannot establish the tools service binding</li><li><code>MyCreatorPlugin/lib/index.js:12519</code> Cannot establish the tools service binding</li><li><code>MyCreatorPlugin/src/host/tools/novel.ts:35</code> Cannot establish the tools service binding</li><li><code>MyCreatorPlugin/src/host/tools/register.ts:53</code> Cannot establish the tools service binding</li></ul><p class="lede">118 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>locale</span> <span>skills</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>tools/pre-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>metaso.cn</span> <span>api.minimax.io</span> <span>help.aliyun.com</span> <span>platform.vidu.cn</span> <span>api.minimax.cn</span> <span>tokenhub.tencentmaas.com</span> <span>ark.cn-beijing.volces.com</span> <span>dashscope.aliyuncs.com</span> <span>api-beijing.klingai.com</span> <span>klingai.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_CLI</span> <span>FAKE_CLAUDE_LOG</span> <span>DSH_WEB_URL</span> <span>DSH_MULTICA_BRIDGE_SOCKET</span> <span>DSH_MULTICA_BRIDGE_TOKEN</span> <span>DSH_MULTICA_RUN_ID</span> <span>DSH_MULTICA_WORKSPACE_ID</span> <span>ALIGNMENT_WIDTHS</span> <span>ALIGNMENT_ONLY</span> <span>FAKE_PROVIDER_RELEASE_FILE</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

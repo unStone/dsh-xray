@@ -50,14 +50,14 @@ main h2 { font-size:16px; margin:26px 0 6px; }
      <a href="https://github.com/7starsseeker/dsh-jev-guard" rel="nofollow ugc">7starsseeker/dsh-jev-guard source on GitHub</a>
      · <a href="../registry.html#7starsseeker__dsh-jev-guard">this plugin in the registry</a></p>
   <p>7starsseeker/dsh-jev-guard is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, reads credential-class env vars.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×18 in authored code, e.g. tools/check-doc-pairs.mjs:29, tools/check-doc-pairs.mjs:29</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>TYPESAFE_API_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>tools/smoke-dsh-pipeline.mjs:75</code> Cannot establish the tools service binding</li></ul>
+  <h2>Tool registrations</h2><p>1 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>tools/smoke-dsh-pipeline.mjs:85</code> tool factory</li><li><code>tools/smoke-dsh-pipeline.mjs:85</code> Cannot establish the tools service binding</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>credentials</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>dispose</span> <span>tools/pre-execute</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>agent/turn-stopping</span> <span>dispose</span> <span>tools/pre-execute</span> <span>tools/result</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>api.typesafe.ai</span> <span>x.sh</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>TYPESAFE_API_KEY</span> <span>JEV_GUARD_AUDIT_LOG</span> <span>JEV_GUARD_LOG_MAX_BYTES</span> <span>JEV_GUARD_HOME</span> <span>JEV_GUARD_DEGRADED_STATE</span> <span>JEV_GUARD_ALLOW_FILE</span> <span>DSH_HOME</span> <span>JEV_GUARD_LANG</span> <span>JEV_GUARD_PWSH</span> <span>JEV_GUARD_ROOT</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>TYPESAFE_API_KEY</span> <span>JEV_GUARD_ALLOW_FILE</span> <span>JEV_GUARD_AUDIT_LOG</span> <span>JEV_GUARD_LOG_MAX_BYTES</span> <span>JEV_GUARD_HOME</span> <span>JEV_GUARD_DEGRADED_STATE</span> <span>DSH_HOME</span> <span>JEV_GUARD_LANG</span> <span>JEV_GUARD_PWSH</span> <span>JEV_GUARD_ROOT</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

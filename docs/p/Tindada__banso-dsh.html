@@ -46,16 +46,16 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">基于 DeepSeek Harness 的网页研究助手，支持搜索、阅读网页、证据提取与面向模型的会话内资料管理。</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Tindada/banso-dsh" rel="nofollow ugc">Tindada/banso-dsh source on GitHub</a>
      · <a href="../registry.html#Tindada__banso-dsh">this plugin in the registry</a></p>
   <p>Tindada/banso-dsh is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, powerful capability in test/example code only.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>[&#x27;./base.patch.yml&#x27;, &#x27;./cordis.patch.yml&#x27;]</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, system-prompt/assemble</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: tools/pre-execute</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>4 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/materials/src/index.ts:36</code> tools.register</li><li><code>packages/materials/src/index.ts:37</code> tools.register</li><li><code>packages/materials/src/tools/hide.ts:18</code> tool factory</li><li><code>packages/materials/src/tools/read.ts:26</code> tool factory</li><li><code>packages/materials/src/tools/search.ts:32</code> Context or tools service passed to an unresolved helper</li><li><code>packages/materials/src/tools/search.ts:65</code> Cannot establish the tools service binding</li><li><code>packages/web-fetch-jina/src/index.ts:26</code> Context or tools service passed to an unresolved helper</li><li><code>packages/web-search-tavily/src/index.ts:41</code> Context or tools service passed to an unresolved helper</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>llm</span> <span>sessionProjections</span> <span>systemPrompt</span> <span>tools</span> <span>web</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/inbox/claimed</span> <span>agent/pre-step</span> <span>system-prompt/assemble</span> <span>tools/change</span></p>
+  <h2>Tool registrations</h2><p>4 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/core/src/admission/index.ts:103</code> tools.register</li><li><code>packages/core/src/admission/index.ts:103</code> tool factory</li><li><code>packages/core/src/materials/index.ts:48</code> tools.register</li><li><code>packages/core/src/materials/tools/read.ts:32</code> tool factory</li><li><code>packages/core/src/materials/tools/fetch-policy.ts:8</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/src/materials/tools/search.ts:21</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/src/materials/tools/search.ts:54</code> Cannot establish the tools service binding</li><li><code>packages/core/src/providers/fetch-fallback/index.ts:136</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/src/providers/fetch-jina/index.ts:26</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/src/providers/search-tavily/index.ts:41</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>deepseekAuth</span> <span>llm</span> <span>sessionProjections</span> <span>systemPrompt</span> <span>tools</span> <span>web</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/inbox/claimed</span> <span>agent/pre-step</span> <span>system-prompt/assemble</span> <span>tools/change</span> <span>tools/post-execute</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>r.jina.ai</span> <span>api.tavily.com</span></p>
   
   <h2>How to read this</h2>

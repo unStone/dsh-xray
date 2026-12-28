@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>try-works/tool-mode — capability card (C3) · dsh-xray</title>
+<meta name="description" content="try-works/tool-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/try-works__tool-mode.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="try-works/tool-mode — dsh plugin capability card">
+<meta property="og:description" content="try-works/tool-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/try-works__tool-mode.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "tool-mode", "identifier": "try-works/tool-mode", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "try-works/tool-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.", "codeRepository": "https://github.com/try-works/tool-mode", "url": "https://unstone.github.io/dsh-xray/p/try-works__tool-mode.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>try-works/tool-mode</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">tool-mode turns small models into agent tools in DSH and over MCP and Code Mode</p>
+  <p class="lede">★ 1+ ·
+     <a href="https://github.com/try-works/tool-mode" rel="nofollow ugc">try-works/tool-mode source on GitHub</a>
+     · <a href="../registry.html#try-works__tool-mode">this plugin in the registry</a></p>
+  <p>try-works/tool-mode is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×96 in authored code, e.g. dsh-tool-mode/scripts/capture-mcp-fixtures.ts:17, dsh-tool-mode/scripts/capture-mcp-fixtures.ts:17</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. dsh-tool-mode/packages/tool-mode-runtime-litert/src/shim.ts:132</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×6 in authored code, e.g. dsh-tool-mode/scripts/verify-phase3-clear.ts:85, dsh-tool-mode/packages/tool-mode-extension-sdk/src/worker.ts:155</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. dsh-tool-mode/scripts/desert-ant-bridge.mjs:106, dsh-tool-mode/packages/dsh-tool-mode/src/mcp/http.ts:683</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DESERT_ANT_BRIDGE_TOKEN, DSH_TOOL_MODE_AUTHORING_ROOT, DSH_TOOL_MODE_AUTHORING_TOKEN, DSH_TOOL_MODE_MCP_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>36 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/authoring-surface.ts:420</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/authoring-surface.ts:777</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/bindings.ts:235</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/bindings.ts:324</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/bindings.ts:375</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/bindings.ts:419</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/custom-tools/compile.ts:46</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/discovery-control.ts:300</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/discovery-control.ts:519</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/discovery-surface.ts:186</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:3415</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:3437</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:4704</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:4773</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:4784</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:4867</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:4867</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5094</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5094</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5133</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5133</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5168</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5168</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5204</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5204</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5276</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5276</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5969</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:5969</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:6426</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:6426</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:6547</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/index.ts:6547</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/registrar.ts:235</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/registrar.ts:263</code> tools.register</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/runtime-surface.ts:91</code> tool factory</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/client/custom-tool-form.js:349</code> Cannot parse source: Unexpected token (349:2)</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/authoring-surface.ts:420</code> Cannot establish the tools service binding</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/authoring-surface.ts:777</code> Cannot establish the tools service binding</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/custom-tools/registry.ts:90</code> Cannot establish the tools service binding</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/discovery-control.ts:300</code> Cannot establish the tools service binding</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/discovery-control.ts:519</code> Cannot establish the tools service binding</li><li><code>dsh-tool-mode/packages/dsh-tool-mode/src/runtime-surface.ts:91</code> Cannot establish the tools service binding</li></ul><p class="lede">244 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>sessionProjections</span> <span>slots</span> <span>tools</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>loader/volatile-update</span> <span>session/disposed</span> <span>tools/post-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>huggingface.co</span> <span>commons.wikimedia.org</span> <span>upload.wikimedia.org</span> <span>license.desertant.com</span> <span>api.typesafe.ai</span> <span>en.wikipedia.org</span> <span>api.example.com</span> <span>opensource.org</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>USERPROFILE</span> <span>EXT_MATRIX_PROFILE</span> <span>ComSpec</span> <span>EXT_MATRIX_PLUGIN</span> <span>TMP</span> <span>DSH_TOOL_MODE_MCP_TOKEN</span> <span>DSH_CHECKOUT</span> <span>NEEDLE_EXTENSION_ENGINE</span> <span>NEEDLE_EXTENSION_WEIGHTS</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>

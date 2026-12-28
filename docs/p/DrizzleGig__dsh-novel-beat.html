@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>DrizzleGig/dsh-novel-beat</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">每一处关键，都由你拍板。正文之前拦下会改变剧情走向的节点，给你 2–4 个真分叉；拍板写进全书账本，下一章记得，写完还能验。DSH 插件，默认关闭，不依赖其他插件。</p>
+  <p class="lede">让故事怎么发展，由你决定！「拍板」帮助小说作者掌控全书剧情走向。人物命运、关系变化、秘密揭晓、重大转折，每一个重要选择都由你做主。你可以决定故事走哪条路，也能随时回看全书做过的选择，了解当初还有哪些可能。想改变剧情？右栏「拍板台」让你一眼看清全书决策，提前预览改动会影响哪些正文、设定和后续剧情，再安全回退、重新选择。过去的故事路线依然可以查看，不必害怕推翻旧决定。无论你是在创作，还是期待一个真正由</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/DrizzleGig/dsh-novel-beat" rel="nofollow ugc">DrizzleGig/dsh-novel-beat source on GitHub</a>
      · <a href="../registry.html#DrizzleGig__dsh-novel-beat">this plugin in the registry</a></p>
   <p>DrizzleGig/dsh-novel-beat is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>index.js:127</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>commands</span> <span>remote</span> <span>slots</span> <span>tools</span> <span>typert</span> <span>workingDirectory</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span></p>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>index.js:547</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>commands</span> <span>remote</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>tools</span> <span>typert</span> <span>workingDirectory</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>novel-conductor/drive</span> <span>tools/result</span></p>
   
-  
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_NOVEL_BEAT_SEGMENT_LOOP</span> <span>DSH_NOVEL_BEAT_VISIBLE_BODY</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

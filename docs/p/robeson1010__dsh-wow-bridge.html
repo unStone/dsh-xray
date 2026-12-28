@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robeson1010/dsh-wow-bridge — capability card (C3) · dsh-xray</title>
-<meta name="description" content="robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, starts a network server.">
+<meta name="description" content="robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, base64 decoding in build output only, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/robeson1010__dsh-wow-bridge.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="robeson1010/dsh-wow-bridge — dsh plugin capability card">
-<meta property="og:description" content="robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, starts a network server.">
+<meta property="og:description" content="robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, base64 decoding in build output only, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/robeson1010__dsh-wow-bridge.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wow-bridge", "identifier": "robeson1010/dsh-wow-bridge", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, starts a network server.", "codeRepository": "https://github.com/robeson1010/dsh-wow-bridge", "url": "https://unstone.github.io/dsh-xray/p/robeson1010__dsh-wow-bridge.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wow-bridge", "identifier": "robeson1010/dsh-wow-bridge", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, base64 decoding in build output only, starts a network server.", "codeRepository": "https://github.com/robeson1010/dsh-wow-bridge", "url": "https://unstone.github.io/dsh-xray/p/robeson1010__dsh-wow-bridge.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,14 +49,14 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 1+ ·
      <a href="https://github.com/robeson1010/dsh-wow-bridge" rel="nofollow ugc">robeson1010/dsh-wow-bridge source on GitHub</a>
      · <a href="../registry.html#robeson1010__dsh-wow-bridge">this plugin in the registry</a></p>
-  <p>robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, starts a network server.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>robeson1010/dsh-wow-bridge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, base64 decoding in build output only, starts a network server.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×12 in build output only, e.g. dsh-web/lib/answer.mjs:4, dsh-web/lib/answer.mjs:139</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. dsh-web/lib/intake.mjs:47</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. dsh-web/index.js:69</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>dsh-web/wowf-market-tools.js:21</code> tool factory</li><li><code>dsh-web/wowf-market-tools.js:40</code> tool factory</li><li><code>dsh-web/wowf-market-tools.js:69</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>sessionController</span> <span>slots</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. tools/update-index.mjs:14, tools/update-index.mjs:14</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. dsh-web/lib/intake.mjs:47</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. dsh-web/index.js:70</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>4 static tool registration point(s).</p><ul><li><code>dsh-web/wowf-market-tools.js:33</code> tool factory</li><li><code>dsh-web/wowf-market-tools.js:52</code> tool factory</li><li><code>dsh-web/wowf-market-tools.js:72</code> tool factory</li><li><code>dsh-web/wowf-market-tools.js:124</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>connection</span> <span>sessionController</span> <span>slots</span> <span>tools</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent-preset/selected</span> <span>agent/created</span> <span>agent/disposed</span> <span>tools/change</span> <span>tools/post-execute</span> <span>wow-dsh-bridge/settings</span></p>
-  <h2>Outbound domains</h2><p class="kv"><span>wuxianwow.com</span> <span>www.wowauctions.net</span> <span>api.github.com</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>forever-ah.com</span> <span>wuxianwow.com</span> <span>www.wowauctions.net</span> <span>api.github.com</span></p>
   <h2>Environment variables it reads</h2><p class="kv"><span>APPDATA</span> <span>DSH_BIN</span> <span>DSHB_DATA_DIR</span> <span>ProgramData</span> <span>LOCALAPPDATA</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin

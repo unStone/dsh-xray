@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkanderBog/dsh-pdf-reader — capability card (C3) · dsh-xray</title>
-<meta name="description" content="SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, powerful capability in test/example code only.">
+<meta name="description" content="SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/SkanderBog__dsh-pdf-reader.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SkanderBog/dsh-pdf-reader — dsh plugin capability card">
-<meta property="og:description" content="SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, powerful capability in test/example code only.">
+<meta property="og:description" content="SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/SkanderBog__dsh-pdf-reader.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pdf-reader", "identifier": "SkanderBog/dsh-pdf-reader", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, powerful capability in test/example code only.", "codeRepository": "https://github.com/SkanderBog/dsh-pdf-reader", "url": "https://unstone.github.io/dsh-xray/p/SkanderBog__dsh-pdf-reader.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pdf-reader", "identifier": "SkanderBog/dsh-pdf-reader", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.", "codeRepository": "https://github.com/SkanderBog/dsh-pdf-reader", "url": "https://unstone.github.io/dsh-xray/p/SkanderBog__dsh-pdf-reader.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,12 +49,12 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 1+ ·
      <a href="https://github.com/SkanderBog/dsh-pdf-reader" rel="nofollow ugc">SkanderBog/dsh-pdf-reader source on GitHub</a>
      · <a href="../registry.html#SkanderBog__dsh-pdf-reader">this plugin in the registry</a></p>
-  <p>SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, powerful capability in test/example code only.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>SkanderBog/dsh-pdf-reader is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×2 in authored code, e.g. src/process.mjs:1, src/process.mjs:27</td></tr><tr><td>powerful capability in test/example code only</td><td><code>dev_surface</code></td><td>in code that does not ship: systemPrompt</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.mjs:129</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>fs</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. src/process.mjs:1, src/process.mjs:1</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.mjs:144</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>fs</span> <span>systemPrompt</span> <span>tools</span></p>
   
   
   

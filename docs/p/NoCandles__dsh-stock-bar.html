@@ -45,18 +45,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>NoCandles/dsh-stock-bar</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">DeepSeek Harness 插件：窗口顶部常驻股票行情条——自选股、持仓（股数与成本）、盈亏、K线/分时图、盘口、成交记录、预警、AI 复盘。</p>
+  <p class="lede">DeepSeek Harness 插件：窗口顶部常驻股票行情条——自选与持仓盈亏、K线/分时、五档盘口、成交流水、价格预警、AI 复盘（可追问/定时跟踪），装了 dsh-better-sidebar 时还可作为右侧栏「股票」页打开。</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/NoCandles/dsh-stock-bar" rel="nofollow ugc">NoCandles/dsh-stock-bar source on GitHub</a>
      · <a href="../registry.html#NoCandles__dsh-stock-bar">this plugin in the registry</a></p>
   <p>NoCandles/dsh-stock-bar is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, uses eval in development tooling the package does not ship, starts a network server in development tooling the package does not ship.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. scripts/verify-client.mjs:827</td></tr><tr><td>starts a network server in development tooling the package does not ship</td><td><code>net_server_tooling</code></td><td>×2 in development tooling the package does not ship, e.g. scripts/verify-live.mjs:135, scripts/verify-live.mjs:146</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>webServer</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>push2.eastmoney.com</span> <span>push2his.eastmoney.com</span> <span>qt.gtimg.cn</span> <span>searchapi.eastmoney.com</span> <span>www.eastmoney.com</span></p>
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. scripts/verify-client.mjs:1473</td></tr><tr><td>starts a network server in development tooling the package does not ship</td><td><code>net_server_tooling</code></td><td>×2 in development tooling the package does not ship, e.g. scripts/verify-live.mjs:160, scripts/verify-live.mjs:171</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>lib/index.js:4731</code> Cannot establish the tools service binding</li><li><code>src/client/00-head.js:31</code> Cannot parse source: Unexpected token (31:0)</li><li><code>src/client/99-apply.js:178</code> Cannot parse source: Unexpected token (178:2)</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>betterSidebar</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
+  
+  <h2>Outbound domains</h2><p class="kv"><span>push2.eastmoney.com</span> <span>fundf10.eastmoney.com</span> <span>push2his.eastmoney.com</span> <span>data.eastmoney.com</span> <span>qt.gtimg.cn</span> <span>www.eastmoney.com</span> <span>quote.eastmoney.com</span> <span>hq.sinajs.cn</span> <span>finance.sina.com.cn</span> <span>gu.qq.com</span></p>
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin

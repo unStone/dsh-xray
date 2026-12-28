@@ -50,14 +50,14 @@ main h2 { font-size:16px; margin:26px 0 6px; }
      <a href="https://github.com/alvinxx1123/dsh-agent-takeover" rel="nofollow ugc">alvinxx1123/dsh-agent-takeover source on GitHub</a>
      · <a href="../registry.html#alvinxx1123__dsh-agent-takeover">this plugin in the registry</a></p>
   <p>alvinxx1123/dsh-agent-takeover is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. src/capsule.js:5, src/capsule.js:5</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/server.js:447</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DEEPSEEK_API_KEY, DSH_API_KEY, OPENAI_API_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.js:365</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span></p>
   
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. src/capsule.js:5, src/capsule.js:5</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. src/server.js:487</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DEEPSEEK_API_KEY, DSH_API_KEY, OPENAI_API_KEY</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.js:487</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>sessionController</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>session/event</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>api.deepseek.com</span> <span>api.openai.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_API_BASE</span> <span>DEEPSEEK_API_KEY</span> <span>DSH_TAKEOVER_CACHE_FILE</span> <span>OPENAI_API_KEY</span> <span>DSH_TAKEOVER_ADAPTERS</span> <span>DSH_TAKEOVER_HISTORY_FILE</span> <span>DSH_API_KEY</span> <span>DSH_REFINE_MODEL</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_API_BASE</span> <span>DEEPSEEK_API_KEY</span> <span>DSH_TAKEOVER_CACHE_FILE</span> <span>OPENAI_API_KEY</span> <span>DSH_TAKEOVER_ADAPTERS</span> <span>DSH_TAKEOVER_HISTORY_FILE</span> <span>DSH_TAKEOVER_RECEIPT_FILE</span> <span>DSH_API_KEY</span> <span>DSH_REFINE_MODEL</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

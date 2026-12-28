@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dreanzy/dsh-plg — capability card (C3) · dsh-xray</title>
-<meta name="description" content="dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.">
+<meta name="description" content="dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/dreanzy__dsh-plg.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="dreanzy/dsh-plg — dsh plugin capability card">
-<meta property="og:description" content="dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.">
+<meta property="og:description" content="dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/dreanzy__dsh-plg.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plg", "identifier": "dreanzy/dsh-plg", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.", "codeRepository": "https://github.com/dreanzy/dsh-plg", "url": "https://unstone.github.io/dsh-xray/p/dreanzy__dsh-plg.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plg", "identifier": "dreanzy/dsh-plg", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.", "codeRepository": "https://github.com/dreanzy/dsh-plg", "url": "https://unstone.github.io/dsh-xray/p/dreanzy__dsh-plg.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,15 +49,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 1+ ·
      <a href="https://github.com/dreanzy/dsh-plg" rel="nofollow ugc">dreanzy/dsh-plg source on GitHub</a>
      · <a href="../registry.html#dreanzy__dsh-plg">this plugin in the registry</a></p>
-  <p>dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>system-prompt/assemble</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. scripts/release.mjs:20, scripts/release.mjs:20</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>3 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/dsh-mcp-pack/src/index.ts:353</code> tools.register</li><li><code>packages/dsh-mcp-pack/src/index.ts:354</code> tools.register</li><li><code>packages/dsh-mcp-pack/src/index.ts:355</code> tools.register</li><li><code>packages/dsh-mcp-pack/src/tools.ts:242</code> Cannot establish the tools service binding</li><li><code>packages/dsh-model-pack/src/tools.ts:501</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>loader</span> <span>remote</span> <span>skills</span> <span>slots</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/pre-step</span> <span>connection/reset</span> <span>llm/adapters-updated</span> <span>skills/change</span> <span>system-prompt/assemble</span></p>
+  <p>dreanzy/dsh-plg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, can spawn subprocesses, executes system commands.</p>
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_PUBLISH_TIMEOUT_MS</span></p>
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>subprocess, system-prompt/assemble</td></tr><tr><td>can spawn subprocesses</td><td><code>subprocess_service</code></td><td>inject: subprocess</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×17 in authored code, e.g. scripts/e2e-lens.mjs:15, scripts/e2e-lens.mjs:53</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. scripts/check-panels.mjs:341, scripts/test-helpers/panel.mjs:90</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. scripts/e2e-lens.mjs:65</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>3 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/dsh-space-pack/src/domains/mcp/index.ts:437</code> tools.register</li><li><code>packages/dsh-space-pack/src/domains/mcp/index.ts:437</code> tools.register</li><li><code>packages/dsh-space-pack/src/domains/mcp/index.ts:437</code> tools.register</li><li><code>packages/dsh-session-cleanup/src/index.ts:295</code> Cannot establish the tools service binding</li><li><code>packages/dsh-space-pack/src/domains/mcp/policy.ts:2</code> Cannot parse source: Export &#x27;normalizeCwd&#x27; is not defined. (2:9)</li><li><code>packages/dsh-space-pack/src/domains/mcp/tools.ts:279</code> Cannot establish the tools service binding</li><li><code>packages/dsh-space-pack/src/domains/model/routes.ts:17</code> Cannot parse source: Export &#x27;Envelope&#x27; is not defined. (17:14)</li><li><code>packages/dsh-space-pack/src/domains/model/tools.ts:517</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>commands</span> <span>configForms</span> <span>loader</span> <span>remote</span> <span>sessionProjections</span> <span>skills</span> <span>slots</span> <span>subprocess</span> <span>tools</span> <span>tuiStatus</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/pre-step</span> <span>connection/reset</span> <span>fs/observed</span> <span>llm/adapters-updated</span> <span>session/created</span> <span>session/event</span> <span>skills/change</span> <span>system-prompt/assemble</span> <span>tools/post-execute</span> <span>tui/session-switched</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>opencode.ai</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>DSH_TUI_HOME</span> <span>USERPROFILE</span> <span>npm_config_registry</span> <span>DSH_PUBLISH_TIMEOUT_MS</span> <span>LSP_LENS_DEBUG</span> <span>OPENCODE_USAGE_DEBUG</span> <span>DSH_PROFILE_DIR</span> <span>DSH_APP_ASAR</span> <span>npm_config_prefix</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
