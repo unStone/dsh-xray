@@ -82,3 +82,53 @@ test('one JSON request preserves Unicode line separators inside source', () => {
   assert.equal(response.requestId, 'unicode-source');
   assert.equal(response.result.registrations.length, 1);
 });
+
+test('large multi-megabyte request streams in O(N) chunks and preserves split UTF-8', async () => {
+  const worker = startWorker();
+  try {
+    // >12 MiB payload containing multi-byte UTF-8 characters so chunk boundaries split codepoints.
+    const filler = '// 中文注释🚀 '.repeat(200) + '\n';
+    const files = {};
+    for (let i = 0; i < 40; i++) files[`pad/f${i}.js`] = filler.repeat(120);
+    files['index.js'] = '// \u2028\u2029 中文\nexport function apply(ctx) { ctx.tools.register({name:"ok"}); }';
+    const raw = Buffer.from(JSON.stringify({
+      version: 1, requestId: 'large-stream', entries: [], candidates: [], nonRuntimePaths: [], files,
+    }) + '\n', 'utf8');
+    assert.ok(raw.length > 12 * 1024 * 1024, `expected >12MiB payload, got ${raw.length}`);
+
+    const started = performance.now();
+    // Write in odd-sized 32771-byte slices to force multi-byte UTF-8 splits across chunks.
+    for (let offset = 0; offset < raw.length; offset += 32771) {
+      const slice = raw.subarray(offset, offset + 32771);
+      if (!worker.child.stdin.write(slice)) {
+        await new Promise(resolve => worker.child.stdin.once('drain', resolve));
+      }
+    }
+    const response = await worker.next();
+    const elapsed = performance.now() - started;
+    assert.equal(response.requestId, 'large-stream');
+    assert.equal(response.error, undefined);
+    assert.equal(response.result.registrations.length, 1);
+    assert.equal(response.result.registrations[0].path, 'index.js');
+    assert.ok(elapsed < 15000, `large stream framing took too long: ${elapsed.toFixed(1)}ms`);
+  } finally {
+    await worker.stop();
+  }
+});
+
+test('closing stdin immediately after an async membership request still drains the response', async () => {
+  const child = spawn(process.execPath, [script]);
+  const outChunks = [];
+  child.stdout.on('data', c => outChunks.push(c));
+  const payload = JSON.stringify({
+    version: 1, operation: 'membership', requestId: 'drain-on-eof',
+    files: {'package.json': '{"name":"p","version":"1.0.0","files":["lib"]}', 'lib/a.js': ''},
+    entries: [], root: '',
+  }) + '\n';
+  child.stdin.end(payload);
+  const code = await new Promise(resolve => child.on('exit', resolve));
+  assert.equal(code, 0);
+  const envelope = JSON.parse(Buffer.concat(outChunks).toString('utf8'));
+  assert.equal(envelope.requestId, 'drain-on-eof');
+  assert.ok(envelope.result.members.includes('lib/a.js'));
+});

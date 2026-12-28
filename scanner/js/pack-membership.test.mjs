@@ -66,3 +66,33 @@ test('case-distinct archive directories are never silently merged by the host fi
     else assert.ok((await operation()).includes('tools/b.mjs'));
   });
 });
+
+test('batched package tree handles hundreds of nested entries and unshippedTooling validates without disk I/O when no allowlist applies', async () => {
+  const files = {
+    'package.json': JSON.stringify({ name: 'many', version: '1.0.0', files: ['lib'] }),
+    'lib/index.js': '',
+    'scripts/check.mjs': '',
+  };
+  const entries = [];
+  for (let i = 0; i < 300; i++) {
+    const dir = `docs/section-${Math.floor(i / 25)}`;
+    entries.push({ path: dir, type: 'directory' });
+    entries.push({ path: `${dir}/page-${i}.md`, type: 'file' });
+  }
+  assert.deepEqual(
+    await unshippedTooling(files, entries, [{ root: '', paths: ['scripts/check.mjs'] }]),
+    ['scripts/check.mjs'],
+  );
+
+  // Without `files` allowlist, returns [] immediately and still rejects malformed manifests.
+  assert.deepEqual(
+    await unshippedTooling({ 'package.json': '{"name":"no-files"}', 'scripts/check.mjs': '' }, entries,
+      [{ root: '', paths: ['scripts/check.mjs'] }]),
+    [],
+  );
+  await assert.rejects(
+    () => unshippedTooling({ 'package.json': '{"name":"bad","files":[123]}', 'scripts/check.mjs': '' }, [],
+      [{ root: '', paths: ['scripts/check.mjs'] }]),
+    /files must contain strings/,
+  );
+});

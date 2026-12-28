@@ -18,9 +18,10 @@ export function toolRegistrations(files) {
     const target = bindings.target(entry);
     if (target != null) bindings.bind(graph.functions[target].params[0], CONTEXT);
   }
+  const activeModules = [...graph.modules.values()].filter(model => model.calls.length > 0);
   do {
     bindings.changed = false;
-    for (const model of graph.modules.values()) for (const call of model.calls) {
+    for (const model of activeModules) for (const call of model.calls) {
       const callee = call.callee;
       if (callee.type === 'member' && callee.key === 'inject' && bindings.role(callee.object) === CONTEXT) {
         const callback = bindings.target(call.args.at(-1));
@@ -34,7 +35,7 @@ export function toolRegistrations(files) {
 
   const registrations = [];
   const diagnostics = graph.diagnostics;
-  for (const model of graph.modules.values()) for (const call of model.calls) {
+  for (const model of activeModules) for (const call of model.calls) {
     const role = bindings.role(call.callee);
     if (role === REGISTER || role === FACTORY) {
       registrations.push({ ...call.point, reason: role === REGISTER ? 'tools.register' : 'tool factory' });

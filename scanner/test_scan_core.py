@@ -405,9 +405,10 @@ def test_manifest_is_deterministic_in_a_monorepo():
 
 def test_credential_env_detection():
     c = card({'package.json': MANIFEST,
-              'src/index.ts': 'process.env.AWS_SECRET_ACCESS_KEY; process.env.NODE_ENV'})
+              'src/index.ts': 'process.env.AWS_SECRET_ACCESS_KEY; process.env["OPENAI_API_KEY"]; process.env.NODE_ENV'})
     tok = [f for f in c['flags'] if f['id'] == 'token_env']
     check('env/flagged', bool(tok), True)
+    check('env/bracket-detected', 'OPENAI_API_KEY' in (tok[0]['evidence'] if tok else ''), True)
     check('env/benign-ignored', 'NODE_ENV' in (tok[0]['evidence'] if tok else ''), False)
 
 
@@ -419,6 +420,15 @@ export function apply(ctx) { ctx.on("system-prompt/assemble", () => {}) }
     ids = {f['id'] for f in c['flags']}
     check('powerful/prompt', 'prompt_surface' in ids, True)
     check('powerful/api', 'api_intercept' in ids, True)
+
+    c_obj = card({'package.json': MANIFEST, 'src/index.ts': '''
+export const inject = { required: ["subprocess"], optional: ["apiProxy"] }
+export function apply(ctx) { ctx.inject(["systemPrompt"], () => {}) }
+'''})
+    obj_ids = {f['id'] for f in c_obj['flags']}
+    check('powerful/obj-subprocess', 'subprocess_service' in obj_ids, True)
+    check('powerful/obj-api', 'api_intercept' in obj_ids, True)
+    check('powerful/ctx-inject-prompt', 'prompt_surface' in obj_ids, True)
 
 
 def test_summarize_survives_a_republished_entry():

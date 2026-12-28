@@ -10,16 +10,12 @@ import json
 import re
 
 import analysis
+from archive_input import CODE_EXT, DEV_DIR_RE, DEV_FILE_RE, VENDOR_DIR_RE
 
-CODE_EXT = ('.ts', '.tsx', '.js', '.mjs', '.cjs', '.vue', '.svelte')
-
-DEV_DIR_RE = re.compile(
-    r"(^|/)(tests?|__tests__|e2e|spec|specs|fixtures?|mocks?|examples?|docs?|website|\.github)(/|$)")
-DEV_FILE_RE = re.compile(r"\.(test|spec|stories)\.[a-z]+$|\.d\.ts$")
 # Build output and vendored trees carry inlined dependencies. Flagging a plugin
 # for eval() that its bundler pulled in from schemastery — an official dsh
-# package — attributes someone else's code to its author.
-VENDOR_DIR_RE = re.compile(r"(^|/)(lib|dist|build|vendor|bundle|out|_output)(/|$)")
+# package — attributes someone else's code to its author. (Patterns live in
+# archive_input.py so archive budgeting and static classification never drift.)
 
 # Development tooling the published package does not contain never runs inside
 # anyone's agent. Demoting it takes two independent proofs, because either one
@@ -38,19 +34,35 @@ LINE_COMMENT_RE = re.compile(r"(?<![:\w])//[^\n]*")
 BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
 
 
+def _blank_block_comment(match):
+    newlines = match.group(0).count('\n')
+    return ' ' + '\n' * newlines + ' ' if newlines else ' '
+
+
 def strip_comments(text):
     """Blank out comments, preserving newlines so reported line numbers hold.
 
     A mention of child_process in a doc comment is not a call to it.
     """
-    def blank(m):
-        return re.sub(r"[^\n]", " ", m.group(0))
-    return LINE_COMMENT_RE.sub(blank, BLOCK_COMMENT_RE.sub(blank, text))
+    if '/*' in text:
+        text = BLOCK_COMMENT_RE.sub(_blank_block_comment, text)
+    if '//' in text:
+        text = LINE_COMMENT_RE.sub(' ', text)
+    return text
 
 URL_RE = re.compile(r"https?://([a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,})")
-INJECT_RE = re.compile(r"(?:export\s+const\s+inject|['\"]?inject['\"]?)\s*[:=]\s*(\[[^\]]{0,400}\])", re.S)
+INJECT_RE = re.compile(
+    r"(?:(?:export\s+const\s+inject|['\"]?inject['\"]?)\s*[:=]"
+    r"|\bctx\.inject\s*\()"
+    r"\s*(\[[^\]]{0,400}\]|\{[^}]{0,400}\})",
+    re.S,
+)
+INJECT_OBJ_SECTION_RE = re.compile(r"\b(?:required|optional)\s*:\s*(\[[^\]]{0,400}\])", re.S)
+IDENT_QUOTED_RE = re.compile(r"['\"]([a-zA-Z][a-zA-Z0-9_-]{1,40})['\"]")
 HOOK_RE = re.compile(r"ctx\.on\s*\(\s*['\"]([^'\"]+)['\"]")
-ENV_RE = re.compile(r"process\.env\.([A-Za-z_][A-Za-z_0-9]*)")
+ENV_RE = re.compile(
+    r"process\.env(?:\.([A-Za-z_][A-Za-z_0-9]*)|\[\s*['\"]([A-Za-z_][A-Za-z_0-9]*)['\"]\s*\])"
+)
 APPLY_RE = re.compile(r"export\s+(?:function|const)\s+apply\b|\bapply\s*\(\s*ctx\b")
 
 # Raw-field schema version. scan_files() stamps it after collection; the pipeline
@@ -69,13 +81,40 @@ CP_IMPORT = (
 CP_REF_RE = re.compile(r"child_process")
 
 BEHAVIOR_RES = {
-    'exec': re.compile(CP_IMPORT + r"|execSync|spawnSync|execFileSync|\bexeca\b|\bspawn\s*\("),
-    'eval': re.compile(r"\beval\s*\(|new\s+Function\s*\("),
+    'exec': re.compile(CP_IMPORT + r"|execSync|spawnSync|execFileSync|\bexecFile\s*\(|\bexeca\b|\bspawn\s*\(|\bBun\.spawn\s*\("),
+    'eval': re.compile(r"\beval\s*\(|new\s+Function\s*\(|\b(?:runInNewContext|runInThisContext|compileFunction)\s*\("),
     'base64_decode': re.compile(r"\batob\s*\(|Buffer\.from\s*\([^)]{1,120}['\"]base64['\"]"),
     'net_server': re.compile(r"createServer\s*\(|\.listen\s*\(\s*\d"),
     'fs_write': re.compile(r"writeFileSync|writeFile\s*\(|appendFile|createWriteStream|\brmSync\b|\bunlinkSync\b"),
-    'dyn_import': re.compile(r"await\s+import\s*\(\s*[^'\")]"),
+    'dyn_import': re.compile(r"(?<![.\w])import\s*\(\s*[^'\"\s)]"),
 }
+# Exact literal substrings required by every branch of each BEHAVIOR_RES regex.
+# Python's re engine only uses its fast C prefix scan for patterns starting with
+# a single literal; pre-checking these substrings skips non-matching files ~300x faster.
+BEHAVIOR_HINTS = {
+    'exec': ('child_process', 'exec', 'spawn'),
+    'eval': ('eval', 'Function', 'runIn'),
+    'base64_decode': ('atob', 'base64'),
+    'net_server': ('createServer', '.listen'),
+    'fs_write': ('writeFile', 'appendFile', 'createWriteStream', 'rmSync', 'unlinkSync'),
+    'dyn_import': ('import',),
+}
+# Leading literal `import` enables C prefix scan even on files that have static imports.
+_DYN_IMPORT_FAST_RE = re.compile(r"import\s*\(\s*[^'\"\s)]")
+
+
+def _extract_injects(text):
+    if 'inject' not in text:
+        return []
+    names = []
+    for m in INJECT_RE.finditer(text):
+        raw = m.group(1)
+        if raw.startswith('{'):
+            for section in INJECT_OBJ_SECTION_RE.finditer(raw):
+                names.extend(IDENT_QUOTED_RE.findall(section.group(1)))
+        else:
+            names.extend(IDENT_QUOTED_RE.findall(raw))
+    return names
 
 TOKEN_ENV_RE = re.compile(r"KEY|TOKEN|SECRET|PASS|CRED|AUTH|COOKIE", re.I)
 POWERFUL_SERVICES = {'subprocess', 'apiProxy', 'systemPrompt', 'sandbox', 'webServer', 'approval'}
@@ -217,22 +256,22 @@ def scan_files(files, entries=None, notes=None):
         # tooling the package excludes -- is recorded apart from the surface it
         # would otherwise claim.
         if zone in ('dev', 'tool'):
-            if APPLY_RE.search(text):
+            if 'apply' in text and APPLY_RE.search(text):
                 card['dev_has_apply'] = True
-            for m in INJECT_RE.finditer(text):
-                for name in re.findall(r"['\"]([a-zA-Z][a-zA-Z0-9_-]{1,40})['\"]", m.group(1)):
-                    card['dev_injects'].add(name)
-            for m in HOOK_RE.finditer(text):
-                card['dev_hooks'].add(m.group(1))
+            if 'inject' in text:
+                card['dev_injects'].update(_extract_injects(text))
+            if 'ctx.on' in text:
+                for m in HOOK_RE.finditer(text):
+                    card['dev_hooks'].add(m.group(1))
         else:
-            if APPLY_RE.search(text):
+            if 'apply' in text and APPLY_RE.search(text):
                 card['has_apply'] = True
-            for m in INJECT_RE.finditer(text):
-                for name in re.findall(r"['\"]([a-zA-Z][a-zA-Z0-9_-]{1,40})['\"]", m.group(1)):
-                    card['injects'].add(name)
-            for m in HOOK_RE.finditer(text):
-                card['hooks'].add(m.group(1))
-        if zone == 'src' and CP_REF_RE.search(text):
+            if 'inject' in text:
+                card['injects'].update(_extract_injects(text))
+            if 'ctx.on' in text:
+                for m in HOOK_RE.finditer(text):
+                    card['hooks'].add(m.group(1))
+        if zone == 'src' and 'child_process' in text:
             # Mentions of child_process that the exec pattern did not claim:
             # string constants, regexes over stack traces — or an indirect
             # `require(name)` where only the string sits in the file.
@@ -247,20 +286,39 @@ def scan_files(files, entries=None, notes=None):
             # plugin's runtime. Credential-class names stay on the card anyway:
             # dropping them silently is exactly the kind of thing this project
             # exists to not do.
-            for m in ENV_RE.finditer(text):
-                if m.group(1) not in BENIGN_ENV:
-                    card['tool_env'][m.group(1)] = card['tool_env'].get(m.group(1), 0) + 1
+            if 'process.env' in text:
+                for m in ENV_RE.finditer(text):
+                    v = m.group(1) or m.group(2)
+                    if v not in BENIGN_ENV:
+                        card['tool_env'][v] = card['tool_env'].get(v, 0) + 1
         if zone not in ('dev', 'tool'):
-            for m in URL_RE.finditer(text):
-                d = m.group(1).lower()
-                if d not in BENIGN_DOMAINS and not d.endswith(('.example', '.test', '.local', '.internal', '.invalid')):
-                    card['domains'][d] = card['domains'].get(d, 0) + 1
-            for m in ENV_RE.finditer(text):
-                v = m.group(1)
-                if v not in BENIGN_ENV:
-                    card['env'][v] = card['env'].get(v, 0) + 1
+            if 'http' in text:
+                for m in URL_RE.finditer(text):
+                    d = m.group(1).lower()
+                    if d not in BENIGN_DOMAINS and not d.endswith(('.example', '.test', '.local', '.internal', '.invalid')):
+                        card['domains'][d] = card['domains'].get(d, 0) + 1
+            if 'process.env' in text:
+                for m in ENV_RE.finditer(text):
+                    v = m.group(1) or m.group(2)
+                    if v not in BENIGN_ENV:
+                        card['env'][v] = card['env'].get(v, 0) + 1
         for key, pat in BEHAVIOR_RES.items():
+            if not any(hint in text for hint in BEHAVIOR_HINTS[key]):
+                continue
             b = card['behaviors'][key]
+            if key == 'dyn_import':
+                for m in _DYN_IMPORT_FAST_RE.finditer(text):
+                    pos = m.start()
+                    if pos > 0 and (text[pos - 1] == '.' or text[pos - 1] == '_' or text[pos - 1].isalnum()):
+                        continue
+                    b[zone] += 1
+                    if zone == 'src' and len(b['evidence']) < 5:
+                        b['evidence'].append(f"{path}:{_line(text, pos)}")
+                    elif zone == 'vendor' and len(b['vendor_evidence']) < 3:
+                        b['vendor_evidence'].append(f"{path}:{_line(text, pos)}")
+                    elif zone == 'tool' and len(b['tool_evidence']) < 3:
+                        b['tool_evidence'].append(f"{path}:{_line(text, pos)}")
+                continue
             for m in pat.finditer(text):
                 b[zone] += 1
                 if zone == 'src' and len(b['evidence']) < 5:

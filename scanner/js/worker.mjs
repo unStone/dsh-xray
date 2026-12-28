@@ -2,6 +2,21 @@ import { createRequire } from 'node:module';
 import { validatePath } from './paths.mjs';
 
 const require = createRequire(import.meta.url);
+const CODE_FILE_RE = /\.(ts|tsx|js|mjs|cjs|vue|svelte)$/;
+const GC_HEAP_THRESHOLD = 64 * 1024 * 1024;
+
+let packMembershipMod = null;
+let toolRegistrationsMod = null;
+
+async function getPackMembership() {
+  if (!packMembershipMod) packMembershipMod = await import('./pack-membership.mjs');
+  return packMembershipMod;
+}
+
+async function getToolRegistrations() {
+  if (!toolRegistrationsMod) toolRegistrationsMod = await import('./tool-registrations.mjs');
+  return toolRegistrationsMod;
+}
 
 async function analyze(request) {
   if (request.version !== 1) throw new Error(`Unsupported analysis protocol ${request.version}`);
@@ -11,13 +26,16 @@ async function analyze(request) {
     return { version: 1, node: process.versions.node };
   }
   if (!request.files || Array.isArray(request.files) || typeof request.files !== 'object') throw new Error('files must be an object');
-  for (const [path, text] of Object.entries(request.files)) {
+  const fileEntries = Object.entries(request.files);
+  let hasCodeFile = false;
+  for (const [path, text] of fileEntries) {
     validatePath(path);
     if (typeof text !== 'string') throw new Error(`${path}: source must be text`);
+    if (!hasCodeFile && CODE_FILE_RE.test(path)) hasCodeFile = true;
   }
   for (const entry of request.entries ?? []) validatePath(entry.path);
   if (request.operation === 'membership') {
-    const { withPackageTree, packageMembers } = await import('./pack-membership.mjs');
+    const { withPackageTree, packageMembers } = await getPackMembership();
     if (request.root) validatePath(request.root);
     const members = await withPackageTree(request.files, request.entries ?? [],
       async directory => [...await packageMembers(directory, request.root ?? '')].sort());
@@ -28,14 +46,27 @@ async function analyze(request) {
     candidate.paths.forEach(validatePath);
   }
   const tooling = request.candidates.length
-    ? await (await import('./pack-membership.mjs')).unshippedTooling(request.files, request.entries, request.candidates) : [];
-  if (!Object.keys(request.files).some(path => /\.(ts|tsx|js|mjs|cjs|vue|svelte)$/.test(path))) {
+    ? await (await getPackMembership()).unshippedTooling(request.files, request.entries, request.candidates) : [];
+  if (!hasCodeFile) {
     return { version: 1, tooling, registrations: [], diagnostics: [] };
   }
-  const { toolRegistrations } = await import('./tool-registrations.mjs');
+  const { toolRegistrations } = await getToolRegistrations();
   const nonRuntime = new Set([...(request.nonRuntimePaths ?? []), ...tooling]);
-  const runtime = toolRegistrations(Object.fromEntries(Object.entries(request.files).filter(([path]) => !nonRuntime.has(path))));
-  const development = toolRegistrations(Object.fromEntries(Object.entries(request.files).filter(([path]) => nonRuntime.has(path))));
+  const runtimeFiles = {};
+  const devFiles = {};
+  let hasRuntimeCode = false;
+  let hasDevCode = false;
+  for (const [path, text] of fileEntries) {
+    if (nonRuntime.has(path)) {
+      devFiles[path] = text;
+      if (!hasDevCode && CODE_FILE_RE.test(path)) hasDevCode = true;
+    } else {
+      runtimeFiles[path] = text;
+      if (!hasRuntimeCode && CODE_FILE_RE.test(path)) hasRuntimeCode = true;
+    }
+  }
+  const runtime = hasRuntimeCode ? toolRegistrations(runtimeFiles) : { registrations: [], diagnostics: [] };
+  const development = hasDevCode ? toolRegistrations(devFiles) : { registrations: [], diagnostics: [] };
   return { version: 1, tooling,
     registrations: [...runtime.registrations, ...development.registrations.map(e => ({ ...e, origin: 'dev' }))],
     diagnostics: [...runtime.diagnostics, ...development.diagnostics.map(e => ({ ...e, origin: 'dev' }))] };
@@ -53,9 +84,19 @@ async function analyze(request) {
 // dodged that by reading all of stdin, and a resident one cannot.
 const frames = [];
 let busy = false;
+let ending = false;
+
+function maybeExit() {
+  if (ending && !busy && frames.length === 0) {
+    process.stdout.end(() => process.exit(0));
+  }
+}
 
 function pump() {
-  if (busy || frames.length === 0) return;
+  if (busy || frames.length === 0) {
+    maybeExit();
+    return;
+  }
   busy = true;
   const line = frames.shift();
   void (async () => {
@@ -68,23 +109,52 @@ function pump() {
     } catch (error) {
       process.stdout.write(JSON.stringify({ requestId, error: error.message }) + '\n');
     } finally {
-      // Parse allocations are per-request; reclaim them now so RSS tracks the
-      // current repository instead of the busiest one seen all day.
-      if (typeof globalThis.gc === 'function') globalThis.gc();
+      // Reclaim large parse allocations so RSS tracks the current repository
+      // instead of the busiest one seen all day, while skipping full stop-the-world
+      // GC pauses after tiny requests.
+      if (typeof globalThis.gc === 'function' && process.memoryUsage().heapUsed > GC_HEAP_THRESHOLD) {
+        globalThis.gc();
+      }
       busy = false;
       pump();
     }
   })();
 }
 
-let buffer = Buffer.alloc(0);
+// Accumulate incoming chunks in an array and concatenate once per 0x0A frame
+// (O(N) total copy instead of O(N^2) Buffer.concat per 64 KiB pipe chunk).
+let pendingChunks = [];
+let pendingBytes = 0;
+
 process.stdin.on('data', chunk => {
-  buffer = Buffer.concat([buffer, chunk]);
-  let index;
-  while ((index = buffer.indexOf(0x0A)) !== -1) {
-    frames.push(buffer.subarray(0, index).toString('utf8'));
-    buffer = buffer.subarray(index + 1);
+  let start = 0;
+  let newline;
+  while ((newline = chunk.indexOf(0x0A, start)) !== -1) {
+    const tail = chunk.subarray(start, newline);
+    let frame;
+    if (pendingChunks.length === 0) {
+      frame = tail.toString('utf8');
+    } else {
+      if (tail.length > 0) {
+        pendingChunks.push(tail);
+        pendingBytes += tail.length;
+      }
+      frame = Buffer.concat(pendingChunks, pendingBytes).toString('utf8');
+      pendingChunks = [];
+      pendingBytes = 0;
+    }
+    frames.push(frame);
+    start = newline + 1;
+  }
+  if (start < chunk.length) {
+    const rest = chunk.subarray(start);
+    pendingChunks.push(rest);
+    pendingBytes += rest.length;
   }
   pump();
 });
-process.stdin.on('end', () => process.exit(0));
+
+process.stdin.on('end', () => {
+  ending = true;
+  maybeExit();
+});
