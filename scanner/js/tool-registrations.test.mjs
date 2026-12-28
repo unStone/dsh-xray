@@ -102,3 +102,79 @@ test('object rest does not inherit a tools property that was removed', () => {
   assert.equal(r.registrations.length, 1);
   assert.ok(r.diagnostics.length);
 });
+
+test('role memoization avoids exponential blowup on deep diamond choice DAGs', () => {
+  const depth = 35;
+  const constChain = ['const v0 = ctx.tools;'];
+  for (let i = 1; i <= depth; i++) constChain.push(`const v${i} = v${i - 1} || v${i - 1};`);
+  const started = performance.now();
+  const r1 = result(`export function apply(ctx) {\n${constChain.join('\n')}\nv${depth}.register({name:'dag'});\n}`);
+  assert.equal(r1.registrations.length, 1);
+  assert.deepEqual(r1.diagnostics, []);
+
+  // Also test when the root binding is reassigned (has constant violations).
+  const mutChain = ['let m0 = ctx.tools; m0 = other.tools;'];
+  for (let i = 1; i <= depth; i++) mutChain.push(`const m${i} = m${i - 1} || m${i - 1};`);
+  const r2 = result(`export function apply(ctx) {\n${mutChain.join('\n')}\nm${depth}.register({name:'mut'});\n}`);
+  assert.equal(r2.registrations.length, 0);
+  assert.equal(r2.diagnostics.length, 1);
+  assert.ok(performance.now() - started < 2000);
+});
+
+test('barrel re-exports preserve helper, entry and tool factory resolution', () => {
+  const r = toolRegistrations({
+    'index.ts': `
+      import { registerA, registerB, makeTool } from './tools/index.js';
+      export function apply(ctx) { registerA(ctx); registerB(ctx); makeTool({name:'f'}); }
+    `,
+    'tools/index.ts': `
+      export { registerA } from './a.js';
+      export * from './b.js';
+      export { defineTool as makeTool } from '@deepseek-ai/dsh-tools';
+    `,
+    'tools/a.ts': 'export function registerA(host) { host.tools.register({name:"a"}); }',
+    'tools/b.ts': 'export function registerB(host) { host.tools.register({name:"b"}); }',
+  });
+  assert.equal(r.registrations.length, 3);
+  assert.deepEqual(r.diagnostics, []);
+
+  const reExportEntry = toolRegistrations({
+    'index.ts': `export { apply } from './entry.js';`,
+    'entry.ts': 'export function apply(ctx) { ctx.tools.register({name:"entry"}); }',
+  });
+  assert.equal(reExportEntry.registrations.length, 1);
+  assert.equal(reExportEntry.registrations[0].path, 'entry.ts');
+});
+
+test('non-seed files still report syntax errors and transitively imported diagnostics', () => {
+  const r = toolRegistrations({
+    'index.js': 'import { forward } from "./mid.js"; export function apply(ctx) { forward(ctx); }',
+    'mid.js': 'import { leaf } from "./leaf.js"; export function forward(c) { leaf(c); }',
+    'leaf.js': 'export function leaf(c) { unknownExternal(c); }',
+    'unrelated/broken.js': 'export const oops = (;',
+  });
+  assert.equal(r.registrations.length, 0);
+  const paths = r.diagnostics.map(d => d.path).sort();
+  assert.deepEqual(paths, ['leaf.js', 'unrelated/broken.js']);
+});
+
+test('aliased barrel re-exports of tool factories are detected in non-seed importers', () => {
+  // Single-hop aliased re-export imported by a file with no seed keywords.
+  const direct = toolRegistrations({
+    'barrel.ts': "export { defineTool as makeTool } from '@deepseek-ai/dsh-tools';",
+    'plugin.ts': "import { makeTool } from './barrel.js'; makeTool({ name: 'sneaky' });",
+  });
+  assert.equal(direct.registrations.length, 1);
+  assert.equal(direct.registrations[0].path, 'plugin.ts');
+  assert.deepEqual(direct.diagnostics, []);
+
+  // Multi-hop barrel chain + local alias + namespace import.
+  const multiHop = toolRegistrations({
+    'origin.ts': "import { defineTool } from '@deepseek-ai/dsh-tools'; export const mk = defineTool;",
+    'mid.ts': "export * from './origin.js';",
+    'consumer.ts': "import { mk } from './mid.js'; mk({ name: 'hop' });",
+    'ns-consumer.ts': "import * as kit from './mid.js'; kit.mk({ name: 'ns' });",
+  });
+  assert.deepEqual(multiHop.registrations.map(e => e.path), ['consumer.ts', 'ns-consumer.ts']);
+  assert.deepEqual(multiHop.diagnostics, []);
+});

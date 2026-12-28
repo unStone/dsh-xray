@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import pathlib
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
@@ -26,6 +27,20 @@ def assets(manifest):
         manifest[field] for field in ('app', 'i18n', 'style') if manifest.get(field)}
 
 
+def write_bytes_if_changed(path, content):
+    try:
+        if path.read_bytes() == content:
+            return False
+    except FileNotFoundError:
+        pass
+    path.write_bytes(content)
+    return True
+
+
+def write_text_if_changed(path, text):
+    return write_bytes_if_changed(path, text.encode('utf-8'))
+
+
 def build(docs=DOCS):
     data = json.loads((docs / 'data.json').read_text())
     plugins = data['plugins']
@@ -41,7 +56,12 @@ def build(docs=DOCS):
         raise ValueError('registry.html requires exactly one ordered stylesheet marker pair')
 
     stats = {k: data[k] for k in ('generated_at', 'total', 'scanned', 'discovered')}
-    stats['levels'] = {str(level): sum(p['level'] == level for p in plugins) for level in range(4)}
+    level_counts = {str(level): 0 for level in range(4)}
+    for p in plugins:
+        key = str(p['level'])
+        if key in level_counts:
+            level_counts[key] += 1
+    stats['levels'] = level_counts
     index = [{k: p.get(k) for k in ('repo', 'stars', 'description', 'type', 'level', 'injects')}
              | {'flags': [f['id'] for f in p.get('flags', [])]} for p in plugins]
     shards = {f'{i:02x}': {} for i in range(64)}
@@ -56,7 +76,7 @@ def build(docs=DOCS):
     def write_content(stem, content, extension):
         digest = hashlib.sha256(content).hexdigest()[:20]
         path = f'registry/{stem}-{digest}.{extension}'
-        (docs / path).write_bytes(content)
+        write_bytes_if_changed(docs / path, content)
         return path
 
     def write_asset(stem, value):
@@ -86,15 +106,21 @@ def build(docs=DOCS):
             f'{STYLE_END}{after_style}')
     before, rest = page.split(START)
     _, after = rest.split(END)
-    (docs / 'registry.html').write_text(f'{before}{START}\n{script}\n{END}{after}')
-    (docs / 'stats.json').write_text(encoded(stats))
-    previous_file.write_text(encoded({'current': manifest, 'previous': previous}))
+    write_text_if_changed(docs / 'registry.html', f'{before}{START}\n{script}\n{END}{after}')
+    write_text_if_changed(docs / 'stats.json', encoded(stats))
+    write_text_if_changed(previous_file, encoded({'current': manifest, 'previous': previous}))
     keep = assets(manifest) | assets(previous)
-    for path in [*output.glob('*.json'), *output.glob('app-*.js'),
-                 *output.glob('i18n-*.js'), *output.glob('style-*.css')]:
-        if f'registry/{path.name}' not in keep:
-            path.unlink()
-    print(f'Registry: {len(index)} entries, {min(len(index), PAGE_SIZE)} inline, 64 detail shards')
+    with os.scandir(output) as entries:
+        for entry in entries:
+            name = entry.name
+            managed = (name.endswith('.json')
+                       or (name.startswith('app-') and name.endswith('.js'))
+                       or (name.startswith('i18n-') and name.endswith('.js'))
+                       or (name.startswith('style-') and name.endswith('.css')))
+            if managed and f'registry/{name}' not in keep:
+                os.unlink(entry.path)
+    print(f'Registry: {len(index)} entries, {min(len(index), PAGE_SIZE)} inline, 64 detail shards',
+          flush=True)
     return manifest
 
 

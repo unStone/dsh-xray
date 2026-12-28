@@ -51,12 +51,14 @@ def main():
         p = DOCS / name
         if not p.exists():
             continue
-        text, n = fill(p.read_text(), strings)
-        p.write_text(text)
+        original = p.read_text()
+        text, n = fill(original, strings)
+        if n > 0 and text != original:
+            p.write_text(text)
         total += n
-        print(f'{name}: filled {n}')
+        print(f'{name}: filled {n}', flush=True)
     if total == 0:
-        print('nothing to fill')
+        print('nothing to fill', flush=True)
     return 0
 
 

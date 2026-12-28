@@ -1,4 +1,16 @@
 import { parseSource, traverse } from './source-parser.mjs';
+import { resolveModulePath } from './paths.mjs';
+
+const CODE_FILE_RE = /\.(ts|tsx|js|mjs|cjs|vue|svelte)$/;
+const ENTRY_OR_REG_NAMES = new Set(['apply', 'register']);
+const FACTORY_SEED_NAMES = new Set(['defineTool', 'registerTool']);
+const SEED_APPLY_REG = 1;
+const SEED_FACTORY = 2;
+const SEED_HINT_RE = /apply|register|defineTool|registerTool|\\/;
+const SKIP_AST_KEYS = new Set([
+  'type', 'loc', 'start', 'end', 'extra',
+  'leadingComments', 'trailingComments', 'innerComments', 'tokens', 'comments',
+]);
 
 function property(path) {
   if (!path?.node) return null;
@@ -25,8 +37,66 @@ function projection(pattern, name, keys = []) {
   return null;
 }
 
-function compile(filename, source, graph) {
-  const model = { filename, exports: new Map(), entries: [], calls: [] };
+function emptyModel(filename) {
+  return { filename, exports: new Map(), exportAll: [], entries: [], calls: [] };
+}
+
+function topLevelRelativeImports(asts) {
+  const imports = [];
+  for (const ast of asts) {
+    const body = ast?.program?.body;
+    if (!Array.isArray(body)) continue;
+    for (const stmt of body) {
+      if ((stmt.type === 'ImportDeclaration' ||
+           stmt.type === 'ExportNamedDeclaration' ||
+           stmt.type === 'ExportAllDeclaration') &&
+          stmt.source?.type === 'StringLiteral' &&
+          stmt.source.value.startsWith('.')) {
+        imports.push(stmt.source.value);
+      }
+    }
+  }
+  return imports;
+}
+
+function classifySeedInAst(asts) {
+  let mask = 0;
+  const stack = [];
+  for (const ast of asts) if (ast?.program) stack.push(ast.program);
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (!node || typeof node !== 'object') continue;
+    if (node.type === 'Identifier') {
+      if (ENTRY_OR_REG_NAMES.has(node.name)) mask |= SEED_APPLY_REG;
+      else if (FACTORY_SEED_NAMES.has(node.name)) mask |= SEED_FACTORY;
+      if (mask === (SEED_APPLY_REG | SEED_FACTORY)) return mask;
+      continue;
+    }
+    if (node.type === 'StringLiteral') {
+      if (ENTRY_OR_REG_NAMES.has(node.value)) mask |= SEED_APPLY_REG;
+      else if (FACTORY_SEED_NAMES.has(node.value)) mask |= SEED_FACTORY;
+      if (mask === (SEED_APPLY_REG | SEED_FACTORY)) return mask;
+      continue;
+    }
+    for (const key in node) {
+      if (SKIP_AST_KEYS.has(key)) continue;
+      const child = node[key];
+      if (!child || typeof child !== 'object') continue;
+      if (Array.isArray(child)) {
+        for (let i = 0; i < child.length; i++) {
+          const item = child[i];
+          if (item && typeof item === 'object' && typeof item.type === 'string') stack.push(item);
+        }
+      } else if (typeof child.type === 'string') {
+        stack.push(child);
+      }
+    }
+  }
+  return mask;
+}
+
+function compileAsts(filename, asts, graph) {
+  const model = emptyModel(filename);
   const bindingIds = new WeakMap();
   const functionIds = new WeakMap();
 
@@ -97,20 +167,12 @@ function compile(filename, source, graph) {
     return null;
   }
 
-  let asts;
-  try {
-    asts = parseSource(source, filename);
-  } catch (error) {
-    graph.diagnostics.push({ path: filename, line: error.loc?.line ?? 1,
-      column: error.loc?.column ?? 0, reason: `Cannot parse source: ${error.message}` });
-    return model;
-  }
   for (const ast of asts) traverse(ast, {
     Function(path) {
-      const id = fn(path);
       if ((path.node.id?.name === 'apply' ||
           (path.parentPath.isVariableDeclarator() && path.parentPath.node.id.name === 'apply')) && !path.getFunctionParent()) {
-        model.entries.push({ type: 'function', id });
+        model.entries.push({ type: 'function', id: fn(path) });
+        return;
       }
       if (path.parentPath.isAssignmentExpression()) {
         const left = path.parentPath.get('left');
@@ -119,7 +181,7 @@ function compile(filename, source, graph) {
           const exported = receiver.isIdentifier({ name: 'exports' }) && !receiver.scope.getBinding('exports');
           const moduleExported = property(receiver) === 'exports' && receiver.get('object').isIdentifier({ name: 'module' }) &&
             !receiver.scope.getBinding('module');
-          if (exported || moduleExported) model.entries.push({ type: 'function', id });
+          if (exported || moduleExported) model.entries.push({ type: 'function', id: fn(path) });
         }
       }
     },
@@ -139,6 +201,20 @@ function compile(filename, source, graph) {
         point: { path: filename, line: path.node.loc.start.line, column: path.node.loc.start.column } });
     },
     ExportNamedDeclaration(path) {
+      if (path.node.source) {
+        const source = path.node.source.value;
+        for (const specifier of path.get('specifiers')) {
+          if (specifier.isExportSpecifier()) {
+            const exported = specifier.node.exported.name ?? specifier.node.exported.value;
+            const local = specifier.node.local.name ?? specifier.node.local.value;
+            model.exports.set(exported, { type: 'reexport', owner: filename, source, name: local });
+          } else if (specifier.isExportNamespaceSpecifier()) {
+            const exported = specifier.node.exported.name ?? specifier.node.exported.value;
+            model.exports.set(exported, { type: 'reexport-namespace', owner: filename, source });
+          }
+        }
+        return;
+      }
       const declaration = path.get('declaration');
       if (declaration.isFunctionDeclaration()) model.exports.set(declaration.node.id.name, expression(declaration));
       if (declaration.isVariableDeclaration()) for (const entry of declaration.get('declarations')) {
@@ -147,6 +223,11 @@ function compile(filename, source, graph) {
       }
       for (const specifier of path.get('specifiers')) {
         if (specifier.isExportSpecifier()) model.exports.set(specifier.node.exported.name ?? specifier.node.exported.value, expression(specifier.get('local')));
+      }
+    },
+    ExportAllDeclaration(path) {
+      if (path.node.source?.type === 'StringLiteral') {
+        model.exportAll.push(path.node.source.value);
       }
     },
     ExportDefaultDeclaration(path) {
@@ -167,12 +248,94 @@ function compile(filename, source, graph) {
 
 export function sourceModel(files) {
   const graph = { modules: new Map(), bindings: [], functions: [], diagnostics: [] };
-  for (const [filename, source] of Object.entries(files).filter(([path]) => /\.(ts|tsx|js|mjs|cjs|vue|svelte)$/.test(path))
-    .sort(([a], [b]) => a.localeCompare(b))) {
-    graph.modules.set(filename, compile(filename, source, graph));
-    // No Babel objects escape compile(). Drop traversal caches before the next file.
-    traverse.cache.clear();
+  const codeEntries = Object.entries(files)
+    .filter(([path]) => CODE_FILE_RE.test(path))
+    .sort(([a], [b]) => a.localeCompare(b));
+  const codePaths = new Set(codeEntries.map(([path]) => path));
+  const hasCodePath = candidate => codePaths.has(candidate);
+  const pending = new Map();
+  const reverseImporters = new Map();
+  const forwardQueue = [];
+  const factoryReverseQueue = [];
+  const factoryVisited = new Set();
+
+  // Pass 1: parse every code file so syntax diagnostics remain 100% complete,
+  // record the relative import graph (forward and reverse), and run
+  // @babel/traverse immediately on seed files containing apply, register,
+  // defineTool, or registerTool identifiers/literals.
+  for (const [filename, source] of codeEntries) {
+    let asts;
+    try {
+      asts = parseSource(source, filename);
+    } catch (error) {
+      graph.diagnostics.push({ path: filename, line: error.loc?.line ?? 1,
+        column: error.loc?.column ?? 0, reason: `Cannot parse source: ${error.message}` });
+      graph.modules.set(filename, emptyModel(filename));
+      continue;
+    }
+    const imports = topLevelRelativeImports(asts);
+    for (const specifier of imports) {
+      const target = resolveModulePath(filename, specifier, hasCodePath);
+      if (!target) continue;
+      let importers = reverseImporters.get(target);
+      if (!importers) {
+        importers = new Set();
+        reverseImporters.set(target, importers);
+      }
+      importers.add(filename);
+    }
+    const seedMask = SEED_HINT_RE.test(source) ? classifySeedInAst(asts) : 0;
+    if (seedMask !== 0) {
+      graph.modules.set(filename, compileAsts(filename, asts, graph));
+      // No Babel objects escape compileAsts(). Drop traversal caches before the next file.
+      traverse.cache.clear();
+      for (const specifier of imports) forwardQueue.push([filename, specifier]);
+      if ((seedMask & SEED_FACTORY) !== 0) {
+        factoryVisited.add(filename);
+        factoryReverseQueue.push(filename);
+      }
+    } else {
+      pending.set(filename, { source, imports });
+    }
     if (globalThis.gc && process.memoryUsage().heapUsed > 256 * 1024 * 1024) globalThis.gc();
+  }
+
+  // Pass 2: traverse non-seed files reachable either:
+  // - forward via relative imports/re-exports from any seed file, or
+  // - backward via importers of a factory-seed module (catches aliased barrel
+  //   re-exports of defineTool/registerTool across arbitrary hop counts).
+  function compilePending(target) {
+    const entry = pending.get(target);
+    if (!entry) return;
+    pending.delete(target);
+    const asts = parseSource(entry.source, target);
+    graph.modules.set(target, compileAsts(target, asts, graph));
+    traverse.cache.clear();
+    for (const next of entry.imports) forwardQueue.push([target, next]);
+    if (globalThis.gc && process.memoryUsage().heapUsed > 256 * 1024 * 1024) globalThis.gc();
+  }
+
+  while (forwardQueue.length > 0 || factoryReverseQueue.length > 0) {
+    while (forwardQueue.length > 0) {
+      const [owner, specifier] = forwardQueue.pop();
+      const target = resolveModulePath(owner, specifier, hasCodePath);
+      if (target && pending.has(target)) compilePending(target);
+    }
+    while (factoryReverseQueue.length > 0) {
+      const sourceMod = factoryReverseQueue.pop();
+      const importers = reverseImporters.get(sourceMod);
+      if (!importers) continue;
+      for (const importer of importers) {
+        if (factoryVisited.has(importer)) continue;
+        factoryVisited.add(importer);
+        if (pending.has(importer)) compilePending(importer);
+        factoryReverseQueue.push(importer);
+      }
+    }
+  }
+
+  for (const filename of pending.keys()) {
+    graph.modules.set(filename, emptyModel(filename));
   }
   return graph;
 }

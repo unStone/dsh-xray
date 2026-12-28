@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import pathlib
 import tarfile
 import tempfile
@@ -141,6 +142,225 @@ class PipelineTests(unittest.TestCase):
                 pipeline.main(workers=1)
         self.assertEqual((self.root / 'docs/data.json').read_text(), published)
 
+    def test_cli_parse_args_backwards_compatible_and_shard_flags(self):
+        self.assertEqual(pipeline.parse_args([]), {
+            'limit': None, 'workers': 8, 'budget': None, 'analysis_workers': None,
+            'shard': None, 'scan_only': False, 'shard_out': None,
+            'finalize_only': False, 'merge_dirs': [], 'merge_only': False,
+        })
+        legacy = pipeline.parse_args(['all', '16', '2500'])
+        self.assertIsNone(legacy['limit'])
+        self.assertEqual(legacy['workers'], 16)
+        self.assertEqual(legacy['budget'], 2500)
+        probe = pipeline.parse_args(['100', '8'])
+        self.assertEqual((probe['limit'], probe['workers'], probe['budget']), (100, 8, None))
+        sharded = pipeline.parse_args([
+            'all', '20', '2500', '--shard', '2/4', '--scan-only',
+            '--shard-out', 'out/s2', '--analysis-workers', '4',
+        ])
+        self.assertEqual(sharded['shard'], '2/4')
+        self.assertTrue(sharded['scan_only'])
+        self.assertEqual(sharded['shard_out'], pathlib.Path('out/s2'))
+        self.assertEqual(sharded['analysis_workers'], 4)
+        for bad in ('4/4', '-1/4', '0/0', 'abc', '1/2/3'):
+            with self.assertRaises(ValueError):
+                pipeline.parse_shard(bad)
+
+    def test_sharded_scan_and_finalize_matches_non_sharded_output_exactly(self):
+        repos = [
+            {'full_name': 'owner/cached-ok', 'stars': 50, 'description': 'updated desc', 'pushed_at': 't1'},
+            {'full_name': 'owner/tie-b', 'stars': 30, 'description': 'b', 'pushed_at': 't2'},
+            {'full_name': 'owner/tie-a', 'stars': 30, 'description': 'a', 'pushed_at': 't2'},
+            {'full_name': 'owner/fail-dl', 'stars': 25, 'description': 'broken', 'pushed_at': 't2'},
+            {'full_name': 'owner/fresh-1', 'stars': 20, 'description': 'f1', 'pushed_at': 't2'},
+            {'full_name': 'owner/fresh-2', 'stars': 15, 'description': 'f2', 'pushed_at': 't2'},
+            {'full_name': 'owner/deferred-pub', 'stars': 10, 'description': 'd1', 'pushed_at': 't2'},
+            {'full_name': 'owner/deferred-new', 'stars': 5, 'description': 'd2', 'pushed_at': 't2'},
+            {'full_name': 'new/moved', 'stars': 1, 'description': 'renamed', 'pushed_at': 't2'},
+        ]
+        sources = {
+            'owner/tie-a': archive_input.ScanInput({'package.json': '{"name":"a"}'}, [], []),
+            'owner/tie-b': archive_input.ScanInput({
+                'package.json': '{"name":"b"}',
+                'index.js': 'export function apply(ctx) { ctx.tools.register({}); }',
+            }, [], []),
+            'owner/fresh-1': archive_input.ScanInput({'package.json': '{"name":"f1"}'}, [], []),
+            'owner/fresh-2': archive_input.ScanInput({'package.json': '{"name":"f2"}'}, [], []),
+            'new/moved': archive_input.ScanInput({'package.json': '{"name":"m"}'}, [], []),
+        }
+        cached_card = scan_core.scan_files({'package.json': '{"name":"c"}'}, [], [])
+        cached_card.update({
+            'repo': 'owner/cached-ok', 'stars': 10, 'description': 'old desc',
+            'pushed_at': 't1', 'status': 'ok', 'first_seen': '2026-01-02',
+        })
+        published_doc = {'plugins': [
+            {'repo': 'old/moved', 'stars': 1, 'level': 0, 'flags': [], 'status': 'ok',
+             'first_seen': '2026-01-01', 'tool_regs': 0, 'files_scanned': 0},
+            {'repo': 'owner/deferred-pub', 'stars': 10, 'level': 2, 'flags': [], 'status': 'ok',
+             'first_seen': '2026-01-03', 'tool_regs': 0, 'files_scanned': 1},
+        ]}
+        alias_map = {'old__moved': 'new__moved'}
+
+        def fake_fetch(full_name, branch=None):
+            if full_name == 'owner/fail-dl':
+                raise ValueError('download failed 404')
+            return sources[full_name]
+
+        def init_workspace(base):
+            (base / 'data/scans').mkdir(parents=True)
+            (base / 'docs').mkdir(parents=True)
+            (base / 'data/repos.json').write_text(json.dumps(repos))
+            (base / 'data/scans/owner__cached-ok.json').write_text(json.dumps(cached_card))
+            (base / 'docs/data.json').write_text(json.dumps(published_doc))
+
+        single_root = self.root / 'single'
+        sharded_root = self.root / 'sharded'
+        init_workspace(single_root)
+        init_workspace(sharded_root)
+
+        with patch.object(pipeline, 'ROOT', single_root), \
+                patch.object(pipeline, 'SCANS', single_root / 'data/scans'), \
+                patch.object(pipeline, 'DOCS', single_root / 'docs'), \
+                patch.object(pipeline.aliases, 'load', return_value=alias_map), \
+                patch.object(pipeline, 'fetch_files', side_effect=fake_fetch):
+            pipeline.main(workers=2, budget=6)
+
+        shard_dirs = [self.root / f'shard-{i}' for i in range(3)]
+        with patch.object(pipeline, 'ROOT', sharded_root), \
+                patch.object(pipeline, 'SCANS', sharded_root / 'data/scans'), \
+                patch.object(pipeline, 'DOCS', sharded_root / 'docs'), \
+                patch.object(pipeline.aliases, 'load', return_value=alias_map), \
+                patch.object(pipeline, 'fetch_files', side_effect=fake_fetch):
+            for i, out_dir in enumerate(shard_dirs):
+                pipeline.main(workers=2, budget=6, shard=f'{i}/3', scan_only=True, shard_out=out_dir)
+            # Shards must not overwrite docs/data.json before finalize
+            self.assertEqual(json.loads((sharded_root / 'docs/data.json').read_text()), published_doc)
+            # Each shard only emits its own slice, disjoint and summing to budget=6
+            per_shard = [{p.name for p in d.glob('*.json')} for d in shard_dirs]
+            self.assertEqual(sum(len(s) for s in per_shard), 6)
+            self.assertEqual(len(set().union(*per_shard)), 6)
+            with patch.object(pipeline, 'fetch_files', side_effect=AssertionError('finalize must not download')):
+                pipeline.main(budget=6, finalize_only=True, merge_dirs=shard_dirs)
+
+        single_data = json.loads((single_root / 'docs/data.json').read_text())
+        sharded_data = json.loads((sharded_root / 'docs/data.json').read_text())
+        single_data.pop('generated_at')
+        sharded_data.pop('generated_at')
+        self.assertEqual(sharded_data, single_data)
+
+        single_badges = {p.name: p.read_text() for p in (single_root / 'docs/badge').glob('*.json')}
+        sharded_badges = {p.name: p.read_text() for p in (sharded_root / 'docs/badge').glob('*.json')}
+        self.assertEqual(sharded_badges, single_badges)
+        self.assertIn('old__moved.json', sharded_badges)
+
+    def test_single_repo_timeout_retries_once_and_recovers_without_refetching(self):
+        (self.root / 'data/scans').mkdir()
+        repo = {'full_name': 'owner/slow-once', 'stars': 5, 'description': '', 'pushed_at': 'same'}
+        source = archive_input.ScanInput({'package.json': '{"name":"p"}'}, [], [])
+        good_card = scan_core.scan_files(source.files, source.entries, source.notes)
+        with patch.object(pipeline, 'fetch_files', return_value=source) as download, \
+                patch.object(pipeline.scan_core, 'scan_files',
+                             side_effect=[analysis.AnalysisTimeoutError('timed out'), good_card]) as analyze:
+            card = pipeline.scan_repo(repo)
+        self.assertEqual(download.call_count, 1)
+        self.assertEqual(analyze.call_count, 2)
+        self.assertEqual(card['status'], 'ok')
+        self.assertEqual(card['refresh_status'], 'current')
+
+    def test_persistent_single_repo_timeout_isolates_repo_when_worker_is_healthy(self):
+        repos = [
+            {'full_name': 'owner/bad-timeout', 'stars': 10, 'description': '', 'pushed_at': 'same'},
+            {'full_name': 'owner/good-repo', 'stars': 5, 'description': '', 'pushed_at': 'same'},
+        ]
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+        bad_src = archive_input.ScanInput({'package.json': '{"name":"bad"}', 'bad.js': 'const x = 1;'}, [], [])
+        good_src = archive_input.ScanInput({'package.json': '{"name":"good"}'}, [], [])
+        good_card = scan_core.scan_files(good_src.files, good_src.entries, good_src.notes)
+
+        def fake_fetch(full_name, branch=None):
+            return bad_src if full_name == 'owner/bad-timeout' else good_src
+
+        def fake_scan(files, entries, notes):
+            if 'bad.js' in files:
+                raise analysis.AnalysisTimeoutError('timed out after 90s')
+            return dict(good_card)
+
+        with patch.object(pipeline, 'fetch_files', side_effect=fake_fetch), \
+                patch.object(pipeline.scan_core, 'scan_files', side_effect=fake_scan), \
+                patch.object(analysis, 'ping', return_value={'version': 1, 'node': '24.17.0'}) as health:
+            pipeline.main(workers=2)
+        self.assertTrue(any(call.kwargs.get('fresh') is True for call in health.call_args_list))
+        published = json.loads((self.root / 'docs/data.json').read_text())
+        self.assertEqual(published['total'], 2)
+        self.assertEqual(published['scanned'], 1)
+        by_repo = {p['repo']: p for p in published['plugins']}
+        self.assertTrue(by_repo['owner/bad-timeout']['status'].startswith('skipped: analysis timeout after retry'))
+        self.assertEqual(by_repo['owner/bad-timeout']['level'], -1)
+        self.assertEqual(by_repo['owner/good-repo']['status'], 'ok')
+
+    def test_timeout_with_unhealthy_worker_aborts_batch_without_publishing(self):
+        repos = [{'full_name': 'owner/bad-timeout', 'stars': 10, 'description': '', 'pushed_at': 'same'}]
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+        previous = '{"plugins":[],"generated_at":"previous"}'
+        (self.root / 'docs/data.json').write_text(previous)
+        src = archive_input.ScanInput({'package.json': '{"name":"bad"}'}, [], [])
+
+        def fake_ping(fresh=False, deadline=60):
+            if fresh:
+                raise analysis.AnalysisRuntimeError('node crashed on ping')
+            return {'version': 1, 'node': '24.17.0'}
+
+        with patch.object(pipeline, 'fetch_files', return_value=src), \
+                patch.object(pipeline.scan_core, 'scan_files',
+                             side_effect=analysis.AnalysisTimeoutError('timed out')), \
+                patch.object(analysis, 'ping', side_effect=fake_ping):
+            with self.assertRaisesRegex(analysis.AnalysisRuntimeError, 'health check failed'):
+                pipeline.main(workers=1)
+        self.assertFalse((self.root / 'data/scans/owner__bad-timeout.json').exists())
+        self.assertEqual((self.root / 'docs/data.json').read_text(), previous)
+
+    def test_analysis_workers_bounded_by_cpu_and_pool_closed_on_exit(self):
+        repos = [{'full_name': 'owner/p0', 'stars': 1, 'description': '', 'pushed_at': 'same'}]
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+        src = archive_input.ScanInput({'package.json': '{"name":"p"}'}, [], [])
+        with patch.object(os, 'cpu_count', return_value=4), \
+                patch.object(analysis, 'configure', wraps=analysis.configure) as cfg, \
+                patch.object(analysis, 'close_pool', wraps=analysis.close_pool) as close_pool, \
+                patch.object(pipeline, 'fetch_files', return_value=src):
+            pipeline.main(workers=16)
+        cfg.assert_called_once_with(max_workers=4)
+        self.assertEqual(close_pool.call_count, 1)
+
+    def test_write_badge_skips_unchanged_files(self):
+        (self.root / 'docs/badge').mkdir(parents=True)
+        card = {'repo': 'new/plugin', 'level': 2, 'flags': [{'id': 'exec', 'evidence': 'a.js:1'}]}
+        aliases_map = {'new__plugin': ['old__plugin']}
+        self.assertEqual(pipeline.write_badge(card, aliases_map), 2)
+        paths = [self.root / 'docs/badge/new__plugin.json', self.root / 'docs/badge/old__plugin.json']
+        old_ts = 1_700_000_000
+        for p in paths:
+            os.utime(p, (old_ts, old_ts))
+        self.assertEqual(pipeline.write_badge(card, aliases_map), 0)
+        for p in paths:
+            self.assertEqual(int(p.stat().st_mtime), old_ts)
+        card['level'] = 3
+        self.assertEqual(pipeline.write_badge(card, aliases_map), 2)
+        self.assertIn('C3', paths[0].read_text())
+
+    def test_merge_only_and_corrupt_shard_card_rejected(self):
+        shard_dir = self.root / 'shard-in'
+        shard_dir.mkdir()
+        (shard_dir / 'owner__p1.json').write_text(json.dumps({'repo': 'owner/p1', 'status': 'ok'}))
+        pipeline.main(merge_only=True, merge_dirs=[shard_dir])
+        self.assertTrue((self.root / 'data/scans/owner__p1.json').exists())
+        self.assertFalse((self.root / 'docs/data.json').exists())
+
+        bad_dir = self.root / 'shard-bad'
+        bad_dir.mkdir()
+        (bad_dir / 'bad.json').write_text('{not json')
+        with self.assertRaisesRegex(ValueError, 'Corrupt shard card'):
+            pipeline.merge_shard_dirs([bad_dir])
+
 
 class PresentationTests(unittest.TestCase):
     def test_partial_and_deferred_are_visible_and_evidence_is_escaped(self):
@@ -152,6 +372,36 @@ class PresentationTests(unittest.TestCase):
         self.assertIn('Refresh pending', page)
         self.assertIn('&lt;script&gt;', page)
         self.assertNotIn('<script>alert(1)</script>', page)
+
+    def test_render_pages_skips_unchanged_files(self):
+        intermediate = analysis.ROOT / 'tmp'
+        intermediate.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=intermediate) as temp_dir:
+            out = pathlib.Path(temp_dir)
+            plugin = {'repo': 'owner/plugin', 'level': 1, 'stars': 12, 'type': 'plugin',
+                      'flags': [], 'tool_regs': 0, 'first_seen': '2026-01-01', 'description': 'hi'}
+            page_path = out / 'owner__plugin.html'
+            self.assertTrue(render_pages.write_if_changed(page_path, render_pages.page(plugin)))
+            coll_dir = out / 'c'
+            coll_dir.mkdir()
+            render_pages.write_collections([plugin], coll_dir)
+            feed_path = out / 'feed.xml'
+            render_pages.write_feed([plugin], feed_path, '2026-12-28')
+
+            tracked = [page_path, feed_path, *coll_dir.glob('*.html')]
+            old_ts = 1_700_000_000
+            for path in tracked:
+                os.utime(path, (old_ts, old_ts))
+
+            self.assertFalse(render_pages.write_if_changed(page_path, render_pages.page(plugin)))
+            render_pages.write_collections([plugin], coll_dir)
+            render_pages.write_feed([plugin], feed_path, '2026-12-28')
+            for path in tracked:
+                self.assertEqual(int(path.stat().st_mtime), old_ts)
+
+            plugin['description'] = 'changed'
+            self.assertTrue(render_pages.write_if_changed(page_path, render_pages.page(plugin)))
+            self.assertIn('changed', page_path.read_text())
 
 
 if __name__ == '__main__':
