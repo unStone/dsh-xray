@@ -268,6 +268,56 @@ class DiscoveryRenameIntegrationTests(unittest.TestCase):
             'org__repo240': 'moved__repo240',
         })
 
+    def test_renames_mode_concurrent_apply_moves_handles_ties_departures_and_reclaimed_names(self):
+        previous = [
+            full_catalog_entry('R_1', 'org/a', stars=5),
+            full_catalog_entry('R_2', 'org/b', stars=5),
+            full_catalog_entry('R_3', 'org/departed', stars=9),
+            full_catalog_entry('R_4', 'org/reclaimed-old', stars=4),
+            # Unrelated repo now owns org/reclaimed-old with a different node_id R_NEW.
+            full_catalog_entry('R_NEW', 'org/reclaimed-old', stars=12),
+        ]
+        self.catalog.write_text(json.dumps(previous))
+
+        def fake_gql(query_str, variables=None):
+            id_map = {
+                'R_1': {'id': 'R_1', 'nameWithOwner': 'new/z-moved'},
+                'R_2': {'id': 'R_2', 'nameWithOwner': 'new/a-moved'},
+                'R_3': {'id': 'R_3', 'nameWithOwner': 'new/departed'},
+                'R_4': {'id': 'R_4', 'nameWithOwner': 'new/reclaimed-moved'},
+                'R_NEW': {'id': 'R_NEW', 'nameWithOwner': 'org/reclaimed-old'},
+            }
+            data = {}
+            for var_name, ids in (variables or {}).items():
+                alias = 'b' + var_name[len('ids'):]
+                data[alias] = [id_map[nid] for nid in ids]
+            return {'data': data}, 0, ''
+
+        rest_repos = {
+            'repos/new/z-moved': api_repo('R_1', 'new/z-moved', stars=5),
+            'repos/new/a-moved': api_repo('R_2', 'new/a-moved', stars=5),
+            'repos/new/departed': api_repo('R_3', 'new/departed', stars=9, topics=()),
+            'repos/new/reclaimed-moved': api_repo('R_4', 'new/reclaimed-moved', stars=4),
+        }
+
+        with patch.object(discover, '_execute_graphql_lookup', fake_gql), \
+                patch.object(discover, 'gh_json', side_effect=lambda p, **kw: rest_repos[p]):
+            discover.main(mode='renames')
+
+        result = json.loads(self.catalog.read_text())
+        # Deterministic (-stars, full_name) sort; reclaimed live repo kept; departed repo removed.
+        self.assertEqual([r['full_name'] for r in result], [
+            'org/reclaimed-old',
+            'new/a-moved',
+            'new/z-moved',
+            'new/reclaimed-moved',
+        ])
+        self.assertEqual(json.loads(self.aliases_file.read_text()), {
+            'org__a': 'new__z-moved',
+            'org__b': 'new__a-moved',
+            'org__reclaimed-old': 'new__reclaimed-moved',
+        })
+
 
 if __name__ == '__main__':
     unittest.main()

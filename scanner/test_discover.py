@@ -258,6 +258,124 @@ class WalkAndPageReuseTests(unittest.TestCase):
             hits = [b for b in discover.STAR_BUCKETS if matches(b, stars)]
             self.assertEqual(len(hits), 1, f'stars={stars} matched {hits}')
 
+    def test_recent_pivot_clears_early_epoch_in_one_probe_and_keeps_2019_repo(self):
+        queries = []
+        today = datetime.date(2026, 12, 28)
+        pivot = today - datetime.timedelta(days=discover.RECENT_WINDOW_DAYS)
+        pre_end = pivot - datetime.timedelta(days=1)
+
+        def fake_query(q, page=1):
+            queries.append(q)
+            if f'created:{discover.EPOCH}..{pre_end}' in q:
+                # 1 single probe covers 2008..2025-12-27 and returns the 2019 repo!
+                return {'total_count': 1, 'items': [api_repo('R_2019', 'old/from-2019', stars=5)]}
+            if f'created:{pivot}..{today}' in q:
+                return {'total_count': 1500, 'items': []}
+            if f'created:{pivot}..' in q:
+                return {'total_count': 1, 'items': [api_repo('R_2026A', 'new/first-half', stars=1)]}
+            if f'..{today}' in q:
+                return {'total_count': 1, 'items': [api_repo('R_2026B', 'new/second-half', stars=1)]}
+            raise AssertionError(f'unexpected query: {q}')
+
+        with patch.object(discover, 'query', fake_query):
+            seen, out = set(), []
+            discover.walk('topic:dsh-plugin stars:0', discover.EPOCH, today,
+                          seen, out, known_over_cap=True)
+
+        # Only 1 pre-pivot probe (no 2008..2017 / 2017..2022 / 2022..2024 empty bisections).
+        pre_queries = [q for q in queries if str(discover.EPOCH) in q]
+        self.assertEqual(pre_queries, [f'topic:dsh-plugin stars:0 created:{discover.EPOCH}..{pre_end}'])
+        self.assertEqual({r['full_name'] for r in out},
+                         {'old/from-2019', 'new/first-half', 'new/second-half'})
+
+    def test_recent_pivot_falls_back_to_midpoint_halving_if_pre_pivot_exceeds_cap(self):
+        today = datetime.date(2026, 12, 28)
+        pivot = today - datetime.timedelta(days=discover.RECENT_WINDOW_DAYS)
+        pre_end = pivot - datetime.timedelta(days=1)
+        pre_mid = discover.EPOCH + datetime.timedelta(days=(pre_end - discover.EPOCH).days // 2)
+        queries = []
+
+        def fake_query(q, page=1):
+            queries.append(q)
+            if f'created:{discover.EPOCH}..{pre_end}' in q:
+                return {'total_count': 1500, 'items': []}
+            if f'created:{discover.EPOCH}..{pre_mid}' in q:
+                return {'total_count': 1, 'items': [api_repo('R_2012', 'old/from-2012')]}
+            if f'created:{pre_mid + datetime.timedelta(days=1)}..{pre_end}' in q:
+                return {'total_count': 1, 'items': [api_repo('R_2023', 'old/from-2023')]}
+            if f'created:{pivot}..{today}' in q:
+                return {'total_count': 1, 'items': [api_repo('R_2026', 'new/from-2026')]}
+            raise AssertionError(f'unexpected query: {q}')
+
+        with patch.object(discover, 'query', fake_query):
+            seen, out = set(), []
+            discover.walk('topic:dsh-plugin stars:0', discover.EPOCH, today,
+                          seen, out, known_over_cap=True)
+
+        self.assertEqual({r['full_name'] for r in out},
+                         {'old/from-2012', 'old/from-2023', 'new/from-2026'})
+        self.assertEqual(len(queries), 4)
+
+    def test_concurrent_subwindow_splitting_and_thread_safe_dedup(self):
+        today = datetime.date(2026, 12, 28)
+        lock = threading.Lock()
+        active = {'now': 0, 'peak': 0, 'leaf_arrived': 0}
+        barrier = threading.Barrier(3, timeout=3)
+
+        def fake_query(q, page=1):
+            if 'stars:0' not in q:
+                return {'total_count': 0, 'items': []}
+            if 'created:' not in q:
+                return {'total_count': 5000, 'items': []}
+            rng = q.split('created:', 1)[1]
+            lo_s, hi_s = rng.split('..')
+            lo_d = datetime.date.fromisoformat(lo_s)
+            hi_d = datetime.date.fromisoformat(hi_s)
+            # Force multi-level splitting inside stars:0 recent year so >=4 leaves run in parallel.
+            if lo_d == discover.EPOCH:
+                return {'total_count': 1, 'items': [api_repo('R_OLD', 'o/old-2019', stars=0)]}
+            if (hi_d - lo_d).days > 100:
+                return {'total_count': 2000, 'items': []}
+            with lock:
+                active['now'] += 1
+                active['peak'] = max(active['peak'], active['now'])
+                active['leaf_arrived'] += 1
+                should_sync = active['leaf_arrived'] <= 3
+            try:
+                if should_sync:
+                    barrier.wait()
+                # Emit one unique repo per leaf PLUS a shared duplicate across all leaves.
+                return {'total_count': 2, 'items': [
+                    api_repo(f'R_{lo_s}', f'o/leaf-{lo_s}', stars=0),
+                    api_repo('R_DUP', 'o/shared-dup', stars=0),
+                ]}
+            finally:
+                with lock:
+                    active['now'] -= 1
+
+        with patch.object(discover, 'query', fake_query):
+            seen, out = set(), []
+            discover._discover_buckets('topic:dsh-plugin archived:false', today, seen, out, workers=4)
+
+        # Single bucket stars:0 fanned out its own sub-windows across >=3 concurrent workers!
+        self.assertGreaterEqual(active['peak'], 3)
+        names = [r['full_name'] for r in out]
+        self.assertEqual(len(names), len(set(names)))  # zero duplicates
+        self.assertIn('o/old-2019', seen)
+        self.assertIn('o/shared-dup', seen)
+        self.assertGreaterEqual(len(out), 6)
+
+    def test_concurrent_search_queue_propagates_worker_error(self):
+        def fake_query(q, page=1):
+            if 'stars:0' in q:
+                raise RuntimeError('boom')
+            return {'total_count': 0, 'items': []}
+
+        with patch.object(discover, 'query', fake_query):
+            with self.assertRaisesRegex(RuntimeError, 'boom'):
+                discover._discover_buckets('topic:dsh-plugin', datetime.date(2026, 12, 28),
+                                           set(), [], workers=4)
+
 
 class CanonicalNameTests(unittest.TestCase):
     def setUp(self):
@@ -433,6 +551,45 @@ class CanonicalNameTests(unittest.TestCase):
         self.assertIn('moved/r350', names)
         self.assertNotIn('o/r350', names)
         self.assertNotIn('legacy/r110', names)
+
+    def test_apply_moves_runs_concurrently_and_preserves_deterministic_order(self):
+        moves = [(f'old/r{i}', f'new/r{i}', f'R_{i}') for i in range(8)]
+        # Include a duplicate move to verify deduplication.
+        moves.append(('old/r0', 'new/r0', 'R_0'))
+        catalog = [catalog_repo(f'R_{i}', f'old/r{i}', stars=10) for i in range(8)]
+        lock = threading.Lock()
+        active = {'now': 0, 'peak': 0, 'arrived': 0}
+        barrier = threading.Barrier(3, timeout=3)
+
+        def fake_gh_json(path):
+            with lock:
+                active['now'] += 1
+                active['peak'] = max(active['peak'], active['now'])
+                active['arrived'] += 1
+                should_sync = active['arrived'] <= 3
+            try:
+                if should_sync:
+                    barrier.wait()
+                name = path.split('repos/', 1)[1]
+                idx = int(name.split('/r', 1)[1])
+                # r3 left the topic; remaining entries intentionally share equal stars for tie-breaking.
+                topics = [] if idx == 3 else ['dsh-plugin']
+                stars = 20 if idx in (5, 2) else 10
+                return api_repo(f'R_{idx}', name, stars=stars) | {'topics': topics}
+            finally:
+                with lock:
+                    active['now'] -= 1
+
+        with patch.object(discover, 'gh_json', fake_gh_json):
+            refreshed, confirmed = discover.apply_moves(catalog, moves, workers=4)
+
+        self.assertGreaterEqual(active['peak'], 3)
+        # Confirmed moves preserve exact input order (minus departed r3 and duplicate r0).
+        self.assertEqual(confirmed, [(f'old/r{i}', f'new/r{i}') for i in range(8) if i != 3])
+        # Output catalog is deterministically sorted by (-stars, full_name).
+        self.assertEqual([r['full_name'] for r in refreshed], [
+            'new/r2', 'new/r5', 'new/r0', 'new/r1', 'new/r4', 'new/r6', 'new/r7',
+        ])
 
 
 class ClientAndRateLimitTests(unittest.TestCase):
@@ -740,6 +897,161 @@ class ClientAndRateLimitTests(unittest.TestCase):
         # Shared pool pause_until was updated to at least mono(50) + 15.5
         self.assertGreaterEqual(client._pools['graphql'].pause_until, 65.5)
         self.assertEqual(clock.sleeps, [15.5])
+
+    def test_concurrent_graphql_search_never_races_past_reserve_and_serializes_rest_fallback(self):
+        clock = FakeClock(wall=1000.0, mono=50.0)
+        log = []
+        lock = threading.Lock()
+        state = {
+            'gql_remaining': 253,   # only 3 points above reserve=250
+            'gql_active': 0,
+            'gql_peak': 0,
+            'rest_active': 0,
+            'rest_peak': 0,
+            'gql_arrived': 0,
+        }
+        gql_barrier = threading.Barrier(2, timeout=3)
+
+        def handler(method, url, body, headers):
+            if url == '/graphql':
+                with lock:
+                    state['gql_active'] += 1
+                    state['gql_peak'] = max(state['gql_peak'], state['gql_active'])
+                    state['gql_arrived'] += 1
+                    should_sync = state['gql_arrived'] <= 2
+                try:
+                    if should_sync:
+                        gql_barrier.wait()
+                    req = json.loads(body.decode('utf-8'))
+                    tag = req['variables']['q'].split()[0]
+                    with lock:
+                        state['gql_remaining'] -= 1
+                        rem = state['gql_remaining']
+                    return FakeResponse(200, {'data': {'search': {
+                        'repositoryCount': 1,
+                        'pageInfo': {'hasNextPage': False, 'endCursor': None},
+                        'nodes': [gql_repo(f'R_{tag}', f'o/{tag}')],
+                    }}}, {'X-RateLimit-Limit': '1000', 'X-RateLimit-Remaining': str(rem),
+                          'X-RateLimit-Reset': '4600'})
+                finally:
+                    with lock:
+                        state['gql_active'] -= 1
+
+            if url.startswith('/search/repositories'):
+                with lock:
+                    state['rest_active'] += 1
+                    state['rest_peak'] = max(state['rest_peak'], state['rest_active'])
+                try:
+                    time.sleep(0.005)
+                    tag = url.split('q=', 1)[1].split('&', 1)[0]
+                    return FakeResponse(200, {'total_count': 1, 'items': [api_repo(f'R_{tag}', f'o/{tag}')]},
+                                        {'X-RateLimit-Limit': '30', 'X-RateLimit-Remaining': '28',
+                                         'X-RateLimit-Reset': '1060'})
+                finally:
+                    with lock:
+                        state['rest_active'] -= 1
+            raise AssertionError(f'unexpected request: {method} {url}')
+
+        client = discover.GitHubClient('tok', conn_factory=lambda h, t: FakeConnection(handler, log),
+                                       time_fn=clock.time, monotonic_fn=clock.monotonic,
+                                       sleep_fn=clock.sleep)
+        client.set_graphql_reserve(250)
+        client._pools['graphql'].remaining = 253
+        client._pools['graphql'].limit = 1000
+        client._pools['graphql'].reset = 4600.0
+        discover.reset_client(client)
+
+        with discover.cf.ThreadPoolExecutor(max_workers=6) as pool:
+            futs = [pool.submit(discover.query, f'win{i}', 1) for i in range(12)]
+            results = [f.result() for f in futs]
+
+        # GraphQL ran concurrently (>=2 in flight) and stopped EXACTLY at reserve=250 (3 calls)!
+        self.assertGreaterEqual(state['gql_peak'], 2)
+        self.assertEqual(client.stats['graphql_search'], 3)
+        self.assertEqual(client._pools['graphql'].remaining, 250)
+        # Remaining 9 queries fell back cleanly to strictly serialized REST search!
+        self.assertEqual(client.stats['rest_search'], 9)
+        self.assertEqual(state['rest_peak'], 1)
+        self.assertEqual(len(results), 12)
+
+    def test_concurrent_graphql_secondary_limit_steps_down_cap_once_per_wave(self):
+        clock = FakeClock(wall=1000.0, mono=50.0)
+        log = []
+        barrier = threading.Barrier(2, timeout=3)
+        lock = threading.Lock()
+        state = {'wave': 0}
+
+        def handler(method, url, body, headers):
+            if url == '/graphql':
+                with lock:
+                    state['wave'] += 1
+                    n = state['wave']
+                if n <= 2:
+                    barrier.wait()
+                return FakeResponse(403, {'message': 'You have exceeded a secondary rate limit'},
+                                    {'Retry-After': '60'})
+            if url.startswith('/search/repositories'):
+                return FakeResponse(200, {'total_count': 1, 'items': [api_repo('R_1', 'o/rest')]},
+                                    {'X-RateLimit-Limit': '30', 'X-RateLimit-Remaining': '29',
+                                     'X-RateLimit-Reset': '1060'})
+            raise AssertionError(f'unexpected request: {method} {url}')
+
+        client = discover.GitHubClient('tok', conn_factory=lambda h, t: FakeConnection(handler, log),
+                                       time_fn=clock.time, monotonic_fn=clock.monotonic,
+                                       sleep_fn=clock.sleep)
+        discover.reset_client(client)
+
+        with discover.cf.ThreadPoolExecutor(max_workers=2) as pool:
+            futs = [pool.submit(discover.query, f'q{i}', 1) for i in range(2)]
+            results = [f.result() for f in futs]
+
+        self.assertEqual(len(results), 2)
+        # Simultaneous 403s in the same wave step cap down once (6 -> 3), not twice (6 -> 1).
+        self.assertEqual(client._graphql_search_cap, 3)
+        self.assertEqual(client.stats['rest_search'], 2)
+        # Advance clock past cooldown; a new wave tripping secondary limit steps cap 3 -> 1.
+        clock.mono += 120.0
+        discover.query('q2', 1)
+        self.assertEqual(client._graphql_search_cap, 1)
+
+    def test_concurrent_startup_probes_rate_limits_only_once(self):
+        clock = FakeClock(wall=1000.0, mono=50.0)
+        log = []
+        lock = threading.Lock()
+        probe_calls = {'n': 0}
+
+        def handler(method, url, body, headers):
+            if url == '/rate_limit':
+                with lock:
+                    probe_calls['n'] += 1
+                time.sleep(0.01)
+                return FakeResponse(200, {'resources': {
+                    'core': {'limit': 5000, 'remaining': 5000, 'reset': 4600},
+                    'search': {'limit': 30, 'remaining': 30, 'reset': 1060},
+                    'graphql': {'limit': 5000, 'remaining': 5000, 'reset': 4600},
+                }})
+            if url == '/graphql':
+                return FakeResponse(200, {'data': {'search': {
+                    'repositoryCount': 0,
+                    'pageInfo': {'hasNextPage': False, 'endCursor': None},
+                    'nodes': [],
+                }}}, {'X-RateLimit-Limit': '5000', 'X-RateLimit-Remaining': '4999',
+                      'X-RateLimit-Reset': '4600'})
+            raise AssertionError(f'unexpected request: {method} {url}')
+
+        client = discover.GitHubClient('tok', conn_factory=lambda h, t: FakeConnection(handler, log),
+                                       time_fn=clock.time, monotonic_fn=clock.monotonic,
+                                       sleep_fn=clock.sleep)
+        client.set_graphql_reserve(250)
+        discover.reset_client(client)
+
+        with discover.cf.ThreadPoolExecutor(max_workers=6) as pool:
+            futs = [pool.submit(discover.query, f'q{i}', 1) for i in range(6)]
+            for f in futs:
+                f.result()
+
+        self.assertEqual(probe_calls['n'], 1)
+        self.assertEqual(client.stats['graphql_search'], 6)
 
 
 class DeltaAndFullModeTests(unittest.TestCase):
