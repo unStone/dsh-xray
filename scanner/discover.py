@@ -19,6 +19,7 @@ Writes data/repos.json sorted by stars. Requires `GH_TOKEN` / `GITHUB_TOKEN`
 or `gh` CLI auth.
 """
 import atexit
+import collections
 import concurrent.futures as cf
 import datetime
 import email.utils
@@ -48,8 +49,10 @@ CAP = 1000
 LOOKUP_BATCH = 100        # max legacy repository() aliases per GraphQL call
 NODES_PER_ALIAS = 100     # GitHub GraphQL hard cap per nodes(ids:) field
 NODE_LOOKUP_BATCH = 200   # 2x100 nodes(ids:) aliases per 1-point GraphQL call
-REFRESH_WORKERS = 6       # bounded concurrency for canonical-name batches
+SEARCH_WORKERS = 6        # bounded concurrency for GraphQL topic search
+REFRESH_WORKERS = 6       # bounded concurrency for canonical-name / move batches
 GH_FALLBACK_WORKERS = 4
+RECENT_WINDOW_DAYS = 365  # initial pivot to clear empty early-epoch years in 1 probe
 GRAPHQL_SEARCH_MIN_INTERVAL = 0.2
 GRAPHQL_RESERVE_MARGIN = 40
 GRAPHQL_SECONDARY_COOLDOWN = 60.0
@@ -166,8 +169,9 @@ class GitHubClient:
         self._conns_lock = threading.Lock()
         self._conns = []
         self._state_lock = threading.Lock()
+        self._probe_lock = threading.Lock()
         self._rest_search_lock = threading.Lock()
-        self._graphql_search_lock = threading.Lock()
+        self._graphql_search_cond = threading.Condition(self._state_lock)
         self._pools = {
             'core': _PoolState(),
             'search': _PoolState(),
@@ -175,6 +179,8 @@ class GitHubClient:
         }
         self._graphql_search_cooldown_until = 0.0
         self._graphql_search_last_at = 0.0
+        self._graphql_search_cap = SEARCH_WORKERS
+        self._inflight_graphql_search = 0
         self._graphql_reserve = 0
         self._probed_limits = False
         self.stats = {'graphql_search': 0, 'rest_search': 0, 'graphql_lookup': 0, 'rest_core': 0}
@@ -257,18 +263,23 @@ class GitHubClient:
 
     def ensure_rate_limits_probed(self):
         with self._state_lock:
-            should_probe = (not self._probed_limits and self._graphql_reserve > 0
-                            and self._pools['graphql'].remaining is None)
-            reserve = self._graphql_reserve
-        if not should_probe:
-            return
-        resources = self.probe_rate_limits()
-        if resources:
-            gql = resources.get('graphql') or {}
-            srch = resources.get('search') or {}
-            print(f'rate limits: graphql={gql.get("remaining")}/{gql.get("limit")} '
-                  f'(reserve={reserve}), search={srch.get("remaining")}/{srch.get("limit")}',
-                  flush=True)
+            if (self._probed_limits or self._graphql_reserve <= 0
+                    or self._pools['graphql'].remaining is not None):
+                return
+        with self._probe_lock:
+            with self._state_lock:
+                should_probe = (not self._probed_limits and self._graphql_reserve > 0
+                                and self._pools['graphql'].remaining is None)
+                reserve = self._graphql_reserve
+            if not should_probe:
+                return
+            resources = self.probe_rate_limits()
+            if resources:
+                gql = resources.get('graphql') or {}
+                srch = resources.get('search') or {}
+                print(f'rate limits: graphql={gql.get("remaining")}/{gql.get("limit")} '
+                      f'(reserve={reserve}), search={srch.get("remaining")}/{srch.get("limit")}',
+                      flush=True)
 
     def can_use_graphql_search(self):
         self.ensure_rate_limits_probed()
@@ -277,7 +288,8 @@ class GitHubClient:
             if now_mono < self._graphql_search_cooldown_until:
                 return False
             pool = self._pools['graphql']
-            if pool.remaining is not None and pool.remaining <= self._graphql_reserve:
+            if (pool.remaining is not None
+                    and (pool.remaining - self._inflight_graphql_search) <= self._graphql_reserve):
                 return False
             return True
 
@@ -359,21 +371,53 @@ class GitHubClient:
         with self._state_lock:
             self._pools['search'].last_request_at = self._monotonic()
 
-    def _pace_graphql_search(self):
+    def _acquire_graphql_search_slot(self):
+        self.ensure_rate_limits_probed()
         self._wait_pool('graphql')
-        with self._state_lock:
+        with self._graphql_search_cond:
+            while True:
+                now_mono = self._monotonic()
+                if now_mono < self._graphql_search_cooldown_until:
+                    raise _GraphQLSearchThrottled('GraphQL search in cooldown')
+                pool = self._pools['graphql']
+                if (pool.remaining is not None
+                        and (pool.remaining - self._inflight_graphql_search) <= self._graphql_reserve):
+                    raise _GraphQLSearchThrottled('GraphQL budget reached reserve')
+                if self._inflight_graphql_search < self._graphql_search_cap:
+                    break
+                self._graphql_search_cond.wait(timeout=0.5)
             now_mono = self._monotonic()
-            if now_mono < self._graphql_search_cooldown_until:
-                raise _GraphQLSearchThrottled('GraphQL search in cooldown')
-            pool = self._pools['graphql']
-            if pool.remaining is not None and pool.remaining <= self._graphql_reserve:
-                raise _GraphQLSearchThrottled('GraphQL budget reached reserve')
-            target = self._graphql_search_last_at + GRAPHQL_SEARCH_MIN_INTERVAL
-            delay = max(0.0, target - now_mono) if self._graphql_search_last_at > 0.0 else 0.0
+            if self._graphql_search_last_at > 0.0:
+                slot_at = max(now_mono, self._graphql_search_last_at + GRAPHQL_SEARCH_MIN_INTERVAL)
+            else:
+                slot_at = now_mono
+            self._graphql_search_last_at = slot_at
+            self._inflight_graphql_search += 1
+            delay = max(0.0, slot_at - now_mono)
         if delay > 0:
-            self._sleep(delay)
-        with self._state_lock:
-            self._graphql_search_last_at = self._monotonic()
+            try:
+                self._sleep(delay)
+            except BaseException:
+                self._release_graphql_search_slot()
+                raise
+
+    def _release_graphql_search_slot(self):
+        with self._graphql_search_cond:
+            if self._inflight_graphql_search > 0:
+                self._inflight_graphql_search -= 1
+            self._graphql_search_cond.notify_all()
+
+    def _trip_graphql_search_cooldown(self, delay):
+        with self._graphql_search_cond:
+            now_mono = self._monotonic()
+            new_cooldown_wave = now_mono >= self._graphql_search_cooldown_until
+            self._graphql_search_cooldown_until = max(
+                self._graphql_search_cooldown_until,
+                now_mono + max(delay, GRAPHQL_SECONDARY_COOLDOWN),
+            )
+            if new_cooldown_wave:
+                self._graphql_search_cap = max(1, self._graphql_search_cap // 2)
+            self._graphql_search_cond.notify_all()
 
     def _request_once(self, method, url_path, body=None, extra_headers=None):
         conn = self._get_conn()
@@ -458,14 +502,14 @@ class GitHubClient:
             payload_dict['variables'] = variables
         body = json.dumps(payload_dict).encode('utf-8')
         extra = {'Content-Type': 'application/json'}
-        lock = self._graphql_search_lock if is_search else None
-        if lock is not None:
-            lock.acquire()
-        try:
-            failure = ''
-            for attempt in range(MAX_HTTP_ATTEMPTS):
+        failure = ''
+        for attempt in range(MAX_HTTP_ATTEMPTS):
+            retry_sleep = None
+            slot_held = False
+            try:
                 if is_search:
-                    self._pace_graphql_search()
+                    self._acquire_graphql_search_slot()
+                    slot_held = True
                 else:
                     self._wait_pool('graphql')
                 try:
@@ -474,92 +518,90 @@ class GitHubClient:
                     self._drop_conn()
                     failure = str(error)
                     if attempt < MAX_HTTP_ATTEMPTS - 1:
-                        self._sleep(5.0 * (attempt + 1))
-                        continue
-                    if is_search:
+                        retry_sleep = 5.0 * (attempt + 1)
+                    elif is_search:
                         raise _GraphQLSearchThrottled(failure) from error
-                    raise RuntimeError(f'GitHub GraphQL request failed: {failure[:200]}') from error
+                    else:
+                        raise RuntimeError(f'GitHub GraphQL request failed: {failure[:200]}') from error
+                else:
+                    self._update_pool_headers('graphql', headers)
+                    text = raw.decode('utf-8', errors='replace')
 
-                self._update_pool_headers('graphql', headers)
-                text = raw.decode('utf-8', errors='replace')
+                    if status == 200:
+                        try:
+                            parsed = json.loads(text)
+                        except json.JSONDecodeError as error:
+                            if attempt < MAX_HTTP_ATTEMPTS - 1:
+                                retry_sleep = 5.0 * (attempt + 1)
+                            elif is_search:
+                                raise _GraphQLSearchThrottled('invalid JSON') from error
+                            else:
+                                raise RuntimeError('GitHub repository lookup failed: invalid JSON') from error
+                        else:
+                            errors = parsed.get('errors') or []
+                            if _is_graphql_rate_limit(errors):
+                                delay = self._rate_limit_delay(headers, attempt)
+                                if is_search:
+                                    self._trip_graphql_search_cooldown(delay)
+                                    raise _GraphQLSearchThrottled('GraphQL rate limit')
+                                if attempt < MAX_HTTP_ATTEMPTS - 1:
+                                    self._set_pause('graphql', delay)
+                                    retry_sleep = delay
+                                else:
+                                    raise RuntimeError(f'GitHub repository lookup failed: {errors[0]}')
+                            elif _is_graphql_transient(errors):
+                                if attempt < MAX_HTTP_ATTEMPTS - 1:
+                                    retry_sleep = 5.0 * (attempt + 1)
+                                elif is_search:
+                                    raise _GraphQLSearchThrottled(str(errors[0]))
+                                else:
+                                    stat_key = 'graphql_lookup'
+                                    with self._state_lock:
+                                        self.stats[stat_key] += 1
+                                    return parsed
+                            else:
+                                stat_key = 'graphql_search' if is_search else 'graphql_lookup'
+                                with self._state_lock:
+                                    self.stats[stat_key] += 1
+                                return parsed
+                    else:
+                        lower = text.lower()
+                        is_rl = (status == 429 or (status == 403 and (
+                            'rate limit' in lower or 'secondary' in lower or 'abuse' in lower
+                            or headers.get('retry-after')
+                            or _parse_int(headers.get('x-ratelimit-remaining')) == 0
+                        )))
+                        failure = f'HTTP {status}: {text.strip()}'
+                        if is_rl:
+                            delay = self._rate_limit_delay(headers, attempt)
+                            if is_search:
+                                self._trip_graphql_search_cooldown(delay)
+                                raise _GraphQLSearchThrottled(failure)
+                            if attempt < MAX_HTTP_ATTEMPTS - 1:
+                                self._set_pause('graphql', delay)
+                                retry_sleep = delay
+                            else:
+                                raise RuntimeError(f'GitHub GraphQL rate limit: {failure[:200]}')
+                        elif status in (500, 502, 503, 504):
+                            if attempt < MAX_HTTP_ATTEMPTS - 1:
+                                retry_sleep = 5.0 * (attempt + 1)
+                            elif is_search:
+                                raise _GraphQLSearchThrottled(failure)
+                            else:
+                                raise RuntimeError(f'GitHub GraphQL failed: {failure[:200]}')
+                        else:
+                            raise RuntimeError(f'GitHub GraphQL failed: {failure[:200]}')
+            finally:
+                if slot_held:
+                    self._release_graphql_search_slot()
 
-                if status == 200:
-                    try:
-                        parsed = json.loads(text)
-                    except json.JSONDecodeError as error:
-                        if attempt < MAX_HTTP_ATTEMPTS - 1:
-                            self._sleep(5.0 * (attempt + 1))
-                            continue
-                        if is_search:
-                            raise _GraphQLSearchThrottled('invalid JSON') from error
-                        raise RuntimeError(f'GitHub repository lookup failed: invalid JSON') from error
-
-                    errors = parsed.get('errors') or []
-                    if _is_graphql_rate_limit(errors):
-                        delay = self._rate_limit_delay(headers, attempt)
-                        if is_search:
-                            with self._state_lock:
-                                self._graphql_search_cooldown_until = max(
-                                    self._graphql_search_cooldown_until,
-                                    self._monotonic() + max(delay, GRAPHQL_SECONDARY_COOLDOWN),
-                                )
-                            raise _GraphQLSearchThrottled('GraphQL rate limit')
-                        if attempt < MAX_HTTP_ATTEMPTS - 1:
-                            self._set_pause('graphql', delay)
-                            self._sleep(delay)
-                            continue
-                        raise RuntimeError(f'GitHub repository lookup failed: {errors[0]}')
-
-                    if _is_graphql_transient(errors):
-                        if attempt < MAX_HTTP_ATTEMPTS - 1:
-                            self._sleep(5.0 * (attempt + 1))
-                            continue
-                        if is_search:
-                            raise _GraphQLSearchThrottled(str(errors[0]))
-
-                    stat_key = 'graphql_search' if is_search else 'graphql_lookup'
-                    with self._state_lock:
-                        self.stats[stat_key] += 1
-                    return parsed
-
-                lower = text.lower()
-                is_rl = (status == 429 or (status == 403 and (
-                    'rate limit' in lower or 'secondary' in lower or 'abuse' in lower
-                    or headers.get('retry-after')
-                    or _parse_int(headers.get('x-ratelimit-remaining')) == 0
-                )))
-                failure = f'HTTP {status}: {text.strip()}'
-                if is_rl:
-                    delay = self._rate_limit_delay(headers, attempt)
-                    if is_search:
-                        with self._state_lock:
-                            self._graphql_search_cooldown_until = max(
-                                self._graphql_search_cooldown_until,
-                                self._monotonic() + max(delay, GRAPHQL_SECONDARY_COOLDOWN),
-                            )
-                        raise _GraphQLSearchThrottled(failure)
-                    if attempt < MAX_HTTP_ATTEMPTS - 1:
-                        self._set_pause('graphql', delay)
-                        self._sleep(delay)
-                        continue
-                    raise RuntimeError(f'GitHub GraphQL rate limit: {failure[:200]}')
-
-                if status in (500, 502, 503, 504):
-                    if attempt < MAX_HTTP_ATTEMPTS - 1:
-                        self._sleep(5.0 * (attempt + 1))
-                        continue
-                    if is_search:
-                        raise _GraphQLSearchThrottled(failure)
-                    raise RuntimeError(f'GitHub GraphQL failed: {failure[:200]}')
-
-                raise RuntimeError(f'GitHub GraphQL failed: {failure[:200]}')
-            raise RuntimeError(f'GitHub GraphQL failed: {failure[:200]}')
-        finally:
-            if lock is not None:
-                lock.release()
+            if retry_sleep is not None:
+                self._sleep(retry_sleep)
+        raise RuntimeError(f'GitHub GraphQL failed: {failure[:200]}')
 
 
 _CLIENT_LOCK = threading.Lock()
+_GH_SEARCH_LOCK = threading.Lock()
 _CLIENT = None
 _CLIENT_TOKEN = None
 _CLIENT_SOURCE = None
@@ -663,8 +705,9 @@ def _rest_search_page(q, page=1):
     client = get_client()
     if client is not None:
         return client.rest_get(path, pool='search')
-    time.sleep(PAGE_SLEEP)
-    return _gh_rest_json(path)
+    with _GH_SEARCH_LOCK:
+        time.sleep(PAGE_SLEEP)
+        return _gh_rest_json(path)
 
 
 def _normalize_graphql_search(payload):
@@ -978,17 +1021,45 @@ def refresh_names(candidates, catalog, workers=None):
     return apply_moves(catalog, moves)
 
 
-def apply_moves(catalog, moves):
+def apply_moves(catalog, moves, workers=None):
     by_name = {repo['full_name']: repo for repo in catalog}
-    updates = {}
-    confirmed = []
+    unique_moves = []
     seen_moves = set()
     for old, canonical, node_id in moves:
         key = (old, canonical, node_id)
-        if key in seen_moves:
-            continue
-        seen_moves.add(key)
-        repo = gh_json(f'repos/{quote(canonical)}')
+        if key not in seen_moves:
+            seen_moves.add(key)
+            unique_moves.append(key)
+
+    if not unique_moves:
+        return sorted(by_name.values(), key=lambda repo: (-repo['stars'], repo['full_name'])), []
+
+    if workers is None:
+        workers = (REFRESH_WORKERS if (_CLIENT is not None or _env_token() is not None)
+                   else GH_FALLBACK_WORKERS)
+    workers = max(1, min(workers, len(unique_moves)))
+
+    if workers == 1 or len(unique_moves) == 1:
+        fetched = [gh_json(f'repos/{quote(canonical)}') for _, canonical, _ in unique_moves]
+    else:
+        fetched = [None] * len(unique_moves)
+        with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(gh_json, f'repos/{quote(canonical)}'): idx
+                for idx, (_, canonical, _) in enumerate(unique_moves)
+            }
+            for future in cf.as_completed(futures):
+                idx = futures[future]
+                try:
+                    fetched[idx] = future.result()
+                except Exception:
+                    for pending in futures:
+                        pending.cancel()
+                    raise
+
+    updates = {}
+    confirmed = []
+    for (old, canonical, node_id), repo in zip(unique_moves, fetched):
         new = repo['full_name']
         if new != canonical or repo['node_id'] != node_id:
             raise RuntimeError(f'GitHub repository {canonical} ({node_id}) changed during lookup: '
@@ -1003,7 +1074,7 @@ def apply_moves(catalog, moves):
         confirmed.append((old, new))
         print(f'renamed: {old} -> {new}', flush=True)
     by_name.update(updates)
-    return sorted(by_name.values(), key=lambda repo: -repo['stars']), confirmed
+    return sorted(by_name.values(), key=lambda repo: (-repo['stars'], repo['full_name'])), confirmed
 
 
 def _collect_items(items, seen, out):
@@ -1082,8 +1153,219 @@ def _format_bound(bound):
     return str(bound)
 
 
-def walk(base_q, lo, hi, seen, out, depth=0, field='created', known_over_cap=False):
+def _split_bounds(lo, hi, *, depth=0):
+    """Split [lo, hi] into two disjoint contiguous sub-ranges, or None if atomic.
+
+    When splitting the initial full-history window starting at EPOCH, first
+    peel off [EPOCH .. hi - RECENT_WINDOW_DAYS - 1] so empty historical years
+    are confirmed in a single probe instead of 4-5 empty bisections. If that
+    historical slice ever exceeds CAP, subsequent splits fall back to O(log N)
+    midpoint halving with zero loss of completeness.
+    """
+    lo_v, hi_v = _parse_bound(lo), _parse_bound(hi)
+    if isinstance(lo_v, datetime.datetime) or isinstance(hi_v, datetime.datetime):
+        if not isinstance(lo_v, datetime.datetime):
+            lo_v = datetime.datetime(lo_v.year, lo_v.month, lo_v.day, 0, 0, 0, tzinfo=datetime.timezone.utc)
+        if not isinstance(hi_v, datetime.datetime):
+            hi_v = datetime.datetime(hi_v.year, hi_v.month, hi_v.day, 23, 59, 59, tzinfo=datetime.timezone.utc)
+        span_secs = int((hi_v - lo_v).total_seconds())
+        if span_secs <= 0:
+            return None
+        mid = lo_v + datetime.timedelta(seconds=span_secs // 2)
+        return (lo_v, mid), (mid + datetime.timedelta(seconds=1), hi_v)
+
+    span_days = (hi_v - lo_v).days
+    if span_days <= 0:
+        # Single day exceeded CAP: refine into UTC timestamp halves.
+        day_start = datetime.datetime(lo_v.year, lo_v.month, lo_v.day, 0, 0, 0, tzinfo=datetime.timezone.utc)
+        day_end = datetime.datetime(lo_v.year, lo_v.month, lo_v.day, 23, 59, 59, tzinfo=datetime.timezone.utc)
+        mid = day_start + datetime.timedelta(seconds=(24 * 3600 - 1) // 2)
+        return (day_start, mid), (mid + datetime.timedelta(seconds=1), day_end)
+
+    if depth == 0 and lo_v == EPOCH and span_days > RECENT_WINDOW_DAYS + 30:
+        pivot = hi_v - datetime.timedelta(days=RECENT_WINDOW_DAYS)
+        return (lo_v, pivot - datetime.timedelta(days=1)), (pivot, hi_v)
+
+    mid = lo_v + datetime.timedelta(days=span_days // 2)
+    return (lo_v, mid), (mid + datetime.timedelta(days=1), hi_v)
+
+
+def _execute_search_task(task):
+    kind = task[0]
+    if kind == 'bucket':
+        _, bucket_idx, base_q, lo, hi, field = task
+        first = query(base_q, 1)
+        total = first.get('total_count', 0)
+        if total == 0:
+            return ('bucket_empty', bucket_idx, total)
+        if total <= CAP:
+            local_out = []
+            fetch_all(base_q, set(), local_out, first_page=first)
+            return ('bucket_leaf', bucket_idx, total, local_out)
+        children = _split_bounds(lo, hi, depth=0)
+        if children is None:
+            print(f'  ! {base_q} has {total} (>cap) and cannot split further; taking first {CAP}',
+                  flush=True)
+            local_out = []
+            fetch_all(base_q, set(), local_out, first_page=first)
+            return ('bucket_leaf', bucket_idx, total, local_out)
+        next_tasks = [
+            ('window', bucket_idx, base_q, c_lo, c_hi, 1, field)
+            for c_lo, c_hi in children
+        ]
+        return ('bucket_split', bucket_idx, total, next_tasks)
+
+    _, bucket_idx, base_q, lo, hi, depth, field = task
+    lo_str, hi_str = _format_bound(lo), _format_bound(hi)
+    q = f'{base_q} {field}:{lo_str}..{hi_str}'
+    first = query(q, 1)
+    total = first.get('total_count', 0)
+    if total == 0:
+        return ('window_leaf', bucket_idx, [])
+    if total <= CAP or depth >= MAX_WALK_DEPTH:
+        if total > CAP:
+            print(f'  ! {q} has {total} (>cap) and cannot split further; taking first {CAP}',
+                  flush=True)
+        local_out = []
+        fetch_all(q, set(), local_out, first_page=first)
+        return ('window_leaf', bucket_idx, local_out)
+    children = _split_bounds(lo, hi, depth=depth)
+    if children is None:
+        print(f'  ! {q} has {total} (>cap) and cannot split further; taking first {CAP}',
+              flush=True)
+        local_out = []
+        fetch_all(q, set(), local_out, first_page=first)
+        return ('window_leaf', bucket_idx, local_out)
+    next_tasks = [
+        ('window', bucket_idx, base_q, c_lo, c_hi, depth + 1, field)
+        for c_lo, c_hi in children
+    ]
+    return ('window_split', bucket_idx, next_tasks)
+
+
+def _run_search_queue(initial_tasks, seen, out, workers=1, *, on_bucket_done=None):
+    """Run search buckets and dynamic date splits through a shared worker queue."""
+    if not initial_tasks:
+        return
+    reported = {}
+    collected = {}
+    pending = {}
+    for task in initial_tasks:
+        bidx = task[1]
+        pending[bidx] = pending.get(bidx, 0) + 1
+        collected.setdefault(bidx, 0)
+
+    def absorb(bidx, items):
+        added = 0
+        for entry in items:
+            name = entry['full_name']
+            if name in seen:
+                continue
+            seen.add(name)
+            out.append(entry)
+            added += 1
+        collected[bidx] = collected.get(bidx, 0) + added
+
+    def complete_task(bidx):
+        pending[bidx] -= 1
+        if pending[bidx] == 0 and on_bucket_done is not None:
+            on_bucket_done(bidx, reported.get(bidx, 0), collected.get(bidx, 0), len(out))
+
+    pending_queue = collections.deque(initial_tasks)
+    if workers <= 1:
+        while pending_queue:
+            result = _execute_search_task(pending_queue.popleft())
+            kind, bidx = result[0], result[1]
+            if kind == 'bucket_empty':
+                reported[bidx] = result[2]
+            elif kind == 'bucket_leaf':
+                reported[bidx] = result[2]
+                absorb(bidx, result[3])
+            elif kind == 'bucket_split':
+                reported[bidx] = result[2]
+                next_tasks = result[3]
+                pending[bidx] += len(next_tasks)
+                for child in reversed(next_tasks):
+                    pending_queue.appendleft(child)
+            elif kind == 'window_leaf':
+                absorb(bidx, result[2])
+            elif kind == 'window_split':
+                next_tasks = result[2]
+                pending[bidx] += len(next_tasks)
+                for child in reversed(next_tasks):
+                    pending_queue.appendleft(child)
+            complete_task(bidx)
+        return
+
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+        in_flight = set()
+        try:
+            while pending_queue or in_flight:
+                while pending_queue and len(in_flight) < workers:
+                    in_flight.add(pool.submit(_execute_search_task, pending_queue.popleft()))
+                done, in_flight = cf.wait(in_flight, return_when=cf.FIRST_COMPLETED)
+                for future in done:
+                    result = future.result()
+                    kind, bidx = result[0], result[1]
+                    if kind == 'bucket_empty':
+                        reported[bidx] = result[2]
+                    elif kind == 'bucket_leaf':
+                        reported[bidx] = result[2]
+                        absorb(bidx, result[3])
+                    elif kind == 'bucket_split':
+                        reported[bidx] = result[2]
+                        next_tasks = result[3]
+                        pending[bidx] += len(next_tasks)
+                        for child in reversed(next_tasks):
+                            pending_queue.appendleft(child)
+                    elif kind == 'window_leaf':
+                        absorb(bidx, result[2])
+                    elif kind == 'window_split':
+                        next_tasks = result[2]
+                        pending[bidx] += len(next_tasks)
+                        for child in reversed(next_tasks):
+                            pending_queue.appendleft(child)
+                    complete_task(bidx)
+        except Exception:
+            pending_queue.clear()
+            for pending_future in in_flight:
+                pending_future.cancel()
+            raise
+
+
+def _discover_buckets(search_q, today, seen, out, workers=None):
+    if workers is None:
+        workers = SEARCH_WORKERS
+    # Submit largest buckets (stars:0, stars:1) first so their date splits
+    # fan out across all workers immediately instead of tail-straggling.
+    initial_tasks = [
+        ('bucket', idx, f'{search_q} stars:{bucket}', EPOCH, today, 'created')
+        for idx, bucket in reversed(list(enumerate(STAR_BUCKETS)))
+    ]
+
+    def log_bucket(idx, total, got, running):
+        bucket = STAR_BUCKETS[idx]
+        print(f'stars:{bucket:8} reported={total:5} collected={got:5} running={running}',
+              flush=True)
+
+    _run_search_queue(initial_tasks, seen, out, workers=workers, on_bucket_done=log_bucket)
+
+
+def walk(base_q, lo, hi, seen, out, depth=0, field='created', known_over_cap=False, workers=1):
     """Enumerate base_q within [lo, hi] on a date/datetime field, halving while over the cap."""
+    if workers > 1:
+        if known_over_cap:
+            children = _split_bounds(lo, hi, depth=depth)
+            if children is None:
+                tasks = [('window', 0, base_q, lo, hi, depth, field)]
+            else:
+                tasks = [('window', 0, base_q, c_lo, c_hi, depth + 1, field)
+                         for c_lo, c_hi in children]
+        else:
+            tasks = [('window', 0, base_q, lo, hi, depth, field)]
+        _run_search_queue(tasks, seen, out, workers=workers)
+        return
+
     lo_str, hi_str = _format_bound(lo), _format_bound(hi)
     q = f'{base_q} {field}:{lo_str}..{hi_str}'
     data = None
@@ -1099,38 +1381,17 @@ def walk(base_q, lo, hi, seen, out, depth=0, field='created', known_over_cap=Fal
             fetch_all(q, seen, out, first_page=data)
             return
 
-    lo_v, hi_v = _parse_bound(lo), _parse_bound(hi)
-    if isinstance(lo_v, datetime.datetime) or isinstance(hi_v, datetime.datetime):
-        if not isinstance(lo_v, datetime.datetime):
-            lo_v = datetime.datetime(lo_v.year, lo_v.month, lo_v.day, 0, 0, 0, tzinfo=datetime.timezone.utc)
-        if not isinstance(hi_v, datetime.datetime):
-            hi_v = datetime.datetime(hi_v.year, hi_v.month, hi_v.day, 23, 59, 59, tzinfo=datetime.timezone.utc)
-        span_secs = int((hi_v - lo_v).total_seconds())
-        if span_secs <= 0:
-            if data is None:
-                data = query(q, 1)
-            print(f'  ! {q} has {data.get("total_count", 0)} (>cap) and cannot split further; '
-                  f'taking first {CAP}', flush=True)
-            fetch_all(q, seen, out, first_page=data)
-            return
-        mid = lo_v + datetime.timedelta(seconds=span_secs // 2)
-        walk(base_q, lo_v, mid, seen, out, depth + 1, field=field)
-        walk(base_q, mid + datetime.timedelta(seconds=1), hi_v, seen, out, depth + 1, field=field)
+    children = _split_bounds(lo, hi, depth=depth)
+    if children is None:
+        if data is None:
+            data = query(q, 1)
+        print(f'  ! {q} has {data.get("total_count", 0)} (>cap) and cannot split further; '
+              f'taking first {CAP}', flush=True)
+        fetch_all(q, seen, out, first_page=data)
         return
 
-    span_days = (hi_v - lo_v).days
-    if span_days <= 0:
-        # Single day exceeded CAP: refine into UTC timestamp halves.
-        day_start = datetime.datetime(lo_v.year, lo_v.month, lo_v.day, 0, 0, 0, tzinfo=datetime.timezone.utc)
-        day_end = datetime.datetime(lo_v.year, lo_v.month, lo_v.day, 23, 59, 59, tzinfo=datetime.timezone.utc)
-        mid = day_start + datetime.timedelta(seconds=(24 * 3600 - 1) // 2)
-        walk(base_q, day_start, mid, seen, out, depth + 1, field=field)
-        walk(base_q, mid + datetime.timedelta(seconds=1), day_end, seen, out, depth + 1, field=field)
-        return
-
-    mid = lo_v + datetime.timedelta(days=span_days // 2)
-    walk(base_q, lo_v, mid, seen, out, depth + 1, field=field)
-    walk(base_q, mid + datetime.timedelta(days=1), hi_v, seen, out, depth + 1, field=field)
+    for c_lo, c_hi in children:
+        walk(base_q, c_lo, c_hi, seen, out, depth + 1, field=field)
 
 
 def merge(catalog, updates):
@@ -1190,19 +1451,7 @@ def main(limit=None, mode='all'):
             out, moves = refresh_names(previous, previous)
         else:
             seen, out = set(), []
-            for bucket in STAR_BUCKETS:
-                base = f'{SEARCH_QUERY} stars:{bucket}'
-                first = query(base, 1)
-                total = first.get('total_count', 0)
-                before = len(out)
-                if total == 0:
-                    pass
-                elif total <= CAP:
-                    fetch_all(base, seen, out, first_page=first)
-                else:
-                    walk(base, EPOCH, today, seen, out, known_over_cap=True)
-                print(f'stars:{bucket:8} reported={total:5} collected={len(out) - before:5} running={len(out)}',
-                      flush=True)
+            _discover_buckets(SEARCH_QUERY, today, seen, out, workers=SEARCH_WORKERS)
             # Search may omit a quiet rename, or show both paths while it catches up.
             out, moves = refresh_names(previous, out)
         if limit:
