@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">DSH (DeepSeek Harness) Build-in-Public devlog generator &amp; multi-platform publisher for GitHub, Xiaohongshu, Bilibili, and Douyin (Big Fat Fish / Gemini / ChatGPT / Claude styles)</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Kirakila7/dsh-plugin-devlog-poster" rel="nofollow ugc">Kirakila7/dsh-plugin-devlog-poster source on GitHub</a>
      · <a href="../registry.html#Kirakila7__dsh-plugin-devlog-poster">this plugin in the registry</a></p>
   <p>Kirakila7/dsh-plugin-devlog-poster is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, reads credential-class env vars.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×12 in authored code, e.g. src/ai-summarizer.js:1, src/ai-summarizer.js:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/image-gen.js:295</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ARK_API_KEY, BLUESKY_APP_PASSWORD, DEVTO_API_KEY, GEMINI_API_KEY, OPENAI_API_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.js:825</code> tools.register</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×20 in authored code, e.g. src/ai-summarizer.js:1, src/ai-summarizer.js:1</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/image-gen.js:295</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ARK_API_KEY, BLUESKY_APP_PASSWORD, DEVTO_API_KEY, GEMINI_API_KEY, GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/index.js:845</code> tools.register</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>tools</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>api.openai.com</span> <span>generativelanguage.googleapis.com</span> <span>bsky.app</span> <span>cli.github.com</span> <span>creator.xiaohongshu.com</span> <span>t.bilibili.com</span> <span>creator.douyin.com</span> <span>twitter.com</span> <span>www.reddit.com</span> <span>dev.to</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DEVTO_API_KEY</span> <span>BLUESKY_HANDLE</span> <span>BLUESKY_APP_PASSWORD</span> <span>DEBUG</span> <span>DEVLOG_POSTER_NO_OPEN</span> <span>GEMINI_API_KEY</span> <span>ARK_API_KEY</span> <span>OPENAI_API_KEY</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>dev.to</span> <span>www.reddit.com</span> <span>api.openai.com</span> <span>generativelanguage.googleapis.com</span> <span>bsky.app</span> <span>cli.github.com</span> <span>creator.xiaohongshu.com</span> <span>t.bilibili.com</span> <span>creator.douyin.com</span> <span>api.github.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DEVTO_API_KEY</span> <span>BLUESKY_HANDLE</span> <span>BLUESKY_APP_PASSWORD</span> <span>DEBUG</span> <span>GITHUB_TOKEN</span> <span>GH_TOKEN</span> <span>DEVLOG_POSTER_NO_OPEN</span> <span>GEMINI_API_KEY</span> <span>ARK_API_KEY</span> <span>OPENAI_API_KEY</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

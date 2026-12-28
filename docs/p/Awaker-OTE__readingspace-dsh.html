@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awaker-OTE/readingspace-dsh — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
+<meta name="description" content="Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Awaker-OTE__readingspace-dsh.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Awaker-OTE/readingspace-dsh — dsh plugin capability card">
-<meta property="og:description" content="Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.">
+<meta property="og:description" content="Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Awaker-OTE__readingspace-dsh.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "readingspace-dsh", "identifier": "Awaker-OTE/readingspace-dsh", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.", "codeRepository": "https://github.com/Awaker-OTE/readingspace-dsh", "url": "https://unstone.github.io/dsh-xray/p/Awaker-OTE__readingspace-dsh.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "readingspace-dsh", "identifier": "Awaker-OTE/readingspace-dsh", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/Awaker-OTE/readingspace-dsh", "url": "https://unstone.github.io/dsh-xray/p/Awaker-OTE__readingspace-dsh.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">面向 DeepSeek Harness 的本地优先深度阅读、可视化图解与知识整理工作台（PDF/EPUB/MD/网页精读 · 三态批注 · 可视化回复 · 思维导图 · 速记拼装 · 微信读书/Obsidian/滴答同步）</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Awaker-OTE/readingspace-dsh" rel="nofollow ugc">Awaker-OTE/readingspace-dsh source on GitHub</a>
      · <a href="../registry.html#Awaker-OTE__readingspace-dsh">this plugin in the registry</a></p>
-  <p>Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>Awaker-OTE/readingspace-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×1 in authored code, e.g. src/host/edge-companion-service.ts:1</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. src/core/vault-store.ts:1327, src/client/reader/PdfReaderEngine.tsx:46</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. src/core/vault-store.ts:1155, src/host/bridge-server.ts:1559</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×3 in authored code, e.g. src/host/bridge-server.ts:265, src/host/edge-companion-service.ts:584</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>10 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/host/tools.ts:69</code> tool factory</li><li><code>src/host/tools.ts:112</code> tool factory</li><li><code>src/host/tools.ts:177</code> tool factory</li><li><code>src/host/tools.ts:226</code> tool factory</li><li><code>src/host/tools.ts:281</code> tool factory</li><li><code>src/host/tools.ts:319</code> tool factory</li><li><code>src/host/tools.ts:389</code> tool factory</li><li><code>src/host/tools.ts:454</code> tool factory</li><li><code>src/host/tools.ts:572</code> tool factory</li><li><code>src/host/tools.ts:642</code> tool factory</li><li><code>src/host/tools.ts:54</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×6 in authored code, e.g. src/host/edge-companion-service.ts:1, src/host/edge-companion-service.ts:724</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. src/core/vault-store.ts:1750, src/client/reader/PdfReaderEngine.tsx:57</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. src/core/vault-store.ts:1506, src/host/bridge-server.ts:2030</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×3 in authored code, e.g. src/host/bridge-server.ts:321, src/host/edge-companion-service.ts:669</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>16 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/host/tools.ts:103</code> tool factory</li><li><code>src/host/tools.ts:152</code> tool factory</li><li><code>src/host/tools.ts:256</code> tool factory</li><li><code>src/host/tools.ts:321</code> tool factory</li><li><code>src/host/tools.ts:385</code> tool factory</li><li><code>src/host/tools.ts:429</code> tool factory</li><li><code>src/host/tools.ts:513</code> tool factory</li><li><code>src/host/tools.ts:622</code> tool factory</li><li><code>src/host/tools.ts:747</code> tool factory</li><li><code>src/host/tools.ts:826</code> tool factory</li><li><code>src/host/tools.ts:905</code> tool factory</li><li><code>src/host/tools.ts:1016</code> tool factory</li><li><code>src/host/tools.ts:1189</code> tool factory</li><li><code>src/host/tools.ts:1439</code> tool factory</li><li><code>src/host/tools.ts:1683</code> tool factory</li><li><code>src/host/tools.ts:1777</code> tool factory</li><li><code>src/host/tools.ts:87</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>agentDefaultModel</span> <span>attachments</span> <span>betterSidebar</span> <span>commandUi</span> <span>connection</span> <span>conversation</span> <span>inputTriggers</span> <span>llm</span> <span>locale</span> <span>sessionQuery</span> <span>sessions</span> <span>sidebarRightTabs</span> <span>skills</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>uiConversation</span> <span>webServer</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>dict.youdao.com</span> <span>api.ticktick.com</span> <span>api.dida365.com</span> <span>eastasia.tts.speech.microsoft.com</span> <span>api.openai.com</span> <span>dashscope.aliyuncs.com</span> <span>api.siliconflow.cn</span> <span>cn.bing.com</span> <span>deepseek-harness.github.io</span> <span>ticktick.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>APPDATA</span> <span>DSH_HOME</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>APPDATA</span> <span>DSH_HOME</span> <span>NODE_TEST_CONTEXT</span> <span>READINGSPACE_SCAN_SCRIPT</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

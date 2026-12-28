@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>Isle-ux/dsh-archive-keeper-plugin</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">归档守护：DSH 会话归档后自动提炼要点，由你自己决定每条归档的去留（保留原文 / 只留摘要 / 彻底删除，删除可恢复）。</p>
+  <p class="lede">归档守护 for DeepSeek Harness: auto-digest archived sessions into structured key points, then keep / summarize / delete each with a recoverable trash. 归档会话自动提炼与去留管理。</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/Isle-ux/dsh-archive-keeper-plugin" rel="nofollow ugc">Isle-ux/dsh-archive-keeper-plugin source on GitHub</a>
      · <a href="../registry.html#Isle-ux__dsh-archive-keeper-plugin">this plugin in the registry</a></p>
   <p>Isle-ux/dsh-archive-keeper-plugin is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×7 in build output only, e.g. lib/index.js:26, lib/index.js:26</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×7 in build output only, e.g. lib/index.js:27, lib/index.js:27</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>session/event</span></p>
   
-  
-  <h2>Environment variables it reads</h2><p class="kv"><span>ARCHIVE_KEEPER_ROOT</span> <span>DSH_HOME</span> <span>USERPROFILE</span> <span>ARCHIVE_KEEPER_PROFILE</span> <span>ARCHIVE_KEEPER_ALLOW_ARCHIVE_WRITE</span> <span>ARCHIVE_KEEPER_MAX_ATTEMPTS</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>ARCHIVE_KEEPER_ROOT</span> <span>DSH_HOME</span> <span>USERPROFILE</span> <span>ARCHIVE_KEEPER_BIN</span> <span>ARCHIVE_KEEPER_PROFILE</span> <span>ARCHIVE_KEEPER_ALLOW_ARCHIVE_WRITE</span> <span>ARCHIVE_KEEPER_MAX_ATTEMPTS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

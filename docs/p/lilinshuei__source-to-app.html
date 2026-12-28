@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lilinshuei/source-to-app — capability card (C3) · dsh-xray</title>
-<meta name="description" content="lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta name="description" content="lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, reads credential-class env vars.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/lilinshuei__source-to-app.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="lilinshuei/source-to-app — dsh plugin capability card">
-<meta property="og:description" content="lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta property="og:description" content="lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, reads credential-class env vars.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/lilinshuei__source-to-app.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "source-to-app", "identifier": "lilinshuei/source-to-app", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.", "codeRepository": "https://github.com/lilinshuei/source-to-app", "url": "https://unstone.github.io/dsh-xray/p/lilinshuei__source-to-app.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "source-to-app", "identifier": "lilinshuei/source-to-app", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, reads credential-class env vars.", "codeRepository": "https://github.com/lilinshuei/source-to-app", "url": "https://unstone.github.io/dsh-xray/p/lilinshuei__source-to-app.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>lilinshuei/source-to-app</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">把源码变成别人能双击打开的程序｜自动处理镜像、长路径、缓存与产物校验。</p>
+  <p class="lede">Source-to-App 2.1: reliable Electron, Forge and Tauri packaging with structured errors, Doctor, drift detection, diagnostics, smoke tests, SBOM, signing and delivery bundles. | 源码到双击即用 2.1：增加结构化错误、深度 </p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/lilinshuei/source-to-app" rel="nofollow ugc">lilinshuei/source-to-app source on GitHub</a>
      · <a href="../registry.html#lilinshuei__source-to-app">this plugin in the registry</a></p>
-  <p>lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>lilinshuei/source-to-app is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, reads credential-class env vars.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×7 in authored code, e.g. scripts/package.mjs:18, scripts/package.mjs:139</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×29 in authored code, e.g. scripts/delivery-package.mjs:1, scripts/delivery-package.mjs:1</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>WINDOWS_SIGNING_PASSWORD</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
   <h2>Services it injects</h2><p class="kv"><span>skills</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>npmmirror.com</span> <span>registry.npmmirror.com</span></p>
-  
+  <h2>Outbound domains</h2><p class="kv"><span>npmmirror.com</span> <span>timestamp.digicert.com</span> <span>registry.npmmirror.com</span> <span>in-toto.io</span> <span>slsa.dev</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>LOCALAPPDATA</span> <span>USERPROFILE</span> <span>WINDOWS_SIGNING_PASSWORD</span> <span>GITHUB_RUN_ID</span> <span>ELECTRON_MIRROR</span> <span>npm_config_registry</span> <span>GITHUB_RUN_ATTEMPT</span> <span>SMOKE_TEST</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>DrizzleGig/agent-beat</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Local decision history, human review and risk-based checks for AI agents.</p>
+  <p class="lede">Trace file changes to AI agent decisions, review edits before writing, and compare alternative outcomes. Local CLI, MCP server and hooks for Codex CLI and Claude Code.</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/DrizzleGig/agent-beat" rel="nofollow ugc">DrizzleGig/agent-beat source on GitHub</a>
      · <a href="../registry.html#DrizzleGig__agent-beat">this plugin in the registry</a></p>
   <p>DrizzleGig/agent-beat is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, decodes base64 in development tooling the package does not ship.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×11 in authored code, e.g. src/core/evidence.js:4, src/core/evidence.js:4</td></tr><tr><td>decodes base64 in development tooling the package does not ship</td><td><code>base64_decode_tooling</code></td><td>×1 in development tooling the package does not ship, e.g. scripts/verify-dsh-web-branch.js:506</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. src/panel/server.js:191, src/panel/server.js:444</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/hosts/dsh/index.js:632</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>sidebarRightTabs</span> <span>slots</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×12 in authored code, e.g. src/core/evidence.js:4, src/core/evidence.js:4</td></tr><tr><td>decodes base64 in development tooling the package does not ship</td><td><code>base64_decode_tooling</code></td><td>×2 in development tooling the package does not ship, e.g. scripts/verify-dsh-web-branch.js:569, scripts/verify-panel-ui.js:133</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. src/panel/server.js:194, src/panel/server.js:470</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>src/hosts/dsh/index.js:660</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>connection</span> <span>sidebarRightTabs</span> <span>skills</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>session/event</span> <span>tools/post-execute</span> <span>tools/pre-execute</span></p>
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>AGENT_BEAT_FORK_ROOT</span> <span>AGENT_BEAT_GUARD_ROOT</span> <span>AGENT_BEAT_GUARD_TARGET</span> <span>AGENT_BEAT_PATH_ROOT</span> <span>AGENT_BEAT_PATH_SUBDIR</span> <span>AGENT_BEAT_QUESTION_ROOT</span> <span>AGENT_BEAT_QUESTION_TIMEOUT_MS</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>SystemRoot</span> <span>AGENT_BEAT_FORK_ROOT</span> <span>AGENT_BEAT_GUARD_ROOT</span> <span>AGENT_BEAT_GUARD_TARGET</span> <span>AGENT_BEAT_PATH_ROOT</span> <span>AGENT_BEAT_PATH_SUBDIR</span> <span>AGENT_BEAT_QUESTION_ROOT</span> <span>AGENT_BEAT_QUESTION_TIMEOUT_MS</span> <span>AGENT_BEAT_STEP_TEST_ROOT</span> <span>AGENT_BEAT_STEP_STOP</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

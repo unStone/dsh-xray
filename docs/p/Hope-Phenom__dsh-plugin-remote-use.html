@@ -46,16 +46,16 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">把 DSH 里需要真实桌面的任务（GUI 自动化测试、只有看屏幕才能验证的结果）委托给局域网里已配对的工作节点执行，像调用子 Agent 一样驱动它 —— 自动化不再和操作者抢鼠标、键盘和焦点。任务以指令经 ACP over WebSocket 下发，由工作节点本地的 DSH 执行；提权一律进人工审批，沙箱无法被证明时拒绝启用，凭据不回传浏览器。 / Offload desktop-bound D</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Hope-Phenom/dsh-plugin-remote-use" rel="nofollow ugc">Hope-Phenom/dsh-plugin-remote-use source on GitHub</a>
      · <a href="../registry.html#Hope-Phenom__dsh-plugin-remote-use">this plugin in the registry</a></p>
   <p>Hope-Phenom/dsh-plugin-remote-use is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, starts a network server.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×26 in authored code, e.g. .research/check-doc-links.mjs:18, .research/check-doc-links.mjs:18</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. .research/probe-route-origin.mjs:50, .research/probe-route-origin.mjs:67</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>packages/dsh-plugin-remote-use/lib/index.js:887</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span> <span>subagents</span> <span>systemPrompt</span> <span>tools</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×26 in authored code, e.g. .research/check-doc-links.mjs:18, .research/check-doc-links.mjs:18</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. .research/probe-route-origin.mjs:50, .research/probe-route-origin.mjs:67</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>packages/dsh-plugin-remote-use/lib/index.js:993</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>locale</span> <span>slots</span> <span>subagents</span> <span>systemPrompt</span> <span>tools</span> <span>webServer</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/pre-step</span></p>
   
   <h2>Environment variables it reads</h2><p class="kv"><span>USERPROFILE</span> <span>DSH_HOME</span> <span>LOCALAPPDATA</span> <span>DSH_PERMISSION_MODE</span> <span>DSH_SANDBOX_RUNNER</span> <span>DSH_SANDBOX_SHIM_DEBUG</span> <span>DSH_SANDBOX_WORKSPACE</span> <span>ComSpec</span> <span>ProgramFiles</span> <span>MAXLEN</span></p>
   <h2>How to read this</h2>

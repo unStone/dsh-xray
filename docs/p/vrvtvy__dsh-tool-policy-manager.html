@@ -45,16 +45,16 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>vrvtvy/dsh-tool-policy-manager</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">Per-preset tool policy plugin for DeepSeek Harness: always-on, lazy-loaded on-demand (load_tools), off and global blacklist controls.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">让 DeepSeek Harness 按需给模型注入工具，能省点 token，每个工具有四个状态：常驻、按需懒加载、关闭、黑名单，按预设配置。对于某些流氓插件注入的工具（插件本身挺好用，但会注入一些无关工具，还没法通过插件设置页关闭的），可以直接拉进全局黑名单，让它在所有预设中都永世不得注入。</p>
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/vrvtvy/dsh-tool-policy-manager" rel="nofollow ugc">vrvtvy/dsh-tool-policy-manager source on GitHub</a>
      · <a href="../registry.html#vrvtvy__dsh-tool-policy-manager">this plugin in the registry</a></p>
   <p>vrvtvy/dsh-tool-policy-manager is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:994</code> Cannot establish the tools service binding</li><li><code>index.js:1264</code> Cannot establish the tools service binding</li><li><code>index.js:1282</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>locale</span> <span>slots</span> <span>tools</span></p>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:1162</code> Cannot establish the tools service binding</li><li><code>index.js:1447</code> Cannot establish the tools service binding</li><li><code>index.js:1465</code> Cannot establish the tools service binding</li><li><code>index.js:1499</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>locale</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>agent-preset/selected</span> <span>agent/created</span> <span>agent/disposed</span> <span>loader/volatile-update</span> <span>session/event</span> <span>tools/change</span></p>
   
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_INSTALL_DIR</span></p>

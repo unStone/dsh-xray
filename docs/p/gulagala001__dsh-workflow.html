@@ -45,19 +45,19 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>gulagala001/dsh-workflow</h1>
     <span class="lvl-pill">C3</span>
   </div>
-  <p class="lede">Resumable JavaScript workflows with native DSH subagents, jobs, token budgets and worktree isolation.</p>
+  <p class="lede">DSH 的 JavaScript 工作流：调度原生子智能体和后台任务，支持续跑、Token 目标和隔离工作区。 JavaScript workflows for DeepSeek Harness with native subagents and jobs, resumable runs, token targets and worktree isolation.</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/gulagala001/dsh-workflow" rel="nofollow ugc">gulagala001/dsh-workflow source on GitHub</a>
      · <a href="../registry.html#gulagala001__dsh-workflow">this plugin in the registry</a></p>
   <p>gulagala001/dsh-workflow is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, reads credential-class env vars.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×12 in authored code, e.g. scripts/check-docs.mjs:1, scripts/check-docs.mjs:1</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GITHUB_TOKEN</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×20 in authored code, e.g. scripts/check-docs.mjs:6, scripts/check-docs.mjs:6</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GITHUB_TOKEN</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>vendor/dsh/tool-workflow/src/index.ts:385</code> tools.register</li><li><code>vendor/dsh/tool-workflow/src/index.ts:385</code> tool factory</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>dshWorkflow</span> <span>fs</span> <span>loader</span> <span>ptcRuntime</span> <span>sandboxPolicy</span> <span>sessions</span> <span>subagents</span> <span>systemPrompt</span> <span>tools</span> <span>workflowEngine</span> <span>workingDirectory</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/pre-step</span> <span>session/event</span> <span>subagent/provider-added</span> <span>subagent/provider-removed</span> <span>workflow/agent-end</span> <span>workflow/agent-start</span> <span>workflow/log</span> <span>workflow/phase</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/pre-step</span> <span>session/disposed</span> <span>session/event</span> <span>session/flush</span> <span>subagent/provider-added</span> <span>subagent/provider-removed</span> <span>workflow/agent-end</span> <span>workflow/agent-start</span> <span>workflow/log</span> <span>workflow/phase</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>api.github.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>GITHUB_TOKEN</span> <span>DSH_HOME</span> <span>OMD_HOST_SDK_SOURCE</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>GITHUB_TOKEN</span> <span>DSH_HOME</span> <span>OPENCU_SOURCE_ROOT</span> <span>OMD_HOST_SDK_SOURCE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

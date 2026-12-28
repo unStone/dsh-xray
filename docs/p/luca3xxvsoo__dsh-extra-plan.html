@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>luca3xxvsoo/dsh-extra-plan — capability card (C3) · dsh-xray</title>
-<meta name="description" content="luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, gates tool execution.">
+<meta name="description" content="luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/luca3xxvsoo__dsh-extra-plan.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="luca3xxvsoo/dsh-extra-plan — dsh plugin capability card">
-<meta property="og:description" content="luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, gates tool execution.">
+<meta property="og:description" content="luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/luca3xxvsoo__dsh-extra-plan.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-extra-plan", "identifier": "luca3xxvsoo/dsh-extra-plan", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, gates tool execution.", "codeRepository": "https://github.com/luca3xxvsoo/dsh-extra-plan", "url": "https://unstone.github.io/dsh-xray/p/luca3xxvsoo__dsh-extra-plan.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-extra-plan", "identifier": "luca3xxvsoo/dsh-extra-plan", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/luca3xxvsoo/dsh-extra-plan", "url": "https://unstone.github.io/dsh-xray/p/luca3xxvsoo__dsh-extra-plan.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -49,15 +49,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p class="lede">★ 1+ ·
      <a href="https://github.com/luca3xxvsoo/dsh-extra-plan" rel="nofollow ugc">luca3xxvsoo/dsh-extra-plan source on GitHub</a>
      · <a href="../registry.html#luca3xxvsoo__dsh-extra-plan">this plugin in the registry</a></p>
-  <p>luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, runs code at install time, can rewrite the system prompt, gates tool execution.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>runs code at install time</td><td><code>install_script</code></td><td>postinstall: node scripts/heal.mjs --install</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, system-prompt/assemble, tools/pre-execute</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×17 in authored code, e.g. pe-test/tools/step-00-全流程回归.mjs:3405, pe-test/tools/step-00-全流程回归.mjs:3405</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. pe-test/tools/step-00-全流程回归.mjs:3406, pe-test/tools/step-04-路由与写闸门.mjs:2497</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×4 in authored code, e.g. pe-test/tools/step-01-qqbot-单命令安装.mjs:546, pe-test/tools/step-01-qqbot-单命令安装.mjs:586</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>pe-test/tools/step-04-context-gate宿主回归.mjs:669</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-extra-plan/lib/runtime-lifecycle.js:25</code> Cannot establish the tools service binding</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>locale</span> <span>slots</span> <span>systemPrompt</span></p>
-  <h2>Hooks it attaches</h2><p class="kv"><span>agent/created</span> <span>agent/disposed</span> <span>agent/error</span> <span>agent/inbox/claimed</span> <span>agent/pre-step</span> <span>agent/request</span> <span>agent/request-error</span> <span>system-prompt/assemble</span> <span>tools/post-execute</span> <span>tools/pre-execute</span></p>
+  <p>luca3xxvsoo/dsh-extra-plan is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, uses eval / new Function.</p>
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_INSTALL_ROOT</span> <span>DSH_HOME</span> <span>DSH_EXTRA_PLAN_CONFIG_PATH</span> <span>TEMP</span> <span>TMP</span> <span>APPDATA</span> <span>DSH_PROFILE</span> <span>DSH_HOST_DEPS_QUIET</span> <span>USERPROFILE</span> <span>CONTEXT_GATE_BASELINE_HEAD</span></p>
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×20 in authored code, e.g. pe-test/tools/step-00-全流程回归.mjs:2217, pe-test/tools/step-00-全流程回归.mjs:2217</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×7 in authored code, e.g. pe-test/tools/step-00-全流程回归.mjs:3250, pe-test/tools/step-00-全流程回归.mjs:7092</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×5 in authored code, e.g. pe-test/tools/step-00-全流程回归.mjs:3574, pe-test/tools/step-00-全流程回归.mjs:3575</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>pe-test/tools/step-04-context-gate宿主回归.mjs:898</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>configForms</span> <span>locale</span> <span>slots</span> <span>svc</span> <span>systemPrompt</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>hook</span></p>
+  
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_INSTALL_ROOT</span> <span>DSH_HOME</span> <span>DSH_EXTRA_PLAN_CONFIG_PATH</span> <span>TEMP</span> <span>TMP</span> <span>DSH_HOST_DEPS_QUIET</span> <span>MODE</span> <span>DSH_SAMPLE</span> <span>DSH_PROFILE</span> <span>USERPROFILE</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

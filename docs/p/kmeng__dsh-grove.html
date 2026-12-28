@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">Grove（知林）连接 DeepSeek Harness 与 Obsidian。与 AI 自由探索，按需做有据可查的研究，积累可回看、可修正的知识。判断、保存和分享由你决定。 Explore with AI, revisit and revise your knowledge, and make your own judgments.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/kmeng/dsh-grove" rel="nofollow ugc">kmeng/dsh-grove source on GitHub</a>
      · <a href="../registry.html#kmeng__dsh-grove">this plugin in the registry</a></p>
   <p>kmeng/dsh-grove is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, decodes base64 payloads, reads credential-class env vars.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×2 in authored code, e.g. client.js:1459, src/server.js:443</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GROVE_MODEL_KEY, GROVE_RESEARCH_MODEL_KEY, GROVE_TAVILY_KEY</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>6 static tool registration point(s).</p><ul><li><code>src/plugin.js:68</code> tools.register</li><li><code>src/plugin.js:68</code> tool factory</li><li><code>src/plugin.js:76</code> tools.register</li><li><code>src/plugin.js:76</code> tool factory</li><li><code>src/plugin.js:92</code> tools.register</li><li><code>src/plugin.js:92</code> tool factory</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×3 in authored code, e.g. src/server.js:255, src/server.js:521</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>GROVE_IMAGE_MODEL_KEY, GROVE_MODEL_KEY, GROVE_REPORT_MODEL_KEY, GROVE_RESEARCH_MODEL_KEY, GROVE_TAVILY_KEY, GROVE_WORK_MODEL_KEY</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>6 static tool registration point(s).</p><ul><li><code>src/plugin.js:79</code> tools.register</li><li><code>src/plugin.js:79</code> tool factory</li><li><code>src/plugin.js:87</code> tools.register</li><li><code>src/plugin.js:87</code> tool factory</li><li><code>src/plugin.js:103</code> tools.register</li><li><code>src/plugin.js:103</code> tool factory</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>locale</span> <span>remote</span> <span>slots</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>api.tavily.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>GROVE_VAULT</span> <span>GROVE_MODEL_KEY</span> <span>GROVE_TAVILY_KEY</span> <span>GROVE_RESEARCH_MODEL_KEY</span> <span>GROVE_READABLE_IDS</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>GROVE_VAULT</span> <span>GROVE_MODEL_KEY</span> <span>GROVE_RESEARCH_MODEL_KEY</span> <span>GROVE_TAVILY_KEY</span> <span>GROVE_WORK_MODEL_KEY</span> <span>GROVE_REPORT_MODEL_KEY</span> <span>GROVE_READABLE_IDS</span> <span>GROVE_IMAGE_MODEL_KEY</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

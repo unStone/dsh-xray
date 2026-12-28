@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cheso-ai-platform/dsh-cheso-translate — capability card (C2) · dsh-xray</title>
-<meta name="description" content="cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.">
+<meta name="description" content="cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/cheso-ai-platform__dsh-cheso-translate.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="cheso-ai-platform/dsh-cheso-translate — dsh plugin capability card">
-<meta property="og:description" content="cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.">
+<meta property="og:description" content="cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/cheso-ai-platform__dsh-cheso-translate.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-cheso-translate", "identifier": "cheso-ai-platform/dsh-cheso-translate", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.", "codeRepository": "https://github.com/cheso-ai-platform/dsh-cheso-translate", "url": "https://unstone.github.io/dsh-xray/p/cheso-ai-platform__dsh-cheso-translate.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-cheso-translate", "identifier": "cheso-ai-platform/dsh-cheso-translate", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt.", "codeRepository": "https://github.com/cheso-ai-platform/dsh-cheso-translate", "url": "https://unstone.github.io/dsh-xray/p/cheso-ai-platform__dsh-cheso-translate.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,15 +46,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">Cheso File Translator supports research papers, PDFs, images, HTML, Markdown, and other formats. Preview the original and translation side by side.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/cheso-ai-platform/dsh-cheso-translate" rel="nofollow ugc">cheso-ai-platform/dsh-cheso-translate source on GitHub</a>
      · <a href="../registry.html#cheso-ai-platform__dsh-cheso-translate">this plugin in the registry</a></p>
-  <p>cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>cheso-ai-platform/dsh-cheso-translate is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, can rewrite the system prompt.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>8 static tool registration point(s).</p><ul><li><code>src/index.ts:348</code> tools.register</li><li><code>src/index.ts:348</code> tool factory</li><li><code>src/index.ts:418</code> tools.register</li><li><code>src/index.ts:418</code> tool factory</li><li><code>src/index.ts:432</code> tools.register</li><li><code>src/index.ts:432</code> tool factory</li><li><code>src/index.ts:440</code> tools.register</li><li><code>src/index.ts:440</code> tool factory</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>credentials</span> <span>locale</span> <span>sessions</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>tools</span> <span>uiConversation</span> <span>workingDirectory</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>credentials</span> <span>locale</span> <span>sessions</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>uiConversation</span> <span>webServer</span> <span>workingDirectory</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>www.deepseek.com</span> <span>cheso.ai</span> <span>cheso.qq.com</span> <span>arxiv.org</span></p>
   

@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">设计工坊：把 dsh-ppt 与 dsh-guizang-design 融合成一个轻量 DSH 插件——可编辑 PPTX/网页放映、网页 PPT、图文卡片、网页排版、去 AI 味、个人语气档案与作品库；工具合并为 design 与 design_library，带轻量页面。</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Lewis973/better-design" rel="nofollow ugc">Lewis973/better-design source on GitHub</a>
      · <a href="../registry.html#Lewis973__better-design">this plugin in the registry</a></p>
   <p>Lewis973/better-design is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, uses eval / new Function, decodes base64 payloads.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. skills/guizang-page-skill/scripts/render.mjs:18, skills/guizang-page-skill/scripts/render.mjs:18</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×1 in authored code, e.g. skills/guizang-ppt-skill/scripts/validate-swiss-deck.mjs:150</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×6 in authored code, e.g. skills/dsh-ppt/scripts/deck-advanced.mjs:112, skills/dsh-ppt/scripts/deck-advanced.mjs:205</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>lib/index.js:132</code> tools.register</li><li><code>lib/index.js:133</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>uiWorkspace</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>schemas.openxmlformats.org</span> <span>purl.org</span> <span>fonts.googleapis.com</span> <span>doi.org</span> <span>canvas.example.design</span> <span>app.dsh-ppt.studio</span> <span>studio.example.dev</span> <span>schemas.microsoft.com</span> <span>images.unsplash.com</span> <span>fonts.gstatic.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>GUIZANG_FONT_CACHE</span> <span>GUIZANG_FONT_CSS_HOST</span> <span>GUIZANG_USER_FONTS</span> <span>PLAYWRIGHT_BROWSERS_PATH</span> <span>NODE_PATH</span> <span>CHROME_PATH</span></p>
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. skills/guizang-page-skill/scripts/render.mjs:18, skills/guizang-page-skill/scripts/render.mjs:18</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×2 in authored code, e.g. skills/guizang-ppt-skill/scripts/validate-presenter-mode.mjs:56, skills/guizang-ppt-skill/scripts/validate-swiss-deck.mjs:150</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×6 in authored code, e.g. skills/dsh-ppt/scripts/deck-advanced.mjs:112, skills/dsh-ppt/scripts/deck-advanced.mjs:205</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>lib/index.js:134</code> tools.register</li><li><code>lib/index.js:135</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span> <span>uiWorkspace</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>tools/post-execute</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>schemas.openxmlformats.org</span> <span>purl.org</span> <span>doi.org</span> <span>fonts.googleapis.com</span> <span>canvas.example.design</span> <span>app.dsh-ppt.studio</span> <span>studio.example.dev</span> <span>schemas.microsoft.com</span> <span>images.unsplash.com</span> <span>fonts.gstatic.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span> <span>NODE_PATH</span> <span>CHROME_PATH</span> <span>DSH_PROFILE_DIR</span> <span>LOCALAPPDATA</span> <span>PLAYWRIGHT_BROWSERS_PATH</span> <span>GUIZANG_FONT_CACHE</span> <span>GUIZANG_FONT_CSS_HOST</span> <span>GUIZANG_USER_FONTS</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

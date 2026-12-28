@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">DeepSeek Harness 插件包：Anima 风格 LoRA 数据集全流程引擎，覆盖抓图下载 → 去重筛选 → 文字检测修补 → 重排编号 → 打标洗标 → 训练配置。自带 anima_status/anima_stage/anima_job/anima_doctor 四个工具、Agent 预设与图形设置页，另有一套可脱离 DSH 独立运行的 15 阶段 Python CLI。</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Nana7mi0721/anima-style-lora-workflow-bundle" rel="nofollow ugc">Nana7mi0721/anima-style-lora-workflow-bundle source on GitHub</a>
      · <a href="../registry.html#Nana7mi0721__anima-style-lora-workflow-bundle">this plugin in the registry</a></p>
   <p>Nana7mi0721/anima-style-lora-workflow-bundle is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, command execution in build output only.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×6 in build output only, e.g. lib/run.js:9, lib/run.js:423</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>5 static tool registration point(s).</p><ul><li><code>lib/tools.js:335</code> tools.register</li><li><code>lib/tools.js:340</code> tool factory</li><li><code>lib/tools.js:443</code> tool factory</li><li><code>lib/tools.js:593</code> tool factory</li><li><code>lib/tools.js:637</code> tool factory</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×9 in build output only, e.g. lib/jobs.js:14, lib/jobs.js:128</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>lib/tools.js:28</code> tool factory</li><li><code>lib/tools.js:391</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>tools</span> <span>webServer</span></p>
   
   
-  <h2>Environment variables it reads</h2><p class="kv"><span>PYTHONPATH</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>PYTHONPATH</span> <span>ANIMASL_HOME</span> <span>DSH_HOME</span> <span>ANIMASL_SKILLS_DIR</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

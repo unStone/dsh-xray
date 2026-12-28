@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>brickhu/dsh-plugins — capability card (C3) · dsh-xray</title>
-<meta name="description" content="brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta name="description" content="brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, base64 decoding in build output only.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/brickhu__dsh-plugins.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="brickhu/dsh-plugins — dsh plugin capability card">
-<meta property="og:description" content="brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.">
+<meta property="og:description" content="brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, base64 decoding in build output only.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/brickhu__dsh-plugins.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugins", "identifier": "brickhu/dsh-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.", "codeRepository": "https://github.com/brickhu/dsh-plugins", "url": "https://unstone.github.io/dsh-xray/p/brickhu__dsh-plugins.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugins", "identifier": "brickhu/dsh-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, base64 decoding in build output only.", "codeRepository": "https://github.com/brickhu/dsh-plugins", "url": "https://unstone.github.io/dsh-xray/p/brickhu__dsh-plugins.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">DeepSeek Harness plugins — Reference Links panel (dsh-links-panel): every URL of a conversation in the right sidebar.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/brickhu/dsh-plugins" rel="nofollow ugc">brickhu/dsh-plugins source on GitHub</a>
      · <a href="../registry.html#brickhu__dsh-plugins">this plugin in the registry</a></p>
-  <p>brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×5 in authored code, e.g. references/scripts/update-from-npm.mjs:23, references/scripts/update-from-npm.mjs:23</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>sessions</span> <span>sidebarRightTabs</span> <span>slots</span> <span>web</span> <span>webServer</span></p>
+  <p>brickhu/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, base64 decoding in build output only.</p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>www.npmjs.com</span> <span>icons.duckduckgo.com</span> <span>registry.npmmirror.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>HTTPS_PROXY</span> <span>https_proxy</span> <span>ALL_PROXY</span> <span>all_proxy</span> <span>DSH_LINKS_PROXY</span> <span>HTTP_PROXY</span> <span>http_proxy</span></p>
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×10 in authored code, e.g. icon-studio/scripts/install.mjs:23, icon-studio/scripts/install.mjs:23</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×1 in build output only, e.g. dictation/lib/index.js:1249</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DEEPSEEK_API_KEY</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>4 static tool registration point(s).</p><ul><li><code>icon-studio/lib/index.js:994</code> tools.register</li><li><code>icon-studio/lib/index.js:995</code> tools.register</li><li><code>icon-studio/lib/index.js:996</code> tools.register</li><li><code>icon-studio/lib/index.js:997</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>fs</span> <span>layout</span> <span>locale</span> <span>pluginNavigation</span> <span>sessions</span> <span>shortcuts</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>web</span> <span>webServer</span></p>
+  
+  <h2>Outbound domains</h2><p class="kv"><span>registry.npmmirror.com</span> <span>tatoeba.org</span> <span>creativecommons.org</span> <span>www.nasa.gov</span> <span>www.noaa.gov</span> <span>www.nist.gov</span> <span>www.who.int</span> <span>ourworldindata.org</span> <span>journals.plos.org</span> <span>www.frontiersin.org</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>HTTPS_PROXY</span> <span>https_proxy</span> <span>ALL_PROXY</span> <span>all_proxy</span> <span>DSH_EDGE_TTS_BIN</span> <span>DSH_DICTATION_CORPUS</span> <span>DSH_DICTATION_SEED</span> <span>DSH_DICTATION_SAY</span> <span>DSH_DICTATION_STORAGE</span> <span>WORDS_PER_TOPIC</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

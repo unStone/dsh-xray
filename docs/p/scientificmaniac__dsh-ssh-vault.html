@@ -50,14 +50,14 @@ main h2 { font-size:16px; margin:26px 0 6px; }
      <a href="https://github.com/scientificmaniac/dsh-ssh-vault" rel="nofollow ugc">scientificmaniac/dsh-ssh-vault source on GitHub</a>
      · <a href="../registry.html#scientificmaniac__dsh-ssh-vault">this plugin in the registry</a></p>
   <p>scientificmaniac/dsh-ssh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, command execution in build output only, base64 decoding in build output only, network server in build output only.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×7 in build output only, e.g. lib/ssh.js:12, lib/ssh.js:539</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×6 in build output only, e.g. lib/vault-api.js:265, lib/vault.js:203</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×1 in build output only, e.g. lib/tunnel.js:505</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_SSH_ASKPASS_SECRET</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>5 static tool registration point(s).</p><ul><li><code>index.js:558</code> tools.register</li><li><code>index.js:752</code> tools.register</li><li><code>index.js:971</code> tools.register</li><li><code>index.js:1108</code> tools.register</li><li><code>index.js:1209</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>tools</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>command execution in build output only</td><td><code>exec_bundled</code></td><td>×12 in build output only, e.g. lib/jump.js:2, lib/jump.js:16</td></tr><tr><td>base64 decoding in build output only</td><td><code>base64_decode_bundled</code></td><td>×14 in build output only, e.g. lib/identity.js:28, lib/migration.js:86</td></tr><tr><td>network server in build output only</td><td><code>net_server_bundled</code></td><td>×1 in build output only, e.g. lib/tunnel.js:525</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>DSH_SSH_ASKPASS_SECRET</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>7 static tool registration point(s).</p><ul><li><code>index.js:817</code> tools.register</li><li><code>index.js:1260</code> tools.register</li><li><code>index.js:1355</code> tools.register</li><li><code>index.js:1537</code> tools.register</li><li><code>index.js:1936</code> tools.register</li><li><code>index.js:2297</code> tools.register</li><li><code>index.js:2522</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>sessions</span> <span>settings</span> <span>slots</span> <span>tools</span> <span>uiConversation</span> <span>webServer</span></p>
   
-  
-  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_SSH_ASKPASS_SECRET</span> <span>USERDOMAIN</span> <span>USERNAME</span> <span>DSH_HOME</span> <span>SystemRoot</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>www.npmjs.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>DSH_VM_CONTROL_DIR</span> <span>SystemRoot</span> <span>DSH_SSH_ROUTE</span> <span>USERDOMAIN</span> <span>USERNAME</span> <span>DSH_SSH_ASKPASS_SECRET</span> <span>DSH_HOME</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

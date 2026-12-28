@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CelineHuangdz/dsh-wait-buddy — capability card (C2) · dsh-xray</title>
-<meta name="description" content="CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.">
+<meta name="description" content="CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, uses eval in development tooling the package does not ship.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/CelineHuangdz__dsh-wait-buddy.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CelineHuangdz/dsh-wait-buddy — dsh plugin capability card">
-<meta property="og:description" content="CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.">
+<meta property="og:description" content="CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, uses eval in development tooling the package does not ship.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/CelineHuangdz__dsh-wait-buddy.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wait-buddy", "identifier": "CelineHuangdz/dsh-wait-buddy", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.", "codeRepository": "https://github.com/CelineHuangdz/dsh-wait-buddy", "url": "https://unstone.github.io/dsh-xray/p/CelineHuangdz__dsh-wait-buddy.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wait-buddy", "identifier": "CelineHuangdz/dsh-wait-buddy", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, uses eval in development tooling the package does not ship.", "codeRepository": "https://github.com/CelineHuangdz/dsh-wait-buddy", "url": "https://unstone.github.io/dsh-xray/p/CelineHuangdz__dsh-wait-buddy.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,15 +46,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C2</span>
   </div>
   <p class="lede">A DSH session view for monitoring long-running Agent tasks, with approval/failure alerts and lightweight games.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/CelineHuangdz/dsh-wait-buddy" rel="nofollow ugc">CelineHuangdz/dsh-wait-buddy source on GitHub</a>
      · <a href="../registry.html#CelineHuangdz__dsh-wait-buddy">this plugin in the registry</a></p>
-  <p>CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>CelineHuangdz/dsh-wait-buddy is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship, uses eval in development tooling the package does not ship.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>sessionProjections</span> <span>sessions</span> <span>slots</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×3 in development tooling the package does not ship, e.g. tools/check-version.mjs:12, tools/check-version.mjs:12</td></tr><tr><td>uses eval in development tooling the package does not ship</td><td><code>eval_tooling</code></td><td>×3 in development tooling the package does not ship, e.g. tools/safari-live.mjs:51, tools/sprite-sheet.mjs:30</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/client/00-prologue.mjs:46</code> Cannot parse source: Unexpected token (46:0)</li><li><code>src/client/10-registration.mjs:278</code> Cannot parse source: Unexpected token (278:2)</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>sessionProjections</span> <span>sessions</span> <span>slots</span> <span>uiSession</span></p>
   
   
   
