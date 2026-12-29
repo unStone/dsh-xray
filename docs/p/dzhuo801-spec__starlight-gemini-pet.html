@@ -52,12 +52,12 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   <p>dzhuo801-spec/starlight-gemini-pet is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, reads credential-class env vars.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. bin/pet-mcp-server.mjs:17, bin/pet-mcp-server.mjs:266</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ANTIGRAVITY_CSRF_TOKEN</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>dsh/index.mjs:610</code> tools.register</li><li><code>dsh/index.mjs:649</code> tools.register</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×10 in authored code, e.g. bin/auto-restore-pet.mjs:10, bin/auto-restore-pet.mjs:50</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ANTIGRAVITY_CSRF_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>2 static tool registration point(s).</p><ul><li><code>dsh/index.mjs:443</code> tools.register</li><li><code>dsh/index.mjs:482</code> tools.register</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>agents</span> <span>commands</span> <span>skills</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
   <h2>Hooks it attaches</h2><p class="kv"><span>session/event</span></p>
   <h2>Outbound domains</h2><p class="kv"><span>api.deepseek.com</span> <span>generativelanguage.googleapis.com</span> <span>api.openai.com</span> <span>api.siliconflow.cn</span> <span>api.moonshot.cn</span> <span>dashscope.aliyuncs.com</span> <span>open.bigmodel.cn</span> <span>openrouter.ai</span> <span>api.groq.com</span> <span>api.x.ai</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>ANTIGRAVITY_LS_ADDRESS</span> <span>ANTIGRAVITY_CSRF_TOKEN</span> <span>GEMINI_PET_APP_HTML</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>ANTIGRAVITY_LS_ADDRESS</span> <span>ANTIGRAVITY_CSRF_TOKEN</span> <span>GEMINI_PET_NO_AUTOLAUNCH</span> <span>GEMINI_PET_APP_HTML</span> <span>GEMINI_PET_DATA_DIR</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

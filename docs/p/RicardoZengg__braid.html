@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">Unified cross-harness coding agent orchestrator, Claude-style Workbench UI, MCP server &amp; native plugins (Antigravity, Codex, Claude Code, DSH, Grok)</p>
-  <p class="lede">★ 1+ ·
+  <p class="lede">★ 5+ ·
      <a href="https://github.com/RicardoZengg/braid" rel="nofollow ugc">RicardoZengg/braid source on GitHub</a>
      · <a href="../registry.html#RicardoZengg__braid">this plugin in the registry</a></p>
   <p>RicardoZengg/braid is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, starts a network server, reads credential-class env vars.</p>
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×63 in authored code, e.g. src/contract-check.mjs:1, src/contract-check.mjs:1</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. src/sidecar/server.mjs:37, src/sidecar/server.mjs:75</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ANTIGRAVITY_CSRF_TOKEN, ANTIGRAVITY_SIDECAR_UI_TOKEN, BRAID_UI_STRICT_READ_AUTH</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>dsh/index.mjs:125</code> tools.register</li></ul>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./dsh/cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×65 in authored code, e.g. src/contract-check.mjs:1, src/contract-check.mjs:1</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×2 in authored code, e.g. src/sidecar/server.mjs:37, src/sidecar/server.mjs:75</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>ANTIGRAVITY_CSRF_TOKEN, ANTIGRAVITY_SIDECAR_UI_TOKEN, BRAID_UI_STRICT_READ_AUTH</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>dsh/index.mjs:126</code> tools.register</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>connection</span> <span>sidebarRight</span> <span>sidebarRightTabs</span> <span>skills</span> <span>slots</span> <span>tools</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>antigravity.google</span> <span>x.ai</span> <span>agent-plugins.org</span> <span>api.github.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>CODEX_HOME</span> <span>DSH_HOME</span> <span>ANTIGRAVITY_CONVERSATION_ID</span> <span>BRAID_CALLER_HOST</span> <span>NODE_TEST_CONTEXT</span> <span>BRAID_HOME</span> <span>BRAID_CONFIG_DIR</span> <span>BRAID_CONFIG</span> <span>BRAID_BIN</span> <span>BRAID_NO_UPDATE_CHECK</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>CODEX_HOME</span> <span>DSH_HOME</span> <span>BRAID_CALLER_HOST</span> <span>NODE_TEST_CONTEXT</span> <span>BRAID_HOME</span> <span>BRAID_CONFIG_DIR</span> <span>BRAID_CONFIG</span> <span>BRAID_BIN</span> <span>BRAID_TOOL_STALL_WARN_MS</span> <span>BRAID_NO_UPDATE_CHECK</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

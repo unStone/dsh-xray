@@ -46,18 +46,18 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">中国移动云盘「灵犀」AI 的 DeepSeek Harness 模型提供商插件：手机号登录、流式对话、五档思考、工具调用、图片与文档。</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/fufu10103/dsh-mcloud-lingxi" rel="nofollow ugc">fufu10103/dsh-mcloud-lingxi source on GitHub</a>
      · <a href="../registry.html#fufu10103__dsh-mcloud-lingxi">this plugin in the registry</a></p>
   <p>fufu10103/dsh-mcloud-lingxi is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×3 in authored code, e.g. src/login.js:43, src/login.js:489</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. src/credential.js:9</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>0 static tool registration point(s).</p>
-  <h2>Services it injects</h2><p class="kv"><span>llm</span> <span>locale</span> <span>remote</span> <span>slots</span></p>
+  <h2>Tool registrations</h2><p>0 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>index.js:395</code> Cannot establish the tools service binding</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>commands</span> <span>connection</span> <span>llm</span> <span>locale</span> <span>remote</span> <span>slots</span> <span>tools</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>ai.yun.139.com</span> <span>yun.139.com</span> <span>user-njs.yun.139.com</span> <span>ypqy.mcloud.139.com</span> <span>personal-kd-njs.yun.139.com</span></p>
-  <h2>Environment variables it reads</h2><p class="kv"><span>MCLOUD_DISABLE_CDP</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>MCLOUD_DISABLE_CDP</span> <span>DSH_HOME</span></p>
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
   can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is

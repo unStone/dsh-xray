@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zevin-Labs/task-workbench — capability card (C2) · dsh-xray</title>
-<meta name="description" content="Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.">
+<meta name="description" content="Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Zevin-Labs__task-workbench.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Zevin-Labs/task-workbench — dsh plugin capability card">
-<meta property="og:description" content="Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.">
+<meta property="og:description" content="Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Zevin-Labs__task-workbench.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "task-workbench", "identifier": "Zevin-Labs/task-workbench", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.", "codeRepository": "https://github.com/Zevin-Labs/task-workbench", "url": "https://unstone.github.io/dsh-xray/p/Zevin-Labs__task-workbench.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "task-workbench", "identifier": "Zevin-Labs/task-workbench", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship.", "codeRepository": "https://github.com/Zevin-Labs/task-workbench", "url": "https://unstone.github.io/dsh-xray/p/Zevin-Labs__task-workbench.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -45,16 +45,16 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>Zevin-Labs/task-workbench</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">Local-first task workbench for DeepSeek Harness: today/week/all-task views, idea pool, and daily/weekly/monthly reviews. Humans and agents share one write path.</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">DeepSeek Harness 本机任务工作台：任务、想法池与日/周/月复盘。数据只留在本地 SQLite，AI 帮整理，人来确认。</p>
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/Zevin-Labs/task-workbench" rel="nofollow ugc">Zevin-Labs/task-workbench source on GitHub</a>
      · <a href="../registry.html#Zevin-Labs__task-workbench">this plugin in the registry</a></p>
-  <p>Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>Zevin-Labs/task-workbench is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. It patches the dsh runtime, executes commands in development tooling the package does not ship.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>lib/index.js:49</code> tools.register</li><li><code>lib/index.js:50</code> tools.register</li><li><code>lib/index.js:51</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>slots</span> <span>tools</span> <span>webServer</span></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×5 in development tooling the package does not ship, e.g. scripts/npm-publish-web.mjs:20, scripts/npm-publish-web.mjs:20</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>3 static tool registration point(s).</p><ul><li><code>lib/index.js:51</code> tools.register</li><li><code>lib/index.js:52</code> tools.register</li><li><code>lib/index.js:53</code> tools.register</li></ul>
+  <h2>Services it injects</h2><p class="kv"><span>skills</span> <span>slots</span> <span>tools</span> <span>webServer</span></p>
   
   
   <h2>Environment variables it reads</h2><p class="kv"><span>DSH_HOME</span></p>

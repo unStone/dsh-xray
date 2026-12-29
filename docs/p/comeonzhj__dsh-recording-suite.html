@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>comeonzhj/dsh-recording-suite — capability card (C3) · dsh-xray</title>
-<meta name="description" content="comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta name="description" content="comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/comeonzhj__dsh-recording-suite.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="comeonzhj/dsh-recording-suite — dsh plugin capability card">
-<meta property="og:description" content="comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:description" content="comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/comeonzhj__dsh-recording-suite.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
 .kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
 .lede { color:var(--muted); margin:8px 0 4px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-recording-suite", "identifier": "comeonzhj/dsh-recording-suite", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/comeonzhj/dsh-recording-suite", "url": "https://unstone.github.io/dsh-xray/p/comeonzhj__dsh-recording-suite.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-recording-suite", "identifier": "comeonzhj/dsh-recording-suite", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, decodes base64 payloads.", "codeRepository": "https://github.com/comeonzhj/dsh-recording-suite", "url": "https://unstone.github.io/dsh-xray/p/comeonzhj__dsh-recording-suite.html"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -46,15 +46,15 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <span class="lvl-pill">C3</span>
   </div>
   <p class="lede">Recordings from soundcore Work (D3200) and Apple Watch, transcribed and usable as DeepSeek Harness context</p>
-  <p class="lede">★ 0 ·
+  <p class="lede">★ 1+ ·
      <a href="https://github.com/comeonzhj/dsh-recording-suite" rel="nofollow ugc">comeonzhj/dsh-recording-suite source on GitHub</a>
      · <a href="../registry.html#comeonzhj__dsh-recording-suite">this plugin in the registry</a></p>
-  <p>comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, executes system commands, decodes base64 payloads, starts a network server.</p>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  <p>comeonzhj/dsh-recording-suite is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, can rewrite the system prompt, executes system commands, decodes base64 payloads.</p>
+  
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
-  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. plugin/host/asr.mjs:13, plugin/host/asr.mjs:35</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. plugin/host/store.mjs:701</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. plugin/host/watch.mjs:241</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>OPENAI_API_KEY</td></tr></tbody></table>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>can rewrite the system prompt</td><td><code>prompt_surface</code></td><td>systemPrompt, webServer</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×4 in authored code, e.g. plugin/host/asr.mjs:13, plugin/host/asr.mjs:35</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×1 in authored code, e.g. plugin/host/store.mjs:701</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×1 in authored code, e.g. plugin/host/watch.mjs:241</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>OPENAI_API_KEY</td></tr></tbody></table>
   <h2>Tool registrations</h2><p>1 static tool registration point(s).</p><ul><li><code>plugin/host/tools.mjs:205</code> tools.register</li></ul>
-  <h2>Services it injects</h2><p class="kv"><span>locale</span> <span>slots</span></p>
+  <h2>Services it injects</h2><p class="kv"><span>fileReferences</span> <span>locale</span> <span>slots</span> <span>systemPrompt</span> <span>tools</span> <span>webServer</span> <span>workingDirectory</span></p>
   
   <h2>Outbound domains</h2><p class="kv"><span>api.openai.com</span></p>
   <h2>Environment variables it reads</h2><p class="kv"><span>OPENAI_API_KEY</span></p>

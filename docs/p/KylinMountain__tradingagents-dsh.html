@@ -45,7 +45,7 @@ main h2 { font-size:16px; margin:26px 0 6px; }
     <h1>KylinMountain/tradingagents-dsh</h1>
     <span class="lvl-pill">C2</span>
   </div>
-  <p class="lede">A 股多智能体投研插件（TradingAgents for DeepSeek Harness）：分析师团队研究一只股票，给出引用证据的报告</p>
+  <p class="lede">TradingAgents-AShare 的 DeepSeek Harness 插件版 tradingagents-dsh，A 股多智能体投研，更多功能，开箱即用。重写底层多智能体架构，充分利用 DeepSeek Harness 的原生能力；新增每天的早报和晚报、板块热力图、大盘行情、盘中异动和个股行情。这些数据智能体也都会用上：研究个股时参考大盘、板块和新闻，对话里可以直接问。界面参考 Open</p>
   <p class="lede">★ 1+ ·
      <a href="https://github.com/KylinMountain/tradingagents-dsh" rel="nofollow ugc">KylinMountain/tradingagents-dsh source on GitHub</a>
      · <a href="../registry.html#KylinMountain__tradingagents-dsh">this plugin in the registry</a></p>
@@ -53,10 +53,10 @@ main h2 { font-size:16px; margin:26px 0 6px; }
   
   <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
   <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./bundle/lib/cordis.patch.yml</td></tr><tr><td>executes commands in development tooling the package does not ship</td><td><code>exec_tooling</code></td><td>×4 in development tooling the package does not ship, e.g. tools/build.mjs:2, tools/build.mjs:2</td></tr></tbody></table>
-  <h2>Tool registrations</h2><p>3 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/host/conversation.mjs:398</code> tools.register</li><li><code>src/host/research-host.mjs:2005</code> tools.register</li><li><code>src/host/research-host.mjs:2015</code> tools.register</li><li><code>src/host/conversation.mjs:368</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/conversation.mjs:530</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/conversation.mjs:553</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/research-host.mjs:1272</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/research-host.mjs:1317</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/research-host.mjs:1368</code> Context or tools service passed to an unresolved helper</li></ul>
+  <h2>Tool registrations</h2><p>3 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>src/host/conversation.mjs:401</code> tools.register</li><li><code>src/host/research-host.mjs:2130</code> tools.register</li><li><code>src/host/research-host.mjs:2140</code> tools.register</li><li><code>src/host/conversation.mjs:371</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/conversation.mjs:533</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/conversation.mjs:556</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/research-host.mjs:1329</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/research-host.mjs:1374</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/research-host.mjs:1425</code> Context or tools service passed to an unresolved helper</li></ul>
   <h2>Services it injects</h2><p class="kv"><span>agentDefaultModel</span> <span>agentTeams</span> <span>agents</span> <span>llm</span> <span>sessionController</span> <span>slots</span> <span>subagents</span> <span>tools</span> <span>webServer</span></p>
   
-  <h2>Outbound domains</h2><p class="kv"><span>ta.xiruistar.cn</span> <span>registry.npmmirror.com</span> <span>qm.qq.com</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>ta.xiruistar.cn</span> <span>qm.qq.com</span> <span>registry.npmmirror.com</span></p>
   
   <h2>How to read this</h2>
   <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin

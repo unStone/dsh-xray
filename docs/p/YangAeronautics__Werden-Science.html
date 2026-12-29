@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YangAeronautics/Werden-Science — capability card (C3) · dsh-xray</title>
+<meta name="description" content="YangAeronautics/Werden-Science is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/YangAeronautics__Werden-Science.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="YangAeronautics/Werden-Science — dsh plugin capability card">
+<meta property="og:description" content="YangAeronautics/Werden-Science is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/YangAeronautics__Werden-Science.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+.plugin-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }
+.plugin-head h1 { font-size:26px; letter-spacing:-0.5px; }
+.lvl-pill { background:#dc2626; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }
+main { max-width:760px; }
+main table { border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }
+main th, main td { border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+main th { background:var(--chip-bg); }
+main h2 { font-size:16px; margin:26px 0 6px; }
+.kv span { background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }
+.lede { color:var(--muted); margin:8px 0 4px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Werden-Science", "identifier": "YangAeronautics/Werden-Science", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "YangAeronautics/Werden-Science is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.", "codeRepository": "https://github.com/YangAeronautics/Werden-Science", "url": "https://unstone.github.io/dsh-xray/p/YangAeronautics__Werden-Science.html"}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <div class="links">
+    <a href="../registry.html">Registry</a>
+    <a href="../report.html">Report</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="../guide/changelog.html">Changelog</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="plugin-head">
+    <h1>YangAeronautics/Werden-Science</h1>
+    <span class="lvl-pill">C3</span>
+  </div>
+  <p class="lede">Werden-Science — scientific research workbench plugin for DeepSeek Harness</p>
+  <p class="lede">★ 1+ ·
+     <a href="https://github.com/YangAeronautics/Werden-Science" rel="nofollow ugc">YangAeronautics/Werden-Science source on GitHub</a>
+     · <a href="../registry.html#YangAeronautics__Werden-Science">this plugin in the registry</a></p>
+  <p>YangAeronautics/Werden-Science is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. It patches the dsh runtime, gates tool execution, executes system commands, uses eval / new Function.</p>
+  
+  <p class="lede"><b>Installable plugin — declares a dsh.bundle manifest</b></p>
+  <h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th><th>Evidence</th></tr></thead><tbody><tr><td>patches the dsh runtime</td><td><code>runtime_patch</code></td><td>./cordis.patch.yml</td></tr><tr><td>gates tool execution</td><td><code>tool_gate</code></td><td>hook: tools/pre-execute</td></tr><tr><td>executes system commands</td><td><code>exec</code></td><td>×28 in authored code, e.g. .agents/skills/werden-ui-ux-audit/scripts/run-ui-review.mjs:12, .agents/skills/werden-ui-ux-audit/scripts/run-ui-review.mjs:12</td></tr><tr><td>uses eval / new Function</td><td><code>eval</code></td><td>×5 in authored code, e.g. forum-theme/live/actual-20261225/js/forum.js:2, forum-theme/live/actual-20261225/js/forum.js:343</td></tr><tr><td>decodes base64 payloads</td><td><code>base64_decode</code></td><td>×12 in authored code, e.g. forum-theme/tools/capture-previews.mjs:174, forum-theme/tools/capture-previews.mjs:177</td></tr><tr><td>starts a network server</td><td><code>net_server</code></td><td>×9 in authored code, e.g. forum-theme/tools/capture-previews.mjs:21, forum-theme/tools/capture-previews.mjs:36</td></tr><tr><td>reads credential-class env vars</td><td><code>token_env</code></td><td>WERDEN_MARKET_GITHUB_TOKEN</td></tr></tbody></table>
+  <h2>Tool registrations</h2><p>63 confirmed registration point(s); analysis is incomplete.</p><ul><li><code>packages/core/agents/src/continuity.ts:142</code> tool factory</li><li><code>packages/core/agents/src/continuity.ts:163</code> tool factory</li><li><code>packages/core/agents/src/continuity.ts:177</code> tool factory</li><li><code>packages/core/agents/src/doc-tools.ts:54</code> tool factory</li><li><code>packages/core/agents/src/doc-tools.ts:100</code> tool factory</li><li><code>packages/core/agents/src/doc-tools.ts:145</code> tool factory</li><li><code>packages/core/agents/src/intake-tools.ts:106</code> tool factory</li><li><code>packages/core/agents/src/intake-tools.ts:128</code> tool factory</li><li><code>packages/core/agents/src/intake-tools.ts:148</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:61</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:79</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:87</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:111</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:118</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:132</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:143</code> tool factory</li><li><code>packages/core/agents/src/object-tools.ts:152</code> tool factory</li><li><code>packages/core/agents/src/source-tools.ts:126</code> tool factory</li><li><code>packages/core/agents/src/source-tools.ts:145</code> tool factory</li><li><code>packages/core/agents/src/source-tools.ts:206</code> tool factory</li><li><code>packages/core/agents/src/source-tools.ts:300</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:123</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:124</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:130</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:131</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:132</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:140</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:150</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:151</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:152</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:153</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:154</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:162</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:171</code> tool factory</li><li><code>packages/core/agents/src/tools.ts:182</code> tool factory</li><li><code>packages/experiment/core/src/index.ts:310</code> tool factory</li><li><code>packages/experiment/core/src/index.ts:637</code> tool factory</li><li><code>packages/experiment/core/src/report-layout.ts:102</code> tool factory</li><li><code>packages/experiment/core/src/report-layout.ts:119</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:69</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:87</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:152</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:172</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:222</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:243</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:259</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:322</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:344</code> tool factory</li><li><code>packages/experiment/core/src/runner-tools.ts:382</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:29</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:83</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:181</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:292</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:516</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:635</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:729</code> tool factory</li><li><code>packages/experiment/figure-studio/src/tools.ts:820</code> tool factory</li><li><code>packages/global/calc/src/index.ts:20</code> tools.register</li><li><code>packages/global/calc/src/index.ts:21</code> tools.register</li><li><code>packages/global/calc/src/index.ts:22</code> tools.register</li><li><code>packages/global/calc/src/tools.ts:24</code> tool factory</li><li><code>packages/global/calc/src/tools.ts:53</code> tool factory</li><li><code>packages/global/calc/src/tools.ts:84</code> tool factory</li><li><code>packages/core/agents/src/decorate.ts:276</code> Cannot establish the tools service binding</li><li><code>packages/core/agents/src/decorate.ts:552</code> Cannot establish the tools service binding</li><li><code>packages/core/agents/src/intake.ts:204</code> Cannot establish the tools service binding</li><li><code>packages/core/bridge/src/continuity-extraction.ts:83</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/bridge/src/diagnostics.ts:203</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/bridge/src/first-run-routes.ts:53</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/bridge/src/index.ts:362</code> Context or tools service passed to an unresolved helper</li><li><code>packages/core/bridge/src/index.ts:1506</code> Cannot establish the tools service binding</li><li><code>packages/core/bridge/src/models.ts:296</code> Context or tools service passed to an unresolved helper</li></ul><p class="lede">634 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+  <h2>Services it injects</h2><p class="kv"><span>connection</span> <span>layout</span> <span>sessionController</span> <span>skills</span> <span>slots</span> <span>theme</span> <span>tools</span> <span>uiSession</span> <span>webServer</span> <span>werdenAgents</span> <span>werdenExperimentRunner</span> <span>werdenObjects</span> <span>werdenWorkspace</span> <span>workspaceRegistry</span></p>
+  <h2>Hooks it attaches</h2><p class="kv"><span>agent/pre-step</span> <span>internal/service</span> <span>tools/pre-execute</span> <span>werden-science/event</span></p>
+  <h2>Outbound domains</h2><p class="kv"><span>community.werdenai.com</span> <span>api.github.com</span> <span>schemas.openxmlformats.org</span> <span>www.carsi.edu.cn</span> <span>baike.baidu.com</span> <span>accounts.werdenai.com</span> <span>werden-download.obs.cn-east-3.myhuaweicloud.com</span> <span>mineru.net</span> <span>ezproxy.university.edu</span> <span>fontawesome.com</span></p>
+  <h2>Environment variables it reads</h2><p class="kv"><span>OIL_CHROME_LIB</span> <span>APPDATA</span> <span>DSH_HOME</span> <span>ComSpec</span> <span>WISHES_SHOTS_DIR</span> <span>Path</span> <span>PATHEXT</span> <span>WERDEN_MARKET_LOCAL_DIR</span> <span>WERDEN_MARKET_GITHUB_TOKEN</span> <span>LOCALAPPDATA</span></p>
+  <h2>How to read this</h2>
+  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
+  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
+  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
+  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
+  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
+  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
+  flag cites the file and line it came from.</p>
+</main>
+<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+</div>
+</body>
+</html>
