@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Generate one crawlable HTML page per plugin, plus sitemap.xml and robots.txt.
 
-The registry renders from data.json in the browser, so none of its ~4000 plugin
-entries exist as far as a crawler is concerned. Someone searching for a specific
-plugin by name should be able to land on its capability card; that only works if
-each card is a real URL with real markup.
-
-Pages are intentionally small and static: title, meta description, JSON-LD, the
-evidence table, and a link into the interactive registry.
+Pages follow the layered detail layout (l-detail-layered): plain-language
+capability summary at the top, followed by collapsible file:line source code
+evidence for engineers and one-click badge copy.
 """
 import datetime
 import html
@@ -22,37 +18,36 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 OUT = DOCS / 'p'
 SITE = 'https://unstone.github.io/dsh-xray'
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+           "%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E"
+           "%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E"
+           "%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E")
 
 FLAG_TEXT = {
-    'runtime_patch': ('patches the dsh runtime', '给 dsh 运行时打补丁'),
-    'prompt_surface': ('can rewrite the system prompt', '能改写系统提示词'),
-    'api_intercept': ('can intercept API traffic', '能拦截 API 流量'),
-    'subprocess_service': ('can spawn subprocesses', '能起子进程'),
-    'tool_gate': ('gates tool execution', '介入工具执行'),
-    'exec': ('executes system commands', '执行系统命令'),
-    'eval': ('uses eval / new Function', '使用 eval'),
-    'base64_decode': ('decodes base64 payloads', '解码 base64'),
-    'net_server': ('starts a network server', '启动网络服务'),
-    'token_env': ('reads credential-class env vars', '读取凭证类环境变量'),
-    'install_script': ('runs code at install time', '安装期执行代码'),
-    'no_manifest': ('ships no manifest', '没有 manifest'),
-    'exec_ref': ('mentions child_process without importing it', '提及 child_process 但未引入'),
-    'dev_surface': ('powerful capability in test/example code only', '强能力仅见于测试/示例代码'),
-    'dev_manifest': ('installable-looking manifest in fixtures only', '安装清单仅存在于测试夹具'),
-    'exec_bundled': ('command execution in build output only', '仅构建产物中含命令执行'),
-    'eval_bundled': ('eval in build output only', '仅构建产物中含 eval'),
-    'base64_decode_bundled': ('base64 decoding in build output only', '仅构建产物中含 base64 解码'),
-    'net_server_bundled': ('network server in build output only', '仅构建产物中含网络服务'),
-    'exec_tooling': ('executes commands in development tooling the package does not ship',
-                     '命令执行仅出现在不随包发布的开发脚本中'),
-    'eval_tooling': ('uses eval in development tooling the package does not ship',
-                     'eval 仅出现在不随包发布的开发脚本中'),
-    'base64_decode_tooling': ('decodes base64 in development tooling the package does not ship',
-                              'base64 解码仅出现在不随包发布的开发脚本中'),
-    'net_server_tooling': ('starts a network server in development tooling the package does not ship',
-                           '起网络服务仅出现在不随包发布的开发脚本中'),
-    'token_env_tooling': ('reads credential-class env vars in development tooling the package does not ship',
-                          '读取凭证类环境变量，仅出现在不随包发布的开发脚本中'),
+    'runtime_patch': ('Patches core runtime', 'Modifies DeepSeek Harness runtime files when loaded.'),
+    'prompt_surface': ('Rewrites system prompt', 'Can alter instructions sent to the model.'),
+    'api_intercept': ('Intercepts API traffic', 'Sits between you and model API requests.'),
+    'subprocess_service': ('Spawns subprocesses', 'Can launch background commands or processes.'),
+    'tool_gate': ('Controls tool execution', 'Can intercept or gate other agent tools.'),
+    'exec': ('Runs system commands', 'Executes shell or system commands from shipped code.'),
+    'eval': ('Runs dynamic code', 'Uses eval or new Function in shipped code.'),
+    'base64_decode': ('Decodes base64 payloads', 'Decodes base64 strings in shipped code.'),
+    'net_server': ('Starts a network server', 'Opens a local HTTP or network listener.'),
+    'token_env': ('Reads credentials', 'Reads API keys, tokens, or password-class env vars.'),
+    'install_script': ('Runs install script', 'Executes code automatically during installation.'),
+    'no_manifest': ('Missing manifest', 'Ships no dsh plugin manifest.'),
+    'exec_ref': ('Mentions child_process', 'References child_process without importing it.'),
+    'dev_surface': ('Test/example surface only', 'Powerful capability appears only in test or example files.'),
+    'dev_manifest': ('Fixture manifest only', 'Installable-looking manifest exists only in test fixtures.'),
+    'exec_bundled': ('Runs commands (build output)', 'Command execution appears inside bundled build files.'),
+    'eval_bundled': ('Dynamic code (build output)', 'eval appears inside bundled build files.'),
+    'base64_decode_bundled': ('Base64 decode (build output)', 'Base64 decoding appears inside bundled build files.'),
+    'net_server_bundled': ('Network server (build output)', 'Network listener appears inside bundled build files.'),
+    'exec_tooling': ('Dev script commands', 'Command execution appears only in unshipped dev scripts.'),
+    'eval_tooling': ('Dev script eval', 'eval appears only in unshipped dev scripts.'),
+    'base64_decode_tooling': ('Dev script base64', 'Base64 decoding appears only in unshipped dev scripts.'),
+    'net_server_tooling': ('Dev script server', 'Network server appears only in unshipped dev scripts.'),
+    'token_env_tooling': ('Dev script credentials', 'Credential env reads appear only in unshipped dev scripts.'),
 }
 LEVEL_DESC = {
     3: 'powerful capability combined with sensitive behavior',
@@ -60,11 +55,15 @@ LEVEL_DESC = {
     1: 'ordinary capability surface',
     0: 'no notable capability surface',
 }
-LEVEL_COLOR = {3: '#dc2626', 2: '#d97706', 1: '#65a30d', 0: '#16a34a'}
 
-# Carrying the topic is not the same as being installable, and the card
-# should say which one this is.
-TYPE_TEXT = {'plugin': 'Installable plugin — declares a dsh.bundle manifest', 'client-only': 'Not installable — declares only dsh.client, which dsh plugin add cannot install', 'skill': 'A skill, not an installable plugin — ships SKILL.md with no plugin manifest', 'library': 'Not a plugin — depends on dsh packages but declares no plugin manifest', 'code-only': 'Not installable — has plugin code but no manifest to install it by', 'unrelated': 'No dsh integration found — this repository carries the dsh-plugin topic but shows no sign of connecting to dsh'}
+TYPE_TEXT = {
+    'plugin': 'Installable plugin — declares a dsh.bundle manifest',
+    'client-only': 'Not installable — declares only dsh.client, which dsh plugin add cannot install',
+    'skill': 'A skill, not an installable plugin — ships SKILL.md with no plugin manifest',
+    'library': 'Not a plugin — depends on dsh packages but declares no plugin manifest',
+    'code-only': 'Not installable — has plugin code but no manifest to install it by',
+    'unrelated': 'No dsh integration found — carries the dsh-plugin topic without connecting to dsh',
+}
 
 
 def esc(s):
@@ -85,12 +84,7 @@ def write_if_changed(path, text):
 
 
 def star_bucket(n):
-    """Display stars coarsely.
-
-    Exact counts drift daily, which would rewrite every one of ~4000 pages on
-    every scan and bloat the repository for no reader benefit. Buckets stay
-    stable for weeks.
-    """
+    """Display stars coarsely so daily star drift does not churn 40k pages."""
     if n >= 10000:
         return f'{n // 1000}k+'
     if n >= 1000:
@@ -101,50 +95,108 @@ def star_bucket(n):
     return '0'
 
 
+def tier_meta(lvl):
+    if lvl < 0:
+        return ('tier-unk', 'unk', 'Unscanned')
+    if lvl >= 3:
+        return ('tier-high', 'high', f'High permission (C{lvl})')
+    if lvl == 2:
+        return ('tier-warn', 'warn', f'Notice (C{lvl})')
+    return ('tier-ok', 'ok', f'Low permission (C{lvl})')
+
+
 def page(p):
     repo = p['repo']
     slug = repo.replace('/', '__')
     lvl = p['level']
     flags = p.get('flags') or []
     name = repo.split('/')[-1]
+    tier_cls, dot_cls, tier_label = tier_meta(lvl)
 
     if lvl < 0:
         summary = f'{repo} has not been scanned yet.'
     else:
-        bits = [FLAG_TEXT.get(f['id'], (f['id'], f['id']))[0] for f in flags[:4]]
+        bits = [FLAG_TEXT.get(f['id'], (f['id'], ''))[0].lower() for f in flags[:4]]
         summary = (f'{repo} is a DeepSeek Harness plugin rated C{lvl} — {LEVEL_DESC[lvl]}. '
-                   + (f'It {", ".join(bits)}.' if bits else
-                      f'Scanning {p.get("files_scanned", 0)} code files turned up none of the '
-                      'capabilities we look for: no runtime patch, no prompt or API surface, '
-                      'no subprocess use, no credential-class environment reads and no '
-                      'install-time scripts.'))
+                   + (f'Detected behaviors: {", ".join(bits)}.' if bits else
+                      f'Scanning {p.get("files_scanned", 0)} code files found no runtime patch, '
+                      'no prompt or API interception, no subprocess use, no credential reads, '
+                      'and no install-time scripts.'))
 
+    # Layer 1: plain-language capability summary cards
+    if lvl < 0:
+        plain_section = '<div class="plain-ok">Pending scan — check back after the next daily refresh.</div>'
+    elif flags:
+        cards = []
+        seen_titles = set()
+        for f in flags:
+            title, detail_desc = FLAG_TEXT.get(f['id'], (f['id'], ''))
+            if title in seen_titles:
+                continue
+            seen_titles.add(title)
+            cards.append(
+                f'<div class="plain-item"><strong>{esc(title)}</strong>'
+                f'<span>{esc(detail_desc or f.get("evidence") or "")}</span></div>'
+            )
+            if len(cards) >= 6:
+                break
+        plain_section = (
+            '<h2 class="detail-sec-title">What this plugin can do</h2>'
+            f'<div class="plain-grid">{"".join(cards)}</div>'
+        )
+    else:
+        plain_section = (
+            '<h2 class="detail-sec-title">What this plugin can do</h2>'
+            '<div class="plain-ok">No sensitive behavior detected in shipped code — '
+            'does not patch the runtime, run system commands, or read credentials.</div>'
+        )
+
+    # Layer 2: collapsible source-code evidence for engineers
     rows = ''.join(
         f'<tr><td>{esc(FLAG_TEXT.get(f["id"], (f["id"],))[0])}</td>'
-        f'<td><code>{esc(f["id"])}</code></td><td>{esc(f.get("evidence"))}</td></tr>'
+        f'<td><code class="flag-id">{esc(f["id"])}</code></td>'
+        f'<td class="ev-path">{esc(f.get("evidence"))}</td></tr>'
         for f in flags)
-    flags_table = (f'<h2>What it can do</h2><table><thead><tr><th>Capability</th><th>Flag</th>'
-                   f'<th>Evidence</th></tr></thead><tbody>{rows}</tbody></table>') if rows else ''
+    flags_table = (
+        '<div class="table-wrap"><table class="ev-table">'
+        '<thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table></div>'
+    ) if rows else '<p class="lede">No capability flags triggered.</p>'
+
     analysis = p.get('tool_reg_analysis') or {}
     tool_count = p.get('tool_regs', 0)
     tools = ''
     if lvl >= 0:
-        text = (f'{tool_count} confirmed registration point(s); analysis is incomplete.'
-                if analysis.get('status') == 'partial' else f'{tool_count} static tool registration point(s).')
-        tools = f'<h2>Tool registrations</h2><p>{esc(text)}</p>'
+        text = (f'{tool_count} confirmed tool registration(s); static analysis is incomplete.'
+                if analysis.get('status') == 'partial'
+                else f'{tool_count} static tool registration(s) across {p.get("files_scanned", 0)} code files.')
+        tools = f'<p class="lede">{esc(text)}</p>'
         findings = (p.get('tool_reg_evidence') or []) + (analysis.get('diagnostics') or [])
         if findings:
-            tools += '<ul>' + ''.join(f'<li><code>{esc(e["path"])}:{e["line"]}</code> '
-                                     f'{esc(e["reason"])}</li>' for e in findings) + '</ul>'
+            tools += '<ul class="lede">' + ''.join(
+                f'<li><code>{esc(e["path"])}:{e["line"]}</code> {esc(e["reason"])}</li>'
+                for e in findings) + '</ul>'
         tools += ''.join(f'<p class="lede">{esc(note)}</p>' for note in analysis.get('notes') or [])
+
+    def kv_block(items, title):
+        if not items:
+            return ''
+        return (f'<div class="kv-group"><div class="kv-label">{title} ({len(items)})</div>'
+                f'<div class="kv">{"".join(f"<span>{esc(i)}</span>" for i in items)}</div></div>')
+
+    extras = (
+        kv_block(p.get('injects') or [], 'Injected services')
+        + kv_block(p.get('hooks') or [], 'Hooks')
+        + kv_block(p.get('domains') or [], 'Outbound domains')
+        + kv_block(p.get('env') or [], 'Environment variables')
+    )
     freshness = ('<p class="lede">Refresh pending; showing the previous scan.</p>'
                  if p.get('refresh_status') == 'deferred' else '')
 
-    def chips(items, title):
-        if not items:
-            return ''
-        return (f'<h2>{title}</h2><p class="kv">'
-                + ' '.join(f'<span>{esc(i)}</span>' for i in items) + '</p>')
+    badge_endpoint = f'https://img.shields.io/endpoint?url={SITE}/badge/{slug}.json'
+    badge_md = f'[![dsh-xray]({badge_endpoint})]({SITE}/registry.html#{slug})'
+    evidence_open = ' open' if flags else ''
+    evidence_summary = f'Source code evidence ({len(flags)} finding(s))' if flags else 'Source code evidence (0 findings)'
 
     jsonld = json.dumps({
         '@context': 'https://schema.org',
@@ -159,7 +211,7 @@ def page(p):
     }, ensure_ascii=False)
 
     lvl_badge = ('unscanned' if lvl < 0 else f'C{lvl}')
-    color = LEVEL_COLOR.get(lvl, '#9ca3af')
+    type_line = TYPE_TEXT.get(p.get('type'), '')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -169,6 +221,7 @@ def page(p):
 <title>{esc(repo)} — capability card ({lvl_badge}) · dsh-xray</title>
 <meta name="description" content="{esc(summary[:300])}">
 <link rel="canonical" href="{SITE}/p/{slug}.html">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc(repo)} — dsh plugin capability card">
 <meta property="og:description" content="{esc(summary[:300])}">
@@ -176,75 +229,76 @@ def page(p):
 <meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<style>
-.plugin-head {{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px; }}
-.plugin-head h1 {{ font-size:26px; letter-spacing:-0.5px; }}
-.lvl-pill {{ background:{color}; color:#fff; font-weight:700; border-radius:8px; padding:3px 12px; font-size:14px; }}
-main {{ max-width:760px; }}
-main table {{ border-collapse:collapse; width:100%; margin:12px 0; font-size:13.5px; }}
-main th, main td {{ border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }}
-main th {{ background:var(--chip-bg); }}
-main h2 {{ font-size:16px; margin:26px 0 6px; }}
-.kv span {{ background:var(--chip-bg); border-radius:6px; padding:2px 8px; font-size:12.5px; display:inline-block; margin:2px 2px 2px 0; }}
-.lede {{ color:var(--muted); margin:8px 0 4px; }}
-</style>
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap narrow">
 <nav class="nav">
-  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <a class="brand" href="../">dsh-xray</a>
   <div class="links">
-    <a href="../registry.html">Registry</a>
-    <a href="../report.html">Report</a>
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
     <a href="../levels.html">Levels</a>
-    <a href="../guide/plugins.html">How it works</a>
-    <a href="../guide/changelog.html">Changelog</a>
+    <a href="../report.html">Report</a>
     <a href="https://github.com/unStone/dsh-xray">GitHub</a>
   </div>
 </nav>
 <main>
-  <div class="plugin-head">
-    <h1>{esc(repo)}</h1>
-    <span class="lvl-pill">{lvl_badge}</span>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; {esc(repo)}</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>{esc(repo)}</h1>
+      <p class="sub">{esc(p.get('description') or '')}</p>
+      <p class="lede">★ {star_bucket(p.get('stars', 0))} ·
+         <a href="https://github.com/{esc(repo)}" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#{esc(slug)}">Open in registry</a></p>
+    </div>
+    <span class="signal-badge {tier_cls}"><span class="dot {dot_cls}"></span>{esc(tier_label)}</span>
   </div>
-  <p class="lede">{esc(p.get('description'))}</p>
-  <p class="lede">★ {star_bucket(p.get('stars', 0))} ·
-     <a href="https://github.com/{esc(repo)}" rel="nofollow ugc">{esc(repo)} source on GitHub</a>
-     · <a href="../registry.html#{esc(slug)}">this plugin in the registry</a></p>
-  <p>{esc(summary)}</p>
   {freshness}
-  <p class="lede"><b>{esc(TYPE_TEXT.get(p.get('type'), ''))}</b></p>
-  {flags_table}
-  {tools}
-  {chips(p.get('injects') or [], 'Services it injects')}
-  {chips(p.get('hooks') or [], 'Hooks it attaches')}
-  {chips(p.get('domains') or [], 'Outbound domains')}
-  {chips(p.get('env') or [], 'Environment variables it reads')}
-  <h2>How to read this</h2>
-  <p>Levels measure capability surface and transparency, not maliciousness. A C3 plugin
-  can be entirely legitimate — a desktop shell genuinely needs subprocesses. The point is
-  that you can see this before installing. See <a href="../levels.html">the levels explained</a>
-  and <a href="../report.html?doc=plugins">how dsh plugins work</a>.</p>
-  <p>Findings come from static analysis of shipped code; nothing is executed. Think a flag
-  is wrong? <a href="https://github.com/unStone/dsh-xray/issues">Open an issue</a> — every
-  flag cites the file and line it came from.</p>
+  {f'<p class="lede">{esc(type_line)}</p>' if type_line else ''}
+  {plain_section}
+  <details class="evidence-fold"{evidence_open}>
+    <summary>{esc(evidence_summary)}</summary>
+    {flags_table}
+    {tools}
+    {extras}
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">{esc(badge_md)}</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
 </main>
-<footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
 </div>
+<script>
+(function(){{
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){{
+    navigator.clipboard.writeText(code.textContent).then(function(){{btn.textContent='Copied';}},function(){{btn.textContent='Copy failed';}});
+  }});
+}})();
+</script>
 </body>
 </html>
 """
 
 
 def redirect_page(old_slug, target_slug):
-    """Static stand-in for the 301 GitHub Pages cannot serve.
-
-    The canonical points at the current card so crawlers fold the old URL into
-    it; the meta refresh and location.replace move people arriving from old
-    links (issue #17). Alias pages never enter the sitemap: it lists only
-    canonical URLs.
-    """
+    """Static stand-in for the 301 GitHub Pages cannot serve."""
     target_url = f'{SITE}/p/{target_slug}.html'
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -253,16 +307,17 @@ def redirect_page(old_slug, target_slug):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(old_slug.replace('__', '/'))} has moved · dsh-xray</title>
 <link rel="canonical" href="{target_url}">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <meta http-equiv="refresh" content="0; url={target_url}">
 <meta name="robots" content="noarchive">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap narrow">
 <nav class="nav">
-  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <a class="brand" href="../">dsh-xray</a>
   <div class="links">
-    <a href="../registry.html">Registry</a>
+    <a href="../registry.html">All plugins</a>
     <a href="https://github.com/unStone/dsh-xray">GitHub</a>
   </div>
 </nav>
@@ -270,7 +325,6 @@ def redirect_page(old_slug, target_slug):
   <h1>{esc(old_slug.replace('__', '/'))} has moved</h1>
   <p class="lede">The repository or its owner was renamed. Its capability card now lives at
      <a href="{target_url}">{esc(target_slug.replace('__', '/'))}</a>.</p>
-  <p>You should be redirected automatically; if nothing happens, follow the link above.</p>
 </main>
 <footer>Apache-2.0 · <a href="https://github.com/unStone/dsh-xray">dsh-xray</a></footer>
 </div>
@@ -281,16 +335,7 @@ def redirect_page(old_slug, target_slug):
 
 
 def write_alias_pages(alias_map, keep, out_dir):
-    """Serve every aliased old path whose target card exists.
-
-    Stubs are written whether or not the old file survived: a rename normally
-    leaves the file in place to be rewritten here, and a map backfilled after
-    the fact (issue #17) repairs an already-deleted path on the next render.
-
-    GitHub frees a name on rename, so an unrelated repository can later claim
-    the old owner__repo slug; a live card for that slug outranks the
-    historical alias and must not be overwritten by a redirect.
-    """
+    """Serve every aliased old path whose target card exists."""
     written = []
     for old_slug, target in alias_map.items():
         target = aliases.resolve(alias_map, target)
@@ -344,11 +389,16 @@ COLLECTIONS = [
 
 
 def collection_page(slug, title, desc, rows, total):
-    body = ''.join(
-        f'<tr><td><a href="../p/{esc(p["repo"].replace("/", "__"))}.html">{esc(p["repo"])}</a></td>'
-        f'<td><span class="lvl-pill" style="background:{LEVEL_COLOR.get(p["level"], "#9ca3af")}">C{p["level"]}</span></td>'
-        f'<td>{star_bucket(p.get("stars", 0))}</td>'
-        f'<td>{esc((p.get("description") or "")[:110])}</td></tr>' for p in rows)
+    body_rows = []
+    for p in rows:
+        tier_cls, dot_cls, _ = tier_meta(p['level'])
+        body_rows.append(
+            f'<tr><td><a href="../p/{esc(p["repo"].replace("/", "__"))}.html">{esc(p["repo"])}</a></td>'
+            f'<td><span class="signal-badge {tier_cls}"><span class="dot {dot_cls}"></span>C{p["level"]}</span></td>'
+            f'<td class="tabular">{star_bucket(p.get("stars", 0))}</td>'
+            f'<td>{esc((p.get("description") or "")[:110])}</td></tr>'
+        )
+    body = ''.join(body_rows)
     shown = f'; the {len(rows)} most-starred are listed' if len(rows) < total else ''
     jsonld = json.dumps({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
@@ -363,45 +413,41 @@ def collection_page(slug, title, desc, rows, total):
 <title>{esc(title)} ({total}) · dsh-xray</title>
 <meta name="description" content="{esc(desc[:300])}">
 <link rel="canonical" href="{SITE}/c/{slug}.html">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:300])}">
 <meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/atom+xml" href="{SITE}/feed.xml" title="dsh-xray">
 <link rel="stylesheet" href="../style.css">
-<style>
-main {{ max-width: 900px; }}
-main table {{ border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 13.5px; }}
-main th, main td {{ border: 1px solid var(--border); padding: 7px 10px; text-align: left; }}
-main th {{ background: var(--chip-bg); }}
-.lvl-pill {{ color: #fff; font-weight: 700; border-radius: 6px; padding: 1px 8px; font-size: 12px; }}
-.lede {{ color: var(--muted); max-width: 700px; }}
-</style>
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
 <div class="wrap">
 <nav class="nav">
-  <a class="brand" href="../">dsh-<span>xray</span></a>
+  <a class="brand" href="../">dsh-xray</a>
   <div class="links">
-    <a href="../registry.html">Registry</a>
-    <a href="../report.html">Report</a>
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
     <a href="../levels.html">Levels</a>
-    <a href="../guide/plugins.html">How it works</a>
-    <a href="../guide/changelog.html">Changelog</a>
+    <a href="../report.html">Report</a>
     <a href="https://github.com/unStone/dsh-xray">GitHub</a>
   </div>
 </nav>
-<main>
+<main class="pagehead">
   <h1>{esc(title)}</h1>
   <p class="lede">{esc(desc)}</p>
-  <p class="lede"><b>{total}</b> of {{scanned}} scanned plugins qualify{shown}. Levels measure capability
-  surface and transparency, <b>not</b> maliciousness — see <a href="../levels.html">how to read them</a>.</p>
-  <table><thead><tr><th>Plugin</th><th>Level</th><th>Stars</th><th>Description</th></tr></thead>
-  <tbody>{body}</tbody></table>
-  <p class="lede">Other views: {{others}}</p>
+  <p class="stats"><b>{total:,}</b> of {{scanned}} scanned plugins qualify{shown}. Levels measure capability surface, not maliciousness — see <a href="../levels.html">how levels work</a>.</p>
+  <div class="table-wrap"><table class="ev-table">
+    <thead><tr><th>Plugin</th><th>Level</th><th>Stars</th><th>Description</th></tr></thead>
+    <tbody>{body}</tbody>
+  </table></div>
+  <p class="lede" style="margin-top:20px">Other views: {{others}}</p>
 </main>
-<footer>Apache-2.0 · static analysis only · <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a></footer>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <a href="https://github.com/unStone/dsh-xray/issues">Report a false positive</a>
+</footer>
 </div>
 </body>
 </html>
@@ -412,7 +458,7 @@ def write_collections(plugins, out_dir):
     ok = sorted((p for p in plugins if p['level'] >= 0), key=lambda p: -p['stars'])
     links = ' · '.join(f'<a href="{s}.html">{t.replace("dsh plugins ", "")}</a>'
                        for s, t, _, _ in COLLECTIONS)
-    scanned_str = str(len(ok))
+    scanned_str = f'{len(ok):,}'
     for slug, title, desc, pred in COLLECTIONS:
         matching = [p for p in ok if pred(p)]
         rows = matching[:300]
@@ -423,12 +469,7 @@ def write_collections(plugins, out_dir):
 
 
 def diff_against(plugins, previous, alias_map=None):
-    """What changed since the last published scan.
-
-    A registry you check once is a directory; a registry that tells you what
-    moved is worth coming back to. Levels changing on a plugin you already
-    installed is the case that actually matters.
-    """
+    """What changed since the last published scan."""
     before = {p['repo']: p for p in previous}
     alias_map = alias_map or {}
     current_slugs = {p['repo'].replace('/', '__') for p in plugins}
@@ -500,12 +541,6 @@ def write_feed(plugins, path, today, previous=None, alias_map=None):
 
 
 def write_llms_txt(path, plugins, collections, today):
-    """An llms.txt for assistants answering "is <plugin> safe".
-
-    Google states it does not use llms.txt, and this is not written expecting it
-    to. Other assistants do read it, and a wrong answer about a plugin's rating
-    is worth the few lines it costs to prevent.
-    """
     ok = [p for p in plugins if p['level'] >= 0]
     lines = [
         '# dsh-xray',
@@ -521,7 +556,7 @@ def write_llms_txt(path, plugins, collections, today):
         f'- [Registry]({SITE}/registry.html): searchable capability cards for every scanned plugin.',
         f'- [Ecosystem report]({SITE}/report.html): why the ecosystem has no plugin permission model.',
         f'- [Capability levels]({SITE}/levels.html): what C0-C3 mean, and what they do not mean.',
-        f'- [How dsh plugins work]({SITE}/report.html?doc=plugins): the plugin model background.',
+        f'- [How dsh plugins work]({SITE}/guide/plugins.html): the plugin model background.',
         f'- [Machine-readable data]({SITE}/data.json): every card as JSON.',
         '',
         '## Per-plugin pages',
@@ -543,7 +578,6 @@ def write_llms_txt(path, plugins, collections, today):
 def main():
     data = json.loads((DOCS / 'data.json').read_text())
     plugins = data['plugins']
-    # The committed copy from the previous run is what "changed" is measured against.
     try:
         previous = json.loads(subprocess.run(
             ['git', 'show', 'HEAD:docs/data.json'], cwd=ROOT,
@@ -560,9 +594,6 @@ def main():
         if write_if_changed(OUT / f'{slug}.html', page(p)):
             written_pages += 1
 
-    # A renamed repository's old path becomes a redirect to the new card
-    # instead of a 404 (issue #17); only repos that truly left the topic lose
-    # their page.
     alias_map = aliases.load()
     written = write_alias_pages(alias_map, keep, OUT)
     removed = sweep_stale(keep, alias_map, OUT)
@@ -577,9 +608,6 @@ def main():
     write_feed(plugins, DOCS / 'feed.xml', today, previous, alias_map)
     write_llms_txt(DOCS / 'llms.txt', plugins, collections, today)
 
-    # A sitemap index with per-section children: 7k URLs in one file is past the
-    # point where that is good practice, and fresh filenames also get re-fetched
-    # rather than inheriting a stuck status on the old one.
     pages = ['', 'registry.html', 'report.html', 'levels.html', 'levels-diagram.html',
              'guide/plugins.html', 'guide/changelog.html'] + [f'c/{c}.html' for c in collections]
 

@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Pre-render the markdown docs into standalone HTML pages.
 
-report.html used to fetch its markdown in the browser, so a crawler saw only
-"Loading…" on the site's most substantial pages, and every ?doc= variant shared
-one canonical and collapsed into a duplicate. Each document now gets its own
-URL with the prose already in the HTML; the language switcher still swaps to
-another locale client-side for readers who pick one.
+Each document gets a clean 720px reading layout matching the Plain Check design
+system, with English prose baked into HTML for crawlers and client-side locale
+swapping for Chinese/other locales.
 """
 import html
 import pathlib
@@ -14,21 +12,22 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 SITE = 'https://unstone.github.io/dsh-xray'
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+           "%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E"
+           "%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E"
+           "%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E")
 
 # slug -> (source stem, output path, meta description)
 PAGES = {
     'report': (
         'report/2026-08', 'report.html',
-        'A capability survey of the DeepSeek Harness plugin ecosystem: 89% of plugins carry '
-        'powerful capability, 76% patch the runtime, and none of it is declared anywhere.'),
+        'A capability survey of the DeepSeek Harness plugin ecosystem: what shipped plugins can touch and why there is no permission model yet.'),
     'plugins': (
         'guide/how-dsh-plugins-work', 'guide/plugins.html',
-        'How dsh plugins work: the context object, injected services, waterfall hooks, the '
-        'append-only session log, and why plugin installation has no permission model.'),
+        'How dsh plugins work: the context object, injected services, waterfall hooks, the append-only session log, and why plugin installation has no permission model.'),
     'changelog': (
         'guide/changelog', 'guide/changelog.html',
-        'What changed in dsh-xray and why — method and product changes. Scan results refresh '
-        'daily on their own.'),
+        'What changed in dsh-xray and why — method and product changes. Scan results refresh daily on their own.'),
 }
 
 
@@ -106,7 +105,7 @@ def md_to_html(src):
 
 def shell(slug, title, desc, body, depth):
     up = '../' * depth
-    home = up or './'                      # depth 0 must not render href=""
+    home = up or './'
     cur = lambda s: ' aria-current="page"' if s == slug else ''
     canonical = f'{SITE}/{PAGES[slug][1]}'
     return f"""<!DOCTYPE html>
@@ -117,6 +116,7 @@ def shell(slug, title, desc, body, depth):
 <title>{esc(title)} · dsh-xray</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
 <link rel="canonical" href="{canonical}">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <link rel="alternate" hreflang="en" href="{canonical}?lang=en">
 <link rel="alternate" hreflang="zh" href="{canonical}?lang=zh">
 <link rel="alternate" hreflang="x-default" href="{canonical}">
@@ -128,45 +128,29 @@ def shell(slug, title, desc, body, depth):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/atom+xml" href="{SITE}/feed.xml" title="dsh-xray">
 <link rel="stylesheet" href="{up}style.css">
-<style>
-.md {{ max-width: 760px; margin: 0 auto; }}
-.md h1 {{ font-size: 32px; letter-spacing: -0.8px; margin: 28px 0 8px; line-height: 1.2; }}
-.md h2 {{ font-size: 22px; letter-spacing: -0.4px; margin: 38px 0 10px; padding-top: 18px; border-top: 1px solid var(--border); }}
-.md h3 {{ font-size: 17px; margin: 24px 0 6px; }}
-.md p {{ margin: 12px 0; }}
-.md ul {{ margin: 12px 0; padding-left: 22px; }}
-.md li {{ margin: 5px 0; }}
-.md blockquote {{ margin: 20px 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }}
-.md blockquote p {{ margin: 0; font-size: 16.5px; font-weight: 600; }}
-.md table {{ border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }}
-.md th, .md td {{ border: 1px solid var(--border); padding: 7px 11px; text-align: left; vertical-align: top; }}
-.md th {{ background: var(--chip-bg); font-weight: 600; }}
-.md pre {{ background: var(--code-bg); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 14px 0; }}
-.md pre code {{ background: none; padding: 0; font-size: 12.5px; line-height: 1.5; }}
-.md hr {{ border: none; border-top: 1px solid var(--border); margin: 32px 0; }}
-.md em {{ color: var(--muted); }}
-.md .table-wrap {{ overflow-x: auto; }}
-</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap reading">
 <nav class="nav">
-  <a class="brand" href="{home}">dsh-<span>xray</span></a>
+  <a class="brand" href="{home}">dsh-xray</a>
   <div class="links">
-    <a href="{up}registry.html" data-i18n="nav.registry">Registry</a>
-    <a href="{up}report.html"{cur('report')} data-i18n="nav.report">Report</a>
+    <a href="{home}" data-i18n="nav.home">Check</a>
+    <a href="{up}registry.html" data-i18n="nav.registry">All plugins</a>
     <a href="{up}levels.html" data-i18n="nav.levels">Levels</a>
-    <a href="{up}guide/plugins.html"{cur('plugins')} data-i18n="nav.guide">How it works</a>
-    <a href="{up}guide/changelog.html"{cur('changelog')} data-i18n="nav.changelog">Changelog</a>
+    <a href="{up}report.html"{cur('report')} data-i18n="nav.report">Report</a>
     <a href="https://github.com/unStone/dsh-xray" data-i18n="nav.github">GitHub</a>
   </div>
-  <div class="chips" id="langSwitch"></div>
+  <div class="lang-switch" id="langSwitch"></div>
 </nav>
 <article class="md" id="md">
 {body}
 </article>
 <footer>
-  <span data-i18n="foot.oss"></span> <a href="https://github.com/unStone/dsh-xray/issues" data-i18n="foot.issue"></a>
+  <span><span data-i18n="foot.oss"></span> <a href="https://github.com/unStone/dsh-xray/issues" data-i18n="foot.issue"></a></span>
+  <div class="foot-links">
+    <a href="{up}guide/plugins.html"{cur('plugins')} data-i18n="nav.guide">How it works</a>
+    <a href="{up}guide/changelog.html"{cur('changelog')} data-i18n="nav.changelog">Changelog</a>
+  </div>
 </footer>
 </div>
 
@@ -175,7 +159,6 @@ def shell(slug, title, desc, body, depth):
 <script>
 xray.applyStatic();
 xray.mountSwitcher(document.getElementById('langSwitch'));
-// English prose ships in the HTML for crawlers; other locales load on demand.
 mdview.swapLocale('{up}', '{PAGES[slug][0]}');
 </script>
 </body>
