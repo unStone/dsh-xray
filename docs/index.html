@@ -3,212 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dsh-xray — X-ray for DeepSeek Harness plugins</title>
-<meta name="description" content="Capability cards for every dsh plugin: what it declares vs what its code actually does, with file:line evidence. 4,000+ plugins scanned, refreshed daily.">
+<title>dsh-xray — Check what a DeepSeek Harness plugin can touch</title>
+<meta name="description" content="Before installing a DeepSeek Harness plugin, check in 3 seconds whether it patches the runtime, runs commands, or reads credentials — backed by file:line source evidence.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="en" href="https://unstone.github.io/dsh-xray/?lang=en">
 <link rel="alternate" hreflang="zh" href="https://unstone.github.io/dsh-xray/?lang=zh">
 <link rel="alternate" hreflang="ja" href="https://unstone.github.io/dsh-xray/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://unstone.github.io/dsh-xray/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-xray">
-<meta property="og:title" content="dsh-xray — X-ray for DeepSeek Harness plugins">
-<meta property="og:description" content="Capability cards for every dsh plugin: what it declares vs what its code actually does, with file:line evidence. 4,000+ plugins scanned, refreshed daily.">
+<meta property="og:title" content="dsh-xray — Before you install a plugin, see what it can touch">
+<meta property="og:description" content="Static capability cards for every DeepSeek Harness plugin: plain-language risk summary with verifiable file:line source evidence.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="dsh-xray — X-ray for DeepSeek Harness plugins">
-<meta name="twitter:description" content="Capability cards for every dsh plugin: what it declares vs what its code actually does, with file:line evidence. 4,000+ plugins scanned, refreshed daily.">
+<meta name="twitter:title" content="dsh-xray — Before you install a plugin, see what it can touch">
+<meta name="twitter:description" content="Static capability cards for every DeepSeek Harness plugin, refreshed daily.">
 <meta name="twitter:image" content="https://unstone.github.io/dsh-xray/og.png">
 <link rel="alternate" type="application/atom+xml" href="https://unstone.github.io/dsh-xray/feed.xml" title="dsh-xray — newly scanned plugins">
-<link rel="stylesheet" href="style.css">
+<!--HOME_STYLE_START-->
+<link rel="stylesheet" href="registry/style-1fff1d9432bb98b0eae8.css">
+<!--HOME_STYLE_END-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","name":"dsh-xray","url":"https://unstone.github.io/dsh-xray/",
-  "description":"Capability cards for DeepSeek Harness plugins.",
+  "description":"Plain-language capability cards for DeepSeek Harness plugins.",
   "inLanguage":["en","zh","ja"]},
  {"@type":"Dataset","name":"dsh plugin capability scan",
-  "description":"Static capability analysis of every plugin under the GitHub dsh-plugin topic: injected services, hooks, runtime patches, outbound domains and credential-class environment reads, each with file:line evidence.",
+  "description":"Static capability analysis of every plugin under the GitHub dsh-plugin topic with verifiable file:line evidence.",
   "url":"https://unstone.github.io/dsh-xray/registry.html","license":"https://www.apache.org/licenses/LICENSE-2.0",
   "creator":{"@type":"Organization","name":"dsh-xray"},
   "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://unstone.github.io/dsh-xray/data.json"}],
-  "keywords":["DeepSeek Harness","dsh plugin","agent security","supply chain","static analysis"],
   "isAccessibleForFree":true}]}
 </script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap narrow">
 
 <nav class="nav">
-  <a class="brand" href="./">dsh-<span>xray</span></a>
+  <a class="brand" href="./">dsh-xray</a>
   <div class="links">
-    <a href="registry.html" data-i18n="nav.registry">Registry</a>
-    <a href="report.html" id="reportLink" data-i18n="nav.report">Report</a>
+    <a href="./" aria-current="page" data-i18n="nav.home">Check</a>
+    <a href="registry.html" data-i18n="nav.registry">All plugins</a>
     <a href="levels.html" data-i18n="nav.levels">Levels</a>
-    <a href="guide/plugins.html" data-i18n="nav.guide">How it works</a>
-    <a href="guide/changelog.html" data-i18n="nav.changelog">Changelog</a>
+    <a href="report.html" data-i18n="nav.report">Report</a>
     <a href="https://github.com/unStone/dsh-xray" data-i18n="nav.github">GitHub</a>
   </div>
-  <div class="chips" id="langSwitch"></div>
+  <div class="lang-switch" id="langSwitch"></div>
 </nav>
 
-<div class="hero">
-  <h1 data-i18n="hero.title">X-ray for agent plugins</h1>
-  <p class="sub" data-i18n="hero.sub">Every DeepSeek Harness plugin gets a capability card: what it declares vs. what its code actually does — with file:line evidence.</p>
-  <div class="ctas">
-    <a class="btn pri" href="registry.html" data-i18n="hero.cta1">Browse the registry</a>
-    <a class="btn sec" href="#badge" data-i18n="hero.cta2">Get your badge</a>
-  </div>
-  <p class="stat" id="liveStat"></p>
-  <div class="banner"><span data-i18n="report.banner">New — <b>The dsh Plugin Ecosystem Has No Permission Model</b>: a capability survey of the most-installed plugins.</span> <a id="reportCta" href="report.html" data-i18n="report.read">Read the report →</a></div>
-</div>
+<main>
+  <section class="home-hero">
+    <h1 data-i18n="hero.title">Before you install a plugin,<br>see what it can touch</h1>
+    <p class="sub" data-i18n="hero.sub">Enter a plugin name to see in 3 seconds whether it patches the runtime, runs commands, or reads credentials.</p>
+    <form class="search-box" id="homeSearchForm" role="search">
+      <input id="homeQ" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="hero.searchPh" placeholder="Search a plugin name, e.g. dsh-pet or distilly">
+      <span class="kbd" aria-hidden="true">/</span>
+      <button type="submit" data-i18n="hero.searchBtn">Check</button>
+    </form>
+    <div class="quick-try" id="quickTry">
+      <span data-i18n="hero.try">Try:</span>
+      <button type="button" data-try="dsh-pet">dsh-pet</button>
+      <button type="button" data-try="Balance-Whale">DeepSeek-Balance-Whale</button>
+      <button type="button" data-try="distilly">distilly</button>
+    </div>
+  </section>
 
-<section id="primer">
-  <h2 data-i18n="primer.title">First, what is any of this?</h2>
-  <div class="cards">
-    <div class="card"><h3 data-i18n="p1.t">DeepSeek Harness (dsh)</h3><p data-i18n="p1.b">An open-source AI agent runtime built on the principle that everything is a plugin. Its plugin ecosystem went from roughly 200 repositories to over 7,000 in about 30 days.</p></div>
-    <div class="card"><h3 data-i18n="p2.t">A plugin there</h3><p data-i18n="p2.b">Arbitrary code running inside your agent, using the same interfaces the core itself uses. There is no privilege gap between a third-party plugin and dsh internals.</p></div>
-    <div class="card"><h3 data-i18n="p3.t">Why capability matters</h3><p data-i18n="p3.b">No manifest field describes what a plugin can do, and installing one asks you nothing. The information exists only in the code — so we read the code.</p></div>
-  </div>
-  <p style="margin-top:14px"><a href="guide/plugins.html" data-i18n="primer.more">Read the full primer on how dsh plugins work →</a></p>
-</section>
+  <section aria-label="Plugin lookup results">
+    <div class="bar-head">
+      <div class="tabs" id="homeTabs" role="tablist">
+        <button type="button" class="tab-btn on" data-tab="popular" role="tab" aria-selected="true" data-i18n="hero.tabPopular">Featured</button>
+        <button type="button" class="tab-btn" data-tab="low" role="tab" aria-selected="false" data-i18n="hero.tabLow">Low permission</button>
+        <button type="button" class="tab-btn" data-tab="high" role="tab" aria-selected="false" data-i18n="hero.tabHigh">High permission</button>
+      </div>
+      <div class="bar-meta" id="liveStat"><!--HOME_STAT_START-->40,261 plugins scanned · refreshed daily<!--HOME_STAT_END--></div>
+    </div>
 
-<section>
-  <h2 data-i18n="why.title">Plugins run inside your agent. Know what they can do.</h2>
-  <p class="lead" data-i18n="why.p">The dsh-plugin ecosystem grew from ~200 to 7,000+ repositories in 30 days. A plugin is arbitrary code inside your agent runtime — and today nothing surfaces its real capability surface before you install it.</p>
-  <div class="cards">
-    <div class="card"><div class="n">01</div><h3 data-i18n="card1.t">Rewrite your system prompt</h3><p data-i18n="card1.b">A plugin hooking system-prompt/assemble silently shapes every instruction your model sees.</p></div>
-    <div class="card"><div class="n">02</div><h3 data-i18n="card2.t">Intercept APIs, read credentials</h3><p data-i18n="card2.b">apiProxy and api/gate sit between you and the model; some plugins read GITHUB_TOKEN-class environment variables.</p></div>
-    <div class="card"><div class="n">03</div><h3 data-i18n="card3.t">Patch the runtime itself</h3><p data-i18n="card3.b">manifest.bundle.patch lets a plugin modify dsh core behavior — the deepest supply-chain surface there is.</p></div>
-  </div>
-</section>
+    <p id="homeStatus" class="load-status" role="status" aria-live="polite"></p>
+    <div class="plugin-list" id="homeList"></div>
+    <div class="list-more"><a id="browseAllLink" href="registry.html">Browse all plugins →</a></div>
+  </section>
 
-<section>
-  <h2 data-i18n="how.title">How it works</h2>
-  <div class="cards">
-    <div class="card"><div class="n">1</div><h3 data-i18n="how.s1t">Discover</h3><p data-i18n="how.s1b">Every repo under the dsh-plugin topic, rescanned daily.</p></div>
-    <div class="card"><div class="n">2</div><h3 data-i18n="how.s2t">Scan</h3><p data-i18n="how.s2b">Static analysis of shipped code: injected services, hooks, runtime patches, exec/eval, outbound domains, credential-like env reads. Nothing is executed.</p></div>
-    <div class="card"><div class="n">3</div><h3 data-i18n="how.s3t">Publish</h3><p data-i18n="how.s3b">A capability card per plugin with file:line evidence, a C0–C3 level, and an embeddable badge.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2 data-i18n="levels.title">Capability levels</h2>
-  <div class="lvl-row"><span class="lvl-tag" style="background:var(--c0)">C0</span><p data-i18n="levels.l0">No notable capability surface.</p></div>
-  <div class="lvl-row"><span class="lvl-tag" style="background:var(--c1)">C1</span><p data-i18n="levels.l1">Ordinary: registers tools/services, calls external domains.</p></div>
-  <div class="lvl-row"><span class="lvl-tag" style="background:var(--c2)">C2</span><p data-i18n="levels.l2">Powerful: prompt surface, API interception, subprocess, exec, credential reads or install scripts.</p></div>
-  <div class="lvl-row"><span class="lvl-tag" style="background:var(--c3)">C3</span><p data-i18n="levels.l3">Powerful capabilities combined with sensitive behavior.</p></div>
-  <p class="note" data-i18n="levels.note">Levels measure capability surface and transparency — not maliciousness. A C3 plugin can be perfectly legitimate; you just deserve to know before it touches your agent.</p>
-</section>
-
-<section id="check">
-  <h2 data-i18n="check.title">Check a plugin in 30 seconds</h2>
-  <div class="cards">
-    <div class="card"><div class="n">1</div><h3 data-i18n="c1.t">Search it</h3><p data-i18n="c1.b">Type the plugin name or author into the registry.</p></div>
-    <div class="card"><div class="n">2</div><h3 data-i18n="c2.t">Read the level and flags</h3><p data-i18n="c2.b">C0–C3 tells you how much surface it has; the chips tell you which kind.</p></div>
-    <div class="card"><div class="n">3</div><h3 data-i18n="c3.t">Open the evidence</h3><p data-i18n="c3.b">Every flag cites a file and line. Disagree with one? The source is one click away.</p></div>
-  </div>
-</section>
-
-<section id="plugin">
-  <h2 data-i18n="plug.title">Use it inside dsh</h2>
-  <p class="lead" data-i18n="plug.b">The companion plugin answers the same question in the agent, while you are deciding whether to install something.</p>
-  <code class="snippet">dsh plugin add https://github.com/unStone/dsh-xray-plugin/releases/download/v0.1.0/dsh-xray-plugin-0.1.0.tgz</code>
-  <p style="margin-top:14px"><a class="btn sec" href="https://github.com/unStone/dsh-xray-plugin" data-i18n="plug.cta">Get the plugin</a></p>
-</section>
-
-<section id="collections">
-  <h2 data-i18n="coll.title">Browse by capability</h2>
-  <p class="lead" data-i18n="coll.b">Every plugin that can do a particular thing, in one list.</p>
-  <p class="coll-links">
-    <a href="c/runtime-patch.html">patch the runtime</a>
-    <a href="c/prompt-surface.html">rewrite the system prompt</a>
-    <a href="c/api-intercept.html">intercept API traffic</a>
-    <a href="c/subprocess.html">spawn subprocesses</a>
-    <a href="c/credentials.html">read credentials</a>
-    <a href="c/install-scripts.html">run code at install time</a>
-    <a href="c/minimal-surface.html">no notable surface</a>
-  </p>
-</section>
-
-<section id="faq">
-  <h2 data-i18n="faq.title">Questions people actually ask</h2>
-  <div class="faq">
-    <details><summary data-i18n="f1.q">Does C3 mean I should not install it?</summary><p data-i18n="f1.a">No. C3 means broad capability plus sensitive behavior — which is exactly what a desktop shell or a design tool legitimately needs. It means you should know, not that you should refuse.</p></details>
-    <details><summary data-i18n="f2.q">Is this malware detection?</summary><p data-i18n="f2.a">No. This is static capability analysis; it cannot establish intent, and we did not look for malice. A determined bad actor evades a static scanner easily. The gap we address is that nobody knows what ordinary plugins do.</p></details>
-    <details><summary data-i18n="f3.q">A flag on my plugin looks wrong. What now?</summary><p data-i18n="f3.a">Open an issue. Every flag cites the file and line it came from, so disputes are checkable. Rules get fixed in public and the next daily scan picks up the correction.</p></details>
-    <details><summary data-i18n="f4.q">How current is the data?</summary><p data-i18n="f4.a">A scheduled run rescans the ecosystem daily. Repositories that have not changed reuse their previous card, so new and updated plugins are what actually get re-read.</p></details>
-    <details><summary data-i18n="f5.q">Can I run the scanner myself?</summary><p data-i18n="f5.a">Yes — it is Apache-2.0 Python with no service dependency. Clone the repository and run discovery and the pipeline against your own list.</p></details>
-    <details><summary data-i18n="f6.q">Only dsh?</summary><p data-i18n="f6.a">For now. The capability model is not dsh-specific, and support for other plugin formats such as Abu-Cowork and Claude Code is on the roadmap.</p></details>
-  </div>
-</section>
-
-<section id="ecosystem">
-  <h2 data-i18n="eco.title">The rest of the ecosystem</h2>
-  <p class="lead" data-i18n="eco.b">dsh-xray only reads plugins. These are the projects it reads about.</p>
-  <div class="cards">
-    <a class="card link-card" href="https://github.com/deepseek-ai/deepseek-harness">
-      <h3>DeepSeek Harness <span class="star">156k★</span></h3><p data-i18n="eco.dsh">The agent runtime itself — everything is a plugin.</p></a>
-    <a class="card link-card" href="https://github.com/cordiverse/cordis">
-      <h3>Cordis <span class="star">5.9k★</span></h3><p data-i18n="eco.cordis">The plugin framework dsh is built on: contexts, services, typed events.</p></a>
-    <a class="card link-card" href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin">
-      <h3>awesome-dsh-plugin <span class="star">8.2k★</span></h3><p data-i18n="eco.awesome">The community-curated list of dsh plugins.</p></a>
-    <a class="card link-card" href="https://github.com/Noob-stupid/dsh-plugin-hub">
-      <h3>dsh-plugin-hub <span class="star">50★</span></h3><p data-i18n="eco.hub">A plugin manager panel: enable, disable and install from within dsh.</p></a>
-    <a class="card link-card" href="https://github.com/PM-Shawn/Abu-Cowork">
-      <h3>Abu-Cowork <span class="star">333★</span></h3><p data-i18n="eco.abu">A local-first open-source agent desktop app, with dsh integration in progress.</p></a>
-  </div>
-</section>
-
-<section id="badge">
-  <h2 data-i18n="badge.title">Nothing to hide? Show it.</h2>
-  <p class="lead" data-i18n="badge.b">Plugin authors: embed your capability badge. Users click through to the full evidence card.</p>
-  <div class="badge-demo"><span class="l">dsh-xray</span><span class="r">C2 · 4 flags</span></div>
-  <code class="snippet">[![dsh-xray](https://img.shields.io/endpoint?url=https%3A%2F%2Funstone.github.io%2Fdsh-xray%2Fbadge%2F&lt;owner&gt;__&lt;repo&gt;.json)](https://unstone.github.io/dsh-xray/registry.html#&lt;owner&gt;__&lt;repo&gt;)</code>
-</section>
-
-<section>
-  <h2 data-i18n="teams.title">For teams</h2>
-  <p class="lead" data-i18n="teams.b">Coming next: full-ecosystem coverage with daily diffs, a runtime-patch audit view, an install-gate plugin that blocks or asks on C2+ installs, multi-harness support (Abu-Cowork, Claude Code), and a private registry with org policy for enterprises.</p>
-  <p style="margin-top:14px"><a class="btn sec" href="https://github.com/unStone/dsh-xray#roadmap" data-i18n="teams.cta">Follow the roadmap</a></p>
-</section>
+  <section class="home-faq" id="faq">
+    <h2 data-i18n="faq.title">Common questions</h2>
+    <div class="faq">
+      <details>
+        <summary data-i18n="f1.q">Does "High permission" mean I should not install it?</summary>
+        <p data-i18n="f1.a">No. Desktop apps, TUI tools, and plugin markets genuinely need broad permissions. High permission simply means you should know what it can touch before installing.</p>
+      </details>
+      <details>
+        <summary data-i18n="f2.q">Do you execute plugin code or scan for malware?</summary>
+        <p data-i18n="f2.a">Never. dsh-xray only performs static code analysis and reports exact file:line facts. It measures capability surface, not author intent.</p>
+      </details>
+      <details id="badge">
+        <summary data-i18n="f3.q">How do authors add a badge or report a false positive?</summary>
+        <p>
+          <span data-i18n="f3.a">Click any plugin row and hit "Copy badge" for your README. If a finding looks wrong, open an issue with the cited file:line — rules are fixed publicly and picked up on the next daily scan.</span>
+          <code class="snippet">[![dsh-xray](https://img.shields.io/endpoint?url=https%3A%2F%2Funstone.github.io%2Fdsh-xray%2Fbadge%2F&lt;owner&gt;__&lt;repo&gt;.json)](https://unstone.github.io/dsh-xray/registry.html#&lt;owner&gt;__&lt;repo&gt;)</code>
+        </p>
+      </details>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <span data-i18n="foot.oss">Apache-2.0 · static analysis only · false positives:</span> <a href="https://github.com/unStone/dsh-xray/issues" data-i18n="foot.issue">open an issue</a>
+  <span><span data-i18n="foot.oss">Apache-2.0 · static analysis only · false positives:</span> <a href="https://github.com/unStone/dsh-xray/issues" data-i18n="foot.issue">open an issue</a></span>
+  <div class="foot-links">
+    <a href="guide/plugins.html" data-i18n="nav.guide">How it works</a>
+    <a href="guide/changelog.html" data-i18n="nav.changelog">Changelog</a>
+    <a href="c/runtime-patch.html" data-i18n="foot.collections">Browse by capability</a>
+  </div>
 </footer>
 </div>
 
-<script src="i18n.js"></script>
-<script>
-xray.applyStatic();
-xray.mountSwitcher(document.getElementById('langSwitch'));
-
-// FAQPage markup, generated from the active locale so it matches what readers see.
-(function () {
-  const qa = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].map(k => ({
-    '@type': 'Question',
-    name: xray.t(k + '.q'),
-    acceptedAnswer: { '@type': 'Answer', text: xray.t(k + '.a') },
-  }));
-  const el = document.createElement('script');
-  el.type = 'application/ld+json';
-  el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa });
-  document.head.appendChild(el);
-})();
-
-fetch('stats.json').then(r => {
-  if (!r.ok) throw new Error(`Statistics: HTTP ${r.status}`);
-  return r.json();
-}).then(d => {
-  document.getElementById('liveStat').textContent = xray.t('hero.stat', {
-    scanned: d.scanned, discovered: d.discovered || d.total, c3: d.levels['3'], c2: d.levels['2'], date: d.generated_at.slice(0, 16).replace('T', ' ')
-  });
-}).catch(error => {
-  document.getElementById('liveStat').textContent = xray.t('hero.statError');
-  console.error('Statistics failed', error);
-});
-</script>
+<!--HOME_BOOTSTRAP_START-->
+<script src="registry/i18n-0a1aeddd79d090f6f504.js"></script>
+<script type="application/json" id="homeBootstrap">{"version":1,"shard_format":2,"generated_at":"2026-12-29T09:32:06+00:00","total":40840,"scanned":40261,"discovered":43064,"levels":{"0":680,"1":761,"2":24143,"3":14677},"counts":{"all":40840,"low":1441,"0":680,"1":761,"2":24143,"3":14677,"plugin":37594,"plugin:low":22,"plugin:0":3,"plugin:1":19,"plugin:2":23020,"plugin:3":14552},"indexes":["registry/search-000-e2e54cb0dafde12ebb12.json","registry/search-001-80789f201ed8a7186964.json","registry/search-002-43a1fd2995afa819a22d.json","registry/search-003-f97052a4d7784c8ff659.json","registry/search-004-1ce1f28955d0181035d6.json","registry/search-005-65a048eaff56402f3e9d.json","registry/search-006-34f7d07001fd97936b1b.json","registry/search-007-966d22a3767f77889e49.json","registry/search-008-17e99ce539a864341600.json"],"details":{"00":"registry/detail-00-e2def4c09fe29dbfc1b5.json","01":"registry/detail-01-ea085080aecec102d72c.json","02":"registry/detail-02-4a389739f42f35d8cbf6.json","03":"registry/detail-03-fe23b4ffdc1bc70f4db7.json","04":"registry/detail-04-12aa2a1a6e4ae15561f3.json","05":"registry/detail-05-ca9afedb48a908d14de0.json","06":"registry/detail-06-dc17d087ee1c20a3d492.json","07":"registry/detail-07-48a4246dadec72ecc150.json","08":"registry/detail-08-cc4475700e7d7aecf664.json","09":"registry/detail-09-57fd99e035e185ad8ed9.json","0a":"registry/detail-0a-ad6cdaa3c95e32b09bae.json","0b":"registry/detail-0b-db4a9b915e34a4c87fb0.json","0c":"registry/detail-0c-7ed082bd11f625703c38.json","0d":"registry/detail-0d-16170793045749a08682.json","0e":"registry/detail-0e-95dc908fa51d92109a96.json","0f":"registry/detail-0f-8c09a3fec39f3413f721.json","10":"registry/detail-10-ff1ae1046d2e49e9c09c.json","11":"registry/detail-11-0de264457ab0242ce206.json","12":"registry/detail-12-9c06c1ddf712a8421154.json","13":"registry/detail-13-43183529ff219eadd90b.json","14":"registry/detail-14-71c9b5a8b77d728b22a8.json","15":"registry/detail-15-667fde2450fc6d1d6c77.json","16":"registry/detail-16-de7cde8176af9e207567.json","17":"registry/detail-17-db3e14b0d51d00f7b142.json","18":"registry/detail-18-09b01f2983bd658934c9.json","19":"registry/detail-19-321da755ce0ba7eefde8.json","1a":"registry/detail-1a-a63587f7ca69ddbee97d.json","1b":"registry/detail-1b-23b79905160221c34cef.json","1c":"registry/detail-1c-80b374ef9a964bd91b0b.json","1d":"registry/detail-1d-e576ba4d2edef27e8971.json","1e":"registry/detail-1e-ef5a5298d14a505920be.json","1f":"registry/detail-1f-bcaba4dbac22fe3ea4fd.json","20":"registry/detail-20-b7213bead360b08eca32.json","21":"registry/detail-21-ea34810589339029283a.json","22":"registry/detail-22-64e939a1b871e481b9c1.json","23":"registry/detail-23-deca635efd65a18bcf9c.json","24":"registry/detail-24-f7be7dd7ad30784e542c.json","25":"registry/detail-25-e7cb5774e4d1bb79c133.json","26":"registry/detail-26-64d8c6da12a3f52f01c8.json","27":"registry/detail-27-460d64f22fff978170bc.json","28":"registry/detail-28-5668adf16beb4a6812c6.json","29":"registry/detail-29-f866cfe17c26372a58b2.json","2a":"registry/detail-2a-a9271343786cee9e1f87.json","2b":"registry/detail-2b-24b22fb1a96104813da7.json","2c":"registry/detail-2c-8fd2e1c11b8f4ca064fe.json","2d":"registry/detail-2d-b9993e410208daa9df6c.json","2e":"registry/detail-2e-373d2a510705765999aa.json","2f":"registry/detail-2f-1d9fac862d4e9c664e32.json","30":"registry/detail-30-7b1490004c777fb7aead.json","31":"registry/detail-31-3091b13c05852ceeec49.json","32":"registry/detail-32-a444a66b9502457f8d13.json","33":"registry/detail-33-d83430be2b3cbad3c090.json","34":"registry/detail-34-2ec3d5bad5a0c8668737.json","35":"registry/detail-35-17d70a0425119a30b6b8.json","36":"registry/detail-36-17077570fc196ea9c919.json","37":"registry/detail-37-1934a2e500a295975df0.json","38":"registry/detail-38-face901985c2c525519d.json","39":"registry/detail-39-bf5ce86637e1bc8ff2e2.json","3a":"registry/detail-3a-cbf45ed2ec224e7fc54e.json","3b":"registry/detail-3b-7a98a2fcb65f1195a733.json","3c":"registry/detail-3c-b25c529e467e8a4f9956.json","3d":"registry/detail-3d-cf589e218b826b381b70.json","3e":"registry/detail-3e-0ebe4ec21bf455084f50.json","3f":"registry/detail-3f-258d10ed2010a1796a79.json"},"featured":[["PC2005-cloud/dsh-pet",7486,"DSH 桌面宠物：一行命令装好即用的透明动画小桌宠，支持多开、大小位置随心配置；还内置 DIY 素材链，能用 AI 视频自造专属宠物","plugin",3,["agentDefaultModel","commandUi","commands","connection","credentials","llm","locale","petApi7340","remote","slots","webServer"],["runtime_patch","exec","base64_decode","net_server","token_env"]],["MeteorNOX/DeepSeek-Balance-Whale-Widget",7772,"DeepSeek Harness（DSH）一只住在 DSH 界面右下角的小鲸鱼娘，帮你盯着DeepSeek账户余额。QQ弹弹，支持拖拽吸附、左吸附翻转、数字滚动动画，随界面自动启用，建议直接喊来你的dsh安装","plugin",2,[],["runtime_patch","exec_bundled","exec_tooling","base64_decode_bundled"]],["titanwings/distilly",27505,"Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.","skill",0,[],[]],["lingfengQAQ/webnovel-writer",8299,"长篇网文 AI 辅助创作工作台，本地管理设定、大纲与书稿，防遗忘防幻觉、断更无损恢复，支持百万字级连载。","skill",1,[],[]],["tw93/Mole",79370,"🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.","plugin",2,["skills"],["runtime_patch"]]],"tabs":{"low":[["mvanhorn/last30days-skill",88574,"The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.","skill",1,[],[]],["titanwings/distilly",27505,"Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.","skill",0,[],[]],["awesome-dsh-plugin/awesome-dsh-plugin",27252,"A curated list of plugins for DeepSeek Harness (dsh) · DeepSeek Harness 插件精选列表","skill",1,[],["exec_bundled","exec_tooling","base64_decode_tooling","exec_ref","token_env_tooling"]],["YaoApp/yao",8412,"✨ All your agents and workspaces in one place, on every device you own. Track tasks on a board, accessible from desktop, mobile, browser, or API. Self-hosted.","unrelated",0,[],[]],["lingfengQAQ/webnovel-writer",8299,"长篇网文 AI 辅助创作工作台，本地管理设定、大纲与书稿，防遗忘防幻觉、断更无损恢复，支持百万字级连载。","skill",1,[],[]],["foryourhealth111-pixel/Vibe-Skills",3896,"Intelligent Skill routing and workflow orchestration for AI agents — +21.12 pp reward, −29.6% tokens on SkillsBench with DeepSeekV4Flash-VE.","skill",0,[],[]]],"high":[["deepseek-ai/deepseek-harness",301470,"DeepSeek Harness: Everything is a Plugin.","plugin",3,[],["runtime_patch","install_script","exec","base64_decode","token_env","dev_surface"]],["tt-a1i/archify",115176,"Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An…","plugin",3,[],["runtime_patch","exec","base64_decode","net_server","token_env"]],["nexu-io/open-design",113932,"The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and…","plugin",3,[],["runtime_patch","install_script","exec","base64_decode","net_server","token_env"]],["Ebony-Vinyl/dsh-our-free-model",102796,"无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Anthropic / 接口，多账号路由、签…","plugin",3,["commands","credentials","llm","locale","slots","webServer"],["runtime_patch","exec","eval","base64_decode","net_server","token_env","token_env_tooling"]],["reactive-resume/reactive-resume",47034,"A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!","plugin",3,[],["runtime_patch","base64_decode","token_env"]],["Tencent/WeKnora",40226,"Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.","plugin",3,[],["runtime_patch","exec","eval","base64_decode","net_server","token_env"]]]}}</script>
+<script src="registry/home-0d0cab48554c3c52df7b.js"></script>
+<!--HOME_BOOTSTRAP_END-->
 </body>
 </html>
