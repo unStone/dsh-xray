@@ -1351,6 +1351,20 @@ def _discover_buckets(search_q, today, seen, out, workers=None):
     _run_search_queue(initial_tasks, seen, out, workers=workers, on_bucket_done=log_bucket)
 
 
+def _discover_delta(search_q, start_day, end_day, seen, out, workers=None):
+    if workers is None:
+        workers = SEARCH_WORKERS
+    # Seed one window per calendar day so delta fans out across workers at t=0
+    # instead of burning serial probe rounds splitting the multi-day span.
+    days = max(0, (end_day - start_day).days)
+    initial_tasks = [
+        ('window', idx, search_q, start_day + datetime.timedelta(days=idx),
+         start_day + datetime.timedelta(days=idx), 0, 'pushed')
+        for idx in range(days + 1)
+    ]
+    _run_search_queue(initial_tasks, seen, out, workers=workers)
+
+
 def walk(base_q, lo, hi, seen, out, depth=0, field='created', known_over_cap=False, workers=1):
     """Enumerate base_q within [lo, hi] on a date/datetime field, halving while over the cap."""
     if workers > 1:
@@ -1444,7 +1458,9 @@ def main(limit=None, mode='all'):
             # the node-id rename diff below.
             catalog = [repo.copy() for repo in previous]
             updates = []
-            walk(SEARCH_QUERY, today - datetime.timedelta(days=2), today, set(), updates, field='pushed')
+            _discover_delta(
+                SEARCH_QUERY, today - datetime.timedelta(days=2), today,
+                set(), updates, workers=SEARCH_WORKERS)
             out = merge(catalog, updates)
             print(f'delta: {len(updates)} pushed repo(s) merged into {len(out)}', flush=True)
         elif mode == 'renames':

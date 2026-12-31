@@ -25,7 +25,7 @@ on:
       shards:
         description: 'Parallel scan shards (ignored when probe_only is true)'
         type: choice
-        default: '4'
+        default: '6'
         options:
           - '1'
           - '2'
@@ -108,7 +108,7 @@ jobs:
           else:
               budget = 'all'
 
-          raw_shards = os.environ.get('XRAY_SHARDS', '').strip() or '4'
+          raw_shards = os.environ.get('XRAY_SHARDS', '').strip() or '6'
           shard_total = 1 if probe else int(raw_shards)
           if shard_total < 1 or shard_total > 16:
               raise SystemExit(f'Invalid shards: {raw_shards!r}')
