@@ -21,7 +21,7 @@ on:
       budget:
         description: 'Max repositories to fetch this run (integer or "all")'
         type: string
-        default: '2500'
+        default: '6000'
       shards:
         description: 'Parallel scan shards (ignored when probe_only is true)'
         type: choice
@@ -99,7 +99,7 @@ jobs:
           import os
 
           probe = os.environ.get('XRAY_PROBE_ONLY', '').lower() == 'true'
-          raw_budget = os.environ.get('XRAY_BUDGET', '').strip() or '2500'
+          raw_budget = os.environ.get('XRAY_BUDGET', '').strip() or '6000'
           if raw_budget != 'all':
               value = int(raw_budget)
               if value < 1:

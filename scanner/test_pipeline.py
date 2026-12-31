@@ -96,6 +96,83 @@ class PipelineTests(unittest.TestCase):
         with patch.object(pipeline, 'fetch_files', side_effect=AssertionError('fresh cache was refetched')):
             pipeline.main(workers=1)
 
+    def test_deterministic_skip_is_cached_until_push_or_schema_change(self):
+        repos = [
+            {'full_name': 'owner/no-code', 'stars': 1, 'description': 'empty', 'pushed_at': 't1'},
+            {'full_name': 'owner/bad-pkg', 'stars': 2, 'description': 'bom', 'pushed_at': 't1'},
+        ]
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+
+        def fail_deterministic(full_name, branch=None):
+            if full_name == 'owner/no-code':
+                raise ValueError('no scannable code')
+            raise ValueError('package.json: invalid package.json: Unexpected UTF-8 BOM')
+
+        with patch.object(pipeline, 'fetch_files', side_effect=fail_deterministic):
+            pipeline.main(workers=1)
+
+        first = json.loads((self.root / 'docs/data.json').read_text())
+        self.assertEqual(first['scanned'], 0)
+        self.assertEqual(first['total'], 2)
+        for plugin in first['plugins']:
+            self.assertEqual(plugin['level'], -1)
+            self.assertEqual(plugin['collect'], scan_core.COLLECT_VERSION)
+            self.assertEqual(plugin['refresh_status'], 'current')
+
+        repos[0]['stars'] = 9
+        repos[0]['description'] = 'updated empty'
+        repos[1]['stars'] = 5
+        repos[1]['description'] = 'updated bom'
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+
+        with patch.object(pipeline, 'fetch_files',
+                          side_effect=AssertionError('deterministic skip was refetched')):
+            pipeline.main(workers=1)
+
+        second = json.loads((self.root / 'docs/data.json').read_text())
+        self.assertEqual(second['scanned'], 0)
+        self.assertEqual(second['total'], 2)
+        by_repo = {p['repo']: p for p in second['plugins']}
+        self.assertEqual(by_repo['owner/no-code']['stars'], 9)
+        self.assertEqual(by_repo['owner/no-code']['description'], 'updated empty')
+        self.assertEqual(by_repo['owner/bad-pkg']['stars'], 5)
+        self.assertEqual(by_repo['owner/bad-pkg']['level'], -1)
+
+        # Sharded finalize must also skip scan_core.finalize() on cached skipped cards.
+        pipeline.finalize_dataset()
+
+        # A new push invalidates the cached skip and triggers a re-scan.
+        repos[0]['pushed_at'] = 't2'
+        (self.root / 'data/repos.json').write_text(json.dumps(repos))
+        valid_source = archive_input.ScanInput({'package.json': '{"name":"fixed"}'}, [], [])
+        with patch.object(pipeline, 'fetch_files', return_value=valid_source) as download:
+            pipeline.main(workers=1)
+        self.assertEqual(download.call_count, 1)
+        self.assertEqual(download.call_args.args[0], 'owner/no-code')
+        third = json.loads((self.root / 'docs/data.json').read_text())
+        self.assertEqual(third['scanned'], 1)
+        by_repo = {p['repo']: p for p in third['plugins']}
+        self.assertEqual(by_repo['owner/no-code']['status'], 'ok')
+        self.assertEqual(by_repo['owner/bad-pkg']['level'], -1)
+
+    def test_transient_skip_is_always_retried(self):
+        repo = {'full_name': 'owner/flaky', 'stars': 1, 'description': 'flaky', 'pushed_at': 't1'}
+        (self.root / 'data/repos.json').write_text(json.dumps([repo]))
+        with patch.object(pipeline, 'fetch_files',
+                          side_effect=ValueError('download failed for owner/flaky: refs/heads/main: curl exited 22')):
+            pipeline.main(workers=1)
+        first = json.loads((self.root / 'docs/data.json').read_text())
+        self.assertEqual(first['scanned'], 0)
+
+        valid_source = archive_input.ScanInput({'package.json': '{"name":"ok"}'}, [], [])
+        with patch.object(pipeline, 'fetch_files', return_value=valid_source) as download:
+            pipeline.main(workers=1)
+        self.assertEqual(download.call_count, 1)
+        second = json.loads((self.root / 'docs/data.json').read_text())
+        self.assertEqual(second['scanned'], 1)
+        self.assertEqual(second['plugins'][0]['status'], 'ok')
+        self.assertFalse(pipeline._is_cacheable_skip('skipped: analysis timeout after retry: timed out'))
+
     def test_budget_retains_old_version_and_marks_deferred_summary(self):
         repos = [{'full_name': f'owner/p{i}', 'stars': 2 - i, 'description': 'new', 'pushed_at': 'same'} for i in range(2)]
         (self.root / 'data/repos.json').write_text(json.dumps(repos))

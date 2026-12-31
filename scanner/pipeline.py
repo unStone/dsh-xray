@@ -37,11 +37,34 @@ def _write_if_changed(path, text):
     return True
 
 
+_DETERMINISTIC_SKIP_PREFIXES = (
+    'skipped: no scannable code',
+    'skipped: Archive metadata ',
+    'skipped: Unsafe archive path:',
+    'skipped: Unsupported hard link in archive:',
+    'skipped: Archive has ',
+)
+
+
+def _is_cacheable_skip(status):
+    """True for content-deterministic skips that cannot succeed until a new push or schema bump."""
+    if not isinstance(status, str) or not status.startswith('skipped: '):
+        return False
+    if status.startswith(_DETERMINISTIC_SKIP_PREFIXES):
+        return True
+    return (
+        'invalid package.json:' in status
+        or 'package.json must contain an object' in status
+        or 'is not valid JSON' in status
+    )
+
+
 def _mark_skipped(out, reason):
     out['status'] = f'skipped: {reason}'
     out.update({'type': 'unknown', 'level': -1, 'flags': [], 'injects': [], 'hooks': [],
                 'tool_regs': 0, 'domains': {}, 'env': {}, 'files_scanned': 0,
-                'manifest': None, 'install_scripts': {}, 'behaviors': {}})
+                'manifest': None, 'install_scripts': {}, 'behaviors': {},
+                'collect': scan_core.COLLECT_VERSION, 'refresh_status': 'current'})
     return out
 
 
@@ -154,13 +177,13 @@ def load_cached(slug):
 
 def _is_fresh(cached, repo):
     # Re-fetch when we have no card, when the repo moved on, when a
-    # previous run failed -- a transient failure should not be permanent --
-    # or when the card was collected under an older raw-field schema, which
-    # a re-derive below could not repair.
+    # previous run failed transiently -- a transient failure should not be
+    # permanent -- or when the card was collected under an older raw-field
+    # schema, which a re-derive below could not repair.
     return bool(
         cached
         and cached.get('pushed_at') == repo['pushed_at']
-        and cached.get('status') == 'ok'
+        and (cached.get('status') == 'ok' or _is_cacheable_skip(cached.get('status')))
         and cached.get('collect') == scan_core.COLLECT_VERSION
     )
 
@@ -278,7 +301,7 @@ def finalize_dataset(limit=None, budget=None, merge_dirs=None):
             cached['stars'] = r['stars']
             cached['description'] = r['description']
             cached['refresh_status'] = 'current'
-            results.append(scan_core.finalize(cached))
+            results.append(scan_core.finalize(cached) if cached.get('status') == 'ok' else cached)
         elif slug in merged_slugs and cached is not None:
             results.append(cached)
         else:
@@ -357,7 +380,7 @@ def main(limit=None, workers=8, budget=None, analysis_workers=None, shard=None,
                 # The card caches what was collected, not what it means: re-derive
                 # type/flags/level so a rule change reaches unchanged repositories
                 # on the next run instead of being trapped inside the cache.
-                results.append(scan_core.finalize(cached))
+                results.append(scan_core.finalize(cached) if cached.get('status') == 'ok' else cached)
         else:
             todo.append(r)
 
