@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areel-Fishball/dsh-fishball — capability card (C3) · dsh-xray</title>
+<meta name="description" content="Areel-Fishball/dsh-fishball is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, runs dynamic code.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Areel-Fishball__dsh-fishball.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Areel-Fishball/dsh-fishball — dsh plugin capability card">
+<meta property="og:description" content="Areel-Fishball/dsh-fishball is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, runs dynamic code.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Areel-Fishball__dsh-fishball.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-fishball", "identifier": "Areel-Fishball/dsh-fishball", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Areel-Fishball/dsh-fishball is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, runs dynamic code.", "codeRepository": "https://github.com/Areel-Fishball/dsh-fishball", "url": "https://unstone.github.io/dsh-xray/p/Areel-Fishball__dsh-fishball.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; Areel-Fishball/dsh-fishball</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>Areel-Fishball/dsh-fishball</h1>
+      <p class="sub">Fishball: an always-on personal assistant session for DeepSeek Harness. It gathers and sorts information, hands work to other sessions, and never writes local files.</p>
+      <p class="lede">★ 5+ ·
+         <a href="https://github.com/Areel-Fishball/dsh-fishball" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#Areel-Fishball__dsh-fishball">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×48 in authored code, e.g. dsh-fishball/spikes/s22-fishball-packages.mjs:8, dsh-fishball/spikes/s22-fishball-packages.mjs:8</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. test-support/src/primitives.mjs:43</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×26 in authored code, e.g. dsh-fishball/spikes/s33-close-prompt.mjs:94, dsh-fishball/packages/test-helpers/loopback.mjs:19</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">SPIKE_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">12 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>amenities/taskboard/src/tools.js:114</code> tool factory</li><li><code>dsh-fishball/packages/core/src/manager/check-session.js:47</code> tool factory</li><li><code>dsh-fishball/packages/core/src/manager/message-user.js:42</code> tool factory</li><li><code>dsh-fishball/packages/core/src/manager/skills.js:168</code> tool factory</li><li><code>dsh-fishball/packages/core/src/plugins/find-session.js:64</code> tool factory</li><li><code>dsh-fishball/packages/core/src/plugins/find-session.js:68</code> tool factory</li><li><code>dsh-fishball/packages/core/src/plugins/find-session.js:75</code> tool factory</li><li><code>dsh-fishball/packages/core/src/plugins/find-session.js:79</code> tool factory</li><li><code>dsh-fishball/packages/core/src/plugins/tools.js:22</code> tool factory</li><li><code>dsh-fishball/packages/core/src/plugins/tools.js:27</code> tool factory</li><li><code>dsh-fishball/packages/core/src/schedule/tools.js:166</code> tool factory</li><li><code>dsh-fishball/spikes/v3-s7c/adapter-plugin.mjs:328</code> tools.register</li><li><code>amenities/taskboard/index.js:103</code> Context or tools service passed to an unresolved helper</li><li><code>amenities/taskboard/index.js:106</code> Context or tools service passed to an unresolved helper</li><li><code>amenities/taskboard/index.js:122</code> Context or tools service passed to an unresolved helper</li><li><code>amenities/taskboard/index.js:308</code> Cannot establish the tools service binding</li><li><code>amenities/taskboard/index.js:309</code> Cannot establish the tools service binding</li><li><code>amenities/taskboard/index.js:346</code> Cannot establish the tools service binding</li><li><code>dsh-fishball-instance/packages/dsh-instance/src/child/provider-sync-target.js:181</code> Context or tools service passed to an unresolved helper</li><li><code>dsh-fishball/packages/core/src/bridge/index.js:822</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/main/index.js:212</code> Context or tools service passed to an unresolved helper</li><li><code>dsh-fishball/packages/core/src/main/index.js:1075</code> Context or tools service passed to an unresolved helper</li><li><code>dsh-fishball/packages/core/src/main/index.js:1091</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/main/index.js:1172</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/main/index.js:1173</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/main/index.js:1205</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/manager/check-session.js:81</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/manager/message-user.js:68</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/manager/skills.js:285</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/plugins/find-session.js:111</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/schedule/tools.js:223</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/src/task-tools.js:80</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/packages/core/ui/index.js:23</code> Context or tools service passed to an unresolved helper</li><li><code>dsh-fishball/spikes/instance-ext/probe.mjs:117</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/instance-ext/probe.mjs:121</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/p7-smoke.mjs:37</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s1-s2-tree-and-mask.mjs:49</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s1-s2-tree-and-mask.mjs:50</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s1-s2-tree-and-mask.mjs:85</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s11-s12-s17-approvals.mjs:45</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s14-brand-server.mjs:23</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s3-lifecycle-messaging.mjs:22</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s33-close-prompt.mjs:62</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s34-session-control.mjs:42</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s34-session-control.mjs:49</code> Cannot establish the tools service binding</li><li><code>dsh-fishball/spikes/s34-session-control.mjs:62</code> Cannot establish the tools service binding</li></ul><p class="lede">1507 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (32)</div><div class="kv"><span>agentDefaultModel</span><span>agents</span><span>authorization</span><span>compaction</span><span>configEditor</span><span>configForms</span><span>connection</span><span>credentials</span><span>layout</span><span>llm</span><span>loader</span><span>locale</span><span>mcpOAuthAdapter</span><span>nativeRuntime</span><span>pluginManager</span><span>pluginPackages</span><span>profileContext</span><span>remote</span><span>sessions</span><span>settings</span><span>shortcuts</span><span>slots</span><span>storage</span><span>storageDomain</span><span>systemPrompt</span><span>tools</span><span>uiConversation</span><span>uiSession</span><span>uiWorkspace</span><span>webServer</span><span>webStartup</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (9)</div><div class="kv"><span>agent/request</span><span>approval/request</span><span>credentials/record-updated</span><span>credentials/reference-updated</span><span>internal/error</span><span>llm/stream</span><span>plugin-manager/changed</span><span>plugin-manager/install-log</span><span>plugin-manager/install-state</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>SPIKE_PORT</span><span>SMOKE_PORT</span><span>S6_HOME</span><span>npm_config_userconfig</span><span>DSH_RUNTIME_ROOT</span><span>SPIKE_CONTEXT_WINDOW</span><span>SPIKE_REUSE_HOME</span><span>SMOKE_PHASE</span><span>BSK_HOME</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/Areel-Fishball__dsh-fishball.json)](https://unstone.github.io/dsh-xray/registry.html#Areel-Fishball__dsh-fishball)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

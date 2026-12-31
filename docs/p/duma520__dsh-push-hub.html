@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duma520/dsh-push-hub — capability card (C2) · dsh-xray</title>
+<meta name="description" content="duma520/dsh-push-hub is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/duma520__dsh-push-hub.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="duma520/dsh-push-hub — dsh plugin capability card">
+<meta property="og:description" content="duma520/dsh-push-hub is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/duma520__dsh-push-hub.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-push-hub", "identifier": "duma520/dsh-push-hub", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "duma520/dsh-push-hub is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/duma520/dsh-push-hub", "url": "https://unstone.github.io/dsh-xray/p/duma520__dsh-push-hub.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; duma520/dsh-push-hub</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>duma520/dsh-push-hub</h1>
+      <p class="sub">dsh-push-hub：DeepSeek Harness 推送中枢插件。把一条消息推到微信/飞书/钉钉/企业微信/QQ/Telegram/Slack/Discord/Matrix/群晖 Chat/邮件共 12 个通道，用一个工具搞定分块、重试、限流与失败判定。凭据只存本机、不入库。给需要把 AI 长任务结果主动推到手机或群里的人用。</p>
+      <p class="lede">★ 1+ ·
+         <a href="https://github.com/duma520/dsh-push-hub" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#duma520__dsh-push-hub">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (1 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 39 code files.</p><ul class="lede"><li><code>lib/index.js:202</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>layout</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>api.telegram.org</span><span>matrix.org</span><span>slack.com</span><span>discord.com</span><span>qyapi.weixin.qq.com</span><span>open.larksuite.com</span><span>open.feishu.cn</span><span>oapi.dingtalk.com</span><span>ilinkai.weixin.qq.com</span><span>api.sgroup.qq.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_PUSH_HUB_PROGRESS_PATH</span><span>PUSH_HUB_CONFIG</span><span>DSH_PROFILE_DIR</span><span>DSH_PUSH_HUB_FILES_DIR</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/duma520__dsh-push-hub.json)](https://unstone.github.io/dsh-xray/registry.html#duma520__dsh-push-hub)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>
