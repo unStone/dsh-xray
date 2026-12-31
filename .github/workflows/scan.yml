@@ -48,11 +48,15 @@ jobs:
       shards_json: ${{ steps.plan.outputs.shards_json }}
     steps:
       # Sparse checkout skips 80k+ generated files in docs/ during tests and discovery.
+      # docs/style.css is included for scanner/test_render_site.py stylesheet guard checks.
       - uses: actions/checkout@v7
         with:
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scanner
-            data
+            /.node-version
+            /scanner/
+            /data/
+            /docs/style.css
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
