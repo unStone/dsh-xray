@@ -376,6 +376,73 @@ class WalkAndPageReuseTests(unittest.TestCase):
                 discover._discover_buckets('topic:dsh-plugin', datetime.date(2026, 12, 28),
                                            set(), [], workers=4)
 
+    def test_discover_delta_fans_out_per_day_windows_concurrently_and_deduplicates(self):
+        today = datetime.date(2026, 12, 31)
+        start = today - datetime.timedelta(days=2)
+        lock = threading.Lock()
+        active = {'now': 0, 'peak': 0, 'initial_arrived': 0}
+        barrier = threading.Barrier(3, timeout=3)
+        queries = []
+
+        def fake_query(q, page=1):
+            with lock:
+                queries.append(q)
+                is_initial = q in (
+                    'topic:dsh-plugin archived:false pushed:2026-12-29..2026-12-29',
+                    'topic:dsh-plugin archived:false pushed:2026-12-30..2026-12-30',
+                    'topic:dsh-plugin archived:false pushed:2026-12-31..2026-12-31',
+                )
+                if is_initial:
+                    active['now'] += 1
+                    active['peak'] = max(active['peak'], active['now'])
+                    active['initial_arrived'] += 1
+                    should_sync = active['initial_arrived'] <= 3
+                else:
+                    should_sync = False
+            try:
+                if should_sync:
+                    barrier.wait()
+                if q == 'topic:dsh-plugin archived:false pushed:2026-12-29..2026-12-29':
+                    return {'total_count': 2, 'items': [
+                        api_repo('R_29', 'o/day-29'),
+                        api_repo('R_DUP', 'o/shared-dup'),
+                    ]}
+                if q == 'topic:dsh-plugin archived:false pushed:2026-12-30..2026-12-30':
+                    return {'total_count': 1500, 'items': []}
+                if q == 'topic:dsh-plugin archived:false pushed:2026-12-30T00:00:00Z..2026-12-30T11:59:59Z':
+                    return {'total_count': 2, 'items': [
+                        api_repo('R_30A', 'o/day-30-am'),
+                        api_repo('R_DUP', 'o/shared-dup'),
+                    ]}
+                if q == 'topic:dsh-plugin archived:false pushed:2026-12-30T12:00:00Z..2026-12-30T23:59:59Z':
+                    return {'total_count': 1, 'items': [
+                        api_repo('R_30B', 'o/day-30-pm'),
+                    ]}
+                if q == 'topic:dsh-plugin archived:false pushed:2026-12-31..2026-12-31':
+                    return {'total_count': 2, 'items': [
+                        api_repo('R_31', 'o/day-31'),
+                        api_repo('R_DUP', 'o/shared-dup'),
+                    ]}
+                raise AssertionError(f'unexpected query: {q}')
+            finally:
+                if is_initial:
+                    with lock:
+                        active['now'] -= 1
+
+        with patch.object(discover, 'query', fake_query):
+            seen, out = set(), []
+            discover._discover_delta(
+                'topic:dsh-plugin archived:false', start, today, seen, out, workers=4)
+
+        self.assertGreaterEqual(active['peak'], 3)
+        self.assertTrue(all('pushed:' in q for q in queries))
+        names = [r['full_name'] for r in out]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(
+            set(names),
+            {'o/day-29', 'o/day-30-am', 'o/day-30-pm', 'o/day-31', 'o/shared-dup'},
+        )
+
 
 class CanonicalNameTests(unittest.TestCase):
     def setUp(self):
