@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yl26114/dsh-gh-mirror — capability card (C2) · dsh-xray</title>
-<meta name="description" content="yl26114/dsh-gh-mirror is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt.">
+<meta name="description" content="yl26114/dsh-gh-mirror is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, dev script commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/yl26114__dsh-gh-mirror.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="yl26114/dsh-gh-mirror — dsh plugin capability card">
-<meta property="og:description" content="yl26114/dsh-gh-mirror is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt.">
+<meta property="og:description" content="yl26114/dsh-gh-mirror is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, dev script commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/yl26114__dsh-gh-mirror.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-gh-mirror", "identifier": "yl26114/dsh-gh-mirror", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yl26114/dsh-gh-mirror is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt.", "codeRepository": "https://github.com/yl26114/dsh-gh-mirror", "url": "https://unstone.github.io/dsh-xray/p/yl26114__dsh-gh-mirror.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-gh-mirror", "identifier": "yl26114/dsh-gh-mirror", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yl26114/dsh-gh-mirror is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, dev script commands.", "codeRepository": "https://github.com/yl26114/dsh-gh-mirror", "url": "https://unstone.github.io/dsh-xray/p/yl26114__dsh-gh-mirror.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr></tbody></table></div>
-    <p class="lede">3 static tool registration(s) across 7 code files.</p><ul class="lede"><li><code>index.js:147</code> tools.register</li><li><code>index.js:148</code> tools.register</li><li><code>index.js:149</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>gh.chjina.com</span><span>ghp.keleyaa.com</span><span>gh.catmak.name</span><span>ghfile.geekertao.top</span><span>github.boki.moe</span><span>gh-proxy.org</span><span>gh.ddlc.top</span><span>edgeone.gh-proxy.org</span><span>githubproxy.cc</span><span>gh.monlor.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. scripts/release.mjs:17, scripts/release.mjs:17</td></tr></tbody></table></div>
+    <p class="lede">3 static tool registration(s) across 9 code files.</p><ul class="lede"><li><code>index.js:147</code> tools.register</li><li><code>index.js:148</code> tools.register</li><li><code>index.js:149</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>gh.chjina.com</span><span>ghp.keleyaa.com</span><span>gh.catmak.name</span><span>ghfile.geekertao.top</span><span>github.boki.moe</span><span>gh-proxy.org</span><span>gh.ddlc.top</span><span>edgeone.gh-proxy.org</span><span>githubproxy.cc</span><span>gh.monlor.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>GH_MIRROR_CA</span><span>NODE_EXTRA_CA_CERTS</span><span>USERPROFILE</span><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -33,20 +33,20 @@
   <div class="detail-page-head">
     <div>
       <h1>zirscard/dsh-ocr</h1>
-      <p class="sub">OCR document recognition plugin for DeepSeek Harness: one doc_ocr tool for scanned PDFs/images — text, financial-table tie-out, contract clauses. RapidOCR, local.</p>
-      <p class="lede">★ 0 ·
+      <p class="sub">General-purpose document scanner for DeepSeek Harness (domain-agnostic): one doc_ocr tool turns PDFs/images into structured content — per-page text, table structure with self-consistency checks, and c</p>
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/zirscard/dsh-ocr" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#zirscard__dsh-ocr">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. runner.js:18, runner.js:130</td></tr></tbody></table></div>
-    <p class="lede">2 static tool registration(s) across 2 code files.</p><ul class="lede"><li><code>index.js:257</code> tools.register</li><li><code>index.js:318</code> tools.register</li></ul>
+    <p class="lede">2 static tool registration(s) across 2 code files.</p><ul class="lede"><li><code>index.js:265</code> tools.register</li><li><code>index.js:315</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>PYTHONPATH</span><span>DSH_HOME</span><span>DSH_OCR_PYTHON</span><span>DSH_OCR_MAX_CONCURRENT</span></div></div>
   </details>
   <div class="badge-bar">

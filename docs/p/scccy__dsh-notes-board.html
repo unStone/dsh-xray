@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>scccy/dsh-notes-board — capability card (C2) · dsh-xray</title>
-<meta name="description" content="scccy/dsh-notes-board is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>scccy/dsh-notes-board — capability card (C3) · dsh-xray</title>
+<meta name="description" content="scccy/dsh-notes-board is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/scccy__dsh-notes-board.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="scccy/dsh-notes-board — dsh plugin capability card">
-<meta property="og:description" content="scccy/dsh-notes-board is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="scccy/dsh-notes-board is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/scccy__dsh-notes-board.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-notes-board", "identifier": "scccy/dsh-notes-board", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "scccy/dsh-notes-board is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/scccy/dsh-notes-board", "url": "https://unstone.github.io/dsh-xray/p/scccy__dsh-notes-board.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-notes-board", "identifier": "scccy/dsh-notes-board", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "scccy/dsh-notes-board is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/scccy/dsh-notes-board", "url": "https://unstone.github.io/dsh-xray/p/scccy__dsh-notes-board.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>scccy/dsh-notes-board</h1>
-      <p class="sub">DeepSeek Harness 面板：把各工作区 .agents/notes 的工程决策笔记渲染成原版看板（承重墙 / 时间线 / 避坑智库 / 决策清单）</p>
+      <p class="sub">像 DSH 记录自己的决定那样记录工程决策：每次非平凡改动在 .agents/notes 下留一篇 Markdown（问题 / 决定 / 被否决的备选 / 后果），进 git、可像代码一样 review。五工具 + turn/end 钩子 + 随包技能；另附侧边栏看板（浏览层）。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/scccy/dsh-notes-board" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#scccy__dsh-notes-board">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 5 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>linux.do</span><span>fonts.googleapis.com</span></div></div>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. src/core/notes.js:24, src/core/notes.js:481</td></tr></tbody></table></div>
+    <p class="lede">2 static tool registration(s) across 27 code files.</p><ul class="lede"><li><code>src/host/notes.js:163</code> tools.register</li><li><code>src/host/notes.js:164</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/created</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>linux.do</span><span>fonts.googleapis.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>AGENT_NOTE_ROOT</span><span>AGENT_NOTES_ROOT</span><span>AGENT_NOTES_SKILL_DIR</span><span>DSH_HOME</span><span>AGENT_NOTE_CODE_ROOT</span><span>AGENT_NOTE_ARCHIVE_BASE_REF</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>tangdancol-jpg/dsh-pipeline</h1>
-      <p class="sub">DSH 多 AI 协作流水线插件：主对话只调度不干活，编写/测试/审核三权分立；含自建控制面板（任务/席位/归档/批量/悬浮会话预览）</p>
+      <p class="sub">DSH 多 AI 协作流水线插件：Superagent 接活，Pipeline 保交付 —— 三权分立、跳步拦截、多AI协调群聊（投票/打断/审批转发）、工具分配（矩阵冻结 + 临时授权）、五块政策版本与关单复评；41 个 pipeline_* 工具 / 171 套自测</p>
       <p class="lede">★ 1+ ·
          <a href="https://github.com/tangdancol-jpg/dsh-pipeline" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#tangdancol-jpg__dsh-pipeline">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">[&#x27;./cordis.patch.yml&#x27;, &#x27;./presets/generated/pipeline-presets.patch.yml&#x27;]</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. dashboard/server.mjs:31, dashboard/server.mjs:31</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. dashboard/server.mjs:64, dashboard/server.mjs:521</td></tr></tbody></table></div>
-    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>plugin/active/index.js:644</code> tools.register</li><li><code>plugin/active/index.js:761</code> Context or tools service passed to an unresolved helper</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>TEMP</span><span>TMP</span><span>DSH_PROFILE</span><span>DSH_DASHBOARD_DOCS</span><span>DSH_PIPELINE_DEST</span></div></div>
+    <p class="lede">1 static tool registration(s) across 505 code files.</p><ul class="lede"><li><code>plugin/active/index.js:662</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>TEMP</span><span>TMP</span><span>DSH_PROFILE</span><span>DSH_DASHBOARD_DOCS</span><span>DSH_PIPELINE_DEST</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lurenaerfa/dsh-skill-radar — capability card (C2) · dsh-xray</title>
+<meta name="description" content="lurenaerfa/dsh-skill-radar is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/lurenaerfa__dsh-skill-radar.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="lurenaerfa/dsh-skill-radar — dsh plugin capability card">
+<meta property="og:description" content="lurenaerfa/dsh-skill-radar is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/lurenaerfa__dsh-skill-radar.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-skill-radar", "identifier": "lurenaerfa/dsh-skill-radar", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lurenaerfa/dsh-skill-radar is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands.", "codeRepository": "https://github.com/lurenaerfa/dsh-skill-radar", "url": "https://unstone.github.io/dsh-xray/p/lurenaerfa__dsh-skill-radar.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; lurenaerfa/dsh-skill-radar</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>lurenaerfa/dsh-skill-radar</h1>
+      <p class="sub">DSH 提词器插件：根据会话内容与本机已安装的技能、斜杠命令、工具和预设，在侧边栏提示下一步该调用什么以及怎么用（如 /in-your-own-words、/compact）；不改会话、不自动发送。安装：DSH 插件页 → 添加插件 → github:lurenaerfa/dsh-skill-radar</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/lurenaerfa/dsh-skill-radar" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#lurenaerfa__dsh-skill-radar">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×5 in development tooling the package does not ship, e.g. scripts/e2e-web.mjs:23, scripts/e2e-web.mjs:23</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 35 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (15)</div><div class="kv"><span>agentPresets</span><span>agents</span><span>commands</span><span>connection</span><span>conversation</span><span>locale</span><span>sessionQuery</span><span>sessionSkillCatalog</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>tools</span><span>uiSession</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>DSH_PROFILE</span><span>DSH_HOME</span><span>DSH_INSTALL_DIR</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/lurenaerfa__dsh-skill-radar.json)](https://unstone.github.io/dsh-xray/registry.html#lurenaerfa__dsh-skill-radar)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

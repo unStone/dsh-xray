@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zzm1234560621-prog/dsh-delegate — capability card (C3) · dsh-xray</title>
+<meta name="description" content="zzm1234560621-prog/dsh-delegate is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, network server (build output), reads credentials.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/zzm1234560621-prog__dsh-delegate.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="zzm1234560621-prog/dsh-delegate — dsh plugin capability card">
+<meta property="og:description" content="zzm1234560621-prog/dsh-delegate is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, network server (build output), reads credentials.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/zzm1234560621-prog__dsh-delegate.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-delegate", "identifier": "zzm1234560621-prog/dsh-delegate", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "zzm1234560621-prog/dsh-delegate is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, network server (build output), reads credentials.", "codeRepository": "https://github.com/zzm1234560621-prog/dsh-delegate", "url": "https://unstone.github.io/dsh-xray/p/zzm1234560621-prog__dsh-delegate.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; zzm1234560621-prog/dsh-delegate</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>zzm1234560621-prog/dsh-delegate</h1>
+      <p class="sub">Let Claude Desktop, Claude Code and Codex delegate self-contained tasks to a local DeepSeek Harness (DSH) subagent over MCP: parallel fan-out with per-task write scopes, async jobs that outlive host t</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/zzm1234560621-prog/dsh-delegate" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#zzm1234560621-prog__dsh-delegate">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. bin/dsh-delegate.js:118, bin/dsh-delegate.js:122</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×4 in build output only, e.g. lib/mcp-http.js:339, lib/ui.js:525</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DEEPSEEK_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 67 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>schemas.microsoft.com</span><span>api.deepseek.com</span><span>opencode.ai</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>LOCALAPPDATA</span><span>APPDATA</span><span>CLAUDE_CONFIG_DIR</span><span>ComSpec</span><span>DSH_DELEGATE_APP</span><span>USERDOMAIN</span><span>DSH_DELEGATE_PERMISSION_MODE</span><span>DSH_DELEGATE_APPROVAL_POLICY</span><span>ProgramFiles</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/zzm1234560621-prog__dsh-delegate.json)](https://unstone.github.io/dsh-xray/registry.html#zzm1234560621-prog__dsh-delegate)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

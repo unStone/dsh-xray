@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glentao-dev/deepseek-harness-workspace — capability card (C3) · dsh-xray</title>
+<meta name="description" content="glentao-dev/deepseek-harness-workspace is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, dev script base64.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/glentao-dev__deepseek-harness-workspace.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="glentao-dev/deepseek-harness-workspace — dsh plugin capability card">
+<meta property="og:description" content="glentao-dev/deepseek-harness-workspace is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, dev script base64.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/glentao-dev__deepseek-harness-workspace.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "deepseek-harness-workspace", "identifier": "glentao-dev/deepseek-harness-workspace", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "glentao-dev/deepseek-harness-workspace is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, dev script base64.", "codeRepository": "https://github.com/glentao-dev/deepseek-harness-workspace", "url": "https://unstone.github.io/dsh-xray/p/glentao-dev__deepseek-harness-workspace.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; glentao-dev/deepseek-harness-workspace</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>glentao-dev/deepseek-harness-workspace</h1>
+      <p class="sub">Unified DeepSeek Harness workspace: UI components, screenshot plugin, installers and merged DSH projects (glentao-dev)</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/glentao-dev/deepseek-harness-workspace" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#glentao-dev__deepseek-harness-workspace">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Dev script base64</strong><span>Base64 decoding appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Dev script credentials</strong><span>Credential env reads appear only in unshipped dev scripts.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×18 in authored code, e.g. components/dsh-ui-patch/main_extra.js:123, projects/dsh-capability-pack/tools/doctor.mjs:20</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. projects/dsh-chat-detach/scripts/validate.mjs:36</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. projects/awesome-dsh-plugin/scripts/check-submission.mjs:194</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. projects/dsh-local-ai/gh-route-proxy.mjs:70, projects/dsh-local-ai/speed-proxy.mjs:72</td></tr><tr><td>Dev script credentials</td><td><code class="flag-id">token_env_tooling</code></td><td class="ev-path">in development tooling the package does not ship: GITHUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">4 static tool registration(s) across 99 code files.</p><ul class="lede"><li><code>components/dsh-plugin-screenshot/lib/index.js:222</code> tools.register</li><li><code>components/dsh-plugin-screenshot/lib/index.js:305</code> tools.register</li><li><code>components/dsh-plugin-screenshot/lib/index.js:348</code> tools.register</li><li><code>projects/dsh-capability-pack/index.js:321</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>layout</span><span>locale</span><span>sessions</span><span>skills</span><span>slots</span><span>tools</span><span>uiWorkspace</span><span>webServer</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>dispose</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>codeload.github.com</span><span>awesome-dsh-plugin.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>LOCALAPPDATA</span><span>DSH_PROFILE</span><span>USERPROFILE</span><span>PATHEXT</span><span>ComSpec</span><span>DSH_FS_MCP_ROOT</span><span>DSH_PNPM</span><span>RUSTYARD_BIN</span><span>PROXY_PORT</span><span>PIN_HOSTS</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/glentao-dev__deepseek-harness-workspace.json)](https://unstone.github.io/dsh-xray/registry.html#glentao-dev__deepseek-harness-workspace)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

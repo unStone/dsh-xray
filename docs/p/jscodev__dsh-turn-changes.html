@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×6 in development tooling the package does not ship, e.g. scripts/tag.mjs:2, scripts/tag.mjs:2</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 41 code files.</p>
+    <p class="lede">0 static tool registration(s) across 26 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>configForms</span><span>fs</span><span>locale</span><span>sessions</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Hooks (9)</div><div class="kv"><span>agent/turn-stopping</span><span>fs/delete-intent</span><span>fs/edit-intent</span><span>fs/write-intent</span><span>session/created</span><span>session/disposed</span><span>session/event</span><span>tools/execute</span><span>tools/pre-execute</span></div></div>
   </details>
   <div class="badge-bar">

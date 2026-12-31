@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>miorin-chan/dsh-dictation-refine</h1>
-      <p class="sub">Refine dictated drafts with glossary terms; automatic cleanup works only with Qwen, while manual refinement works for any draft.</p>
+      <p class="sub">Refine dictated text on demand or automatically with Apple, local offline models or a selected DSH model, with reversible edits.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/miorin-chan/dsh-dictation-refine" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#miorin-chan__dsh-dictation-refine">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. src/lib/apple.ts:1, src/lib/apple.ts:48</td></tr></tbody></table></div>
-    <p class="lede">2 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/host/automatic.ts:342</code> tools.register</li><li><code>src/lib/glossary-host.ts:325</code> tools.register</li><li><code>src/client/index.ts:18</code> Context or tools service passed to an unresolved helper</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>locale</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>miorin/speech/transform</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>pypi.org</span><span>api.github.com</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×3 in build output only, e.g. src/lib/apple.ts:1, src/lib/apple.ts:95</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/host/index.ts:254</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/index.ts:279</code> Context or tools service passed to an unresolved helper</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>connection</span><span>locale</span><span>slots</span><span>storageDomain</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>miorin/dictation-refine/plan</span><span>miorin/dictation-refine/post-process</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>huggingface.co</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_HOME</span><span>DR_LLAMA_BINDING</span><span>DR_LLAMA_CPU_BINDING</span><span>DR_MODEL_PATH</span><span>DR_CPU_ONLY</span><span>DR_GPU_LAYERS</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

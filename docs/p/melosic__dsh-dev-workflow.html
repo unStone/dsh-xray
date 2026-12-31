@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>melosic/dsh-dev-workflow</h1>
-      <p class="sub"></p>
+      <p class="sub">Git workflow rules for DeepSeek Harness agents</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/melosic/dsh-dev-workflow" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#melosic__dsh-dev-workflow">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×12 in authored code, e.g. scripts/ci-checks.mjs:98, scripts/ci-checks.mjs:98</td></tr></tbody></table></div>
-    <p class="lede">4 static tool registration(s) across 64 code files.</p><ul class="lede"><li><code>src/index.ts:213</code> tools.register</li><li><code>src/index.ts:214</code> tools.register</li><li><code>src/tools/check-commit-message.ts:191</code> tool factory</li><li><code>src/tools/check-doc-sync.ts:319</code> tool factory</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>configForms</span><span>locale</span><span>remote</span><span>skills</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>PR_TITLE</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×18 in authored code, e.g. scripts/ci-checks.mjs:123, scripts/ci-checks.mjs:123</td></tr></tbody></table></div>
+    <p class="lede">4 static tool registration(s) across 70 code files.</p><ul class="lede"><li><code>src/index.ts:235</code> tools.register</li><li><code>src/index.ts:236</code> tools.register</li><li><code>src/tools/check-commit-message.ts:191</code> tool factory</li><li><code>src/tools/check-doc-sync.ts:305</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>configForms</span><span>locale</span><span>remote</span><span>settings</span><span>skills</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>PR_TITLE</span><span>GITHUB_REPOSITORY</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

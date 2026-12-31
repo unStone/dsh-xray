@@ -33,20 +33,20 @@
   <div class="detail-page-head">
     <div>
       <h1>KillPeterZhu/AI-Video-Generation-Workstation</h1>
-      <p class="sub">Movies (dsh-sandai-video) — DeepSeek Harness 独立 AI 视频创作工作台插件：支持 9:16 工程大厅、无限画布多节点并发生成（Sand AI / 多厂商 API）、独立工程素材库与内置创作 Agent。</p>
+      <p class="sub">Movies (dsh-sandai-video) — DeepSeek Harness 独立 AI 视频创作工作台插件：支持 9:16 工程大厅、无限画布多节点并发生成（ 多厂商 API）、独立工程素材库与内置创作 Agent。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/KillPeterZhu/AI-Video-Generation-Workstation" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#KillPeterZhu__AI-Video-Generation-Workstation">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/index.js:7</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/build-client.mjs:4, scripts/build-client.mjs:4</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×4 in build output only, e.g. lib/index.js:2140, lib/index.js:2288</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">SAND_API_KEY</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 18 code files.</p>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×3 in build output only, e.g. lib/index.js:7, lib/index.js:1881</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/build-client.mjs:4, scripts/build-client.mjs:4</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×4 in build output only, e.g. lib/index.js:2293, lib/index.js:2465</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">SAND_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 17 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>layout</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.sandai.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>SAND_API_KEY</span><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">

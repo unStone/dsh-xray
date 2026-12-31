@@ -34,19 +34,19 @@
     <div>
       <h1>monster-30cl/dsh-db-workspace</h1>
       <p class="sub">让dsh更简单的连接数据库</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/monster-30cl/dsh-db-workspace" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#monster-30cl__dsh-db-workspace">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. database-process.js:1, reveal.js:1</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. client.js:213, client/DatabasePage.tsx:243</td></tr></tbody></table></div>
-    <p class="lede">4 static tool registration(s) across 26 code files.</p><ul class="lede"><li><code>index.js:250</code> tools.register</li><li><code>index.js:273</code> tools.register</li><li><code>index.js:300</code> tools.register</li><li><code>index.js:318</code> tools.register</li></ul>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. database-process.js:1, driver-manager.js:16</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. client.js:213, client/DatabasePage.tsx:247</td></tr></tbody></table></div>
+    <p class="lede">4 static tool registration(s) across 27 code files.</p><ul class="lede"><li><code>index.js:282</code> tools.register</li><li><code>index.js:305</code> tools.register</li><li><code>index.js:332</code> tools.register</li><li><code>index.js:350</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (12)</div><div class="kv"><span>commands</span><span>connection</span><span>layout</span><span>locale</span><span>remote</span><span>shortcuts</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>uiSession</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>DSH_HOME</span><span>DSH_DB_CONFIG_PATH</span><span>DSH_DB_DRIVER_DIRECTORY</span><span>DSH_PROFILE</span><span>SystemRoot</span></div></div>
   </details>
   <div class="badge-bar">

@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×24 in authored code, e.g. scripts/check-coding.mjs:4, scripts/check-coding.mjs:4</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>hybrid-shell-preset/guard/tool-adapter.js:113</code> Cannot establish the tools service binding</li></ul>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>hybrid-shell-preset/guard/tool-adapter.js:159</code> Cannot establish the tools service binding</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>agentPresets</span><span>fs</span><span>shellEnv</span><span>tools</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>fs/observed</span><span>tools/execute</span><span>tools/post-execute</span><span>tools/pre-execute</span><span>tools/result</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>SystemRoot</span><span>LOCALAPPDATA</span><span>DSH_CHECK_NODE</span><span>ProgramFiles</span><span>DSH_HYBRID_BIN</span><span>CODEX_THREAD_ID</span><span>CODEX_SESSION_ID</span><span>DSH_SHELL</span><span>DSH_CHECK_HOME</span></div></div>
   </details>
   <div class="badge-bar">

@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>mjyoke1111/dsh-workbuddy-pro</h1>
-      <p class="sub">Smart multi-account WorkBuddy and CodeBuddy provider for DeepSeek Harness (Desktop, Web, CLI, DSH-Go): credit-expiry routing, scoped cooldowns, telemetry, and mobile console.</p>
+      <p class="sub">Smart multi-account WorkBuddy/CodeBuddy provider for DeepSeek Harness with credit-expiry routing, lock-hardened cooldowns, Rust N-API v3 engine (5.03x SSE, 2.75x scoring), and 382 dual-mode tests.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/mjyoke1111/dsh-workbuddy-pro" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#mjyoke1111__dsh-workbuddy-pro">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×10 in development tooling the package does not ship, e.g. scripts/build-market-index.mjs:2, scripts/build-market-index.mjs:2</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. src/shim.ts:356, src/shim.ts:365</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 88 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>commands</span><span>llm</span><span>locale</span><span>remote</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>www.workbuddy.ai</span><span>copilot.tencent.com</span><span>www.codebuddy.cn</span><span>www.workbuddy.cn</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×10 in development tooling the package does not ship, e.g. scripts/build-market-index.mjs:2, scripts/build-market-index.mjs:2</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. src/shim.ts:357, src/shim.ts:366</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 91 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>commands</span><span>dshGo</span><span>llm</span><span>locale</span><span>modelDirectories</span><span>remote</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>www.workbuddy.ai</span><span>copilot.tencent.com</span><span>www.codebuddy.cn</span><span>www.workbuddy.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>WBPRO_FORCE_JS</span><span>WBPRO_NATIVE_PATH</span><span>DSH_LOCALE</span><span>LC_ALL</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

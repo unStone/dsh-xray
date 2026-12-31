@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>BR-PC/dsh-flash-anchor</h1>
-      <p class="sub">DSH会话内容搜索插件，跨会话内容高速搜索及定位，支持搜索模型输入:思维链、正文、工具调用、文件；用户输入:正文、文件</p>
+      <p class="sub">DSH插件 | DSH跨会话搜索，全文搜索及定位，快速，点击结果直接跳转到命中段落，纯本地，无网络请求</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/BR-PC/dsh-flash-anchor" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#BR-PC__dsh-flash-anchor">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. search-pool.js:71, search-pool.js:142</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×2 in authored code, e.g. test-locate.mjs:421, test-prefs.mjs:46</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:63</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>connection</span><span>locale</span><span>sessionQuery</span><span>sessions</span><span>slots</span><span>uiWorkspace</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_HOME</span><span>DSH_SESSIONS</span><span>DSH_ANCHOR_MAX</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×5 in authored code, e.g. run-tests.mjs:4, run-tests.mjs:4</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×3 in authored code, e.g. test-locate.mjs:424, test-prefs.mjs:46</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:128</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>connection</span><span>locale</span><span>sessionQuery</span><span>sessions</span><span>slots</span><span>uiWorkspace</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>session/event</span><span>workspace/session-archived</span><span>workspace/session-unarchiving</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_HOME</span><span>DSH_SESSIONS</span><span>DSH_ANCHOR_MAX</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

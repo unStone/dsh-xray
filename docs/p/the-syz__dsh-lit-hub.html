@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the-syz/dsh-lit-hub — capability card (C3) · dsh-xray</title>
+<meta name="description" content="the-syz/dsh-lit-hub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, base64 decode (build output).">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/the-syz__dsh-lit-hub.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="the-syz/dsh-lit-hub — dsh plugin capability card">
+<meta property="og:description" content="the-syz/dsh-lit-hub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, base64 decode (build output).">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/the-syz__dsh-lit-hub.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-lit-hub", "identifier": "the-syz/dsh-lit-hub", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "the-syz/dsh-lit-hub is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, base64 decode (build output).", "codeRepository": "https://github.com/the-syz/dsh-lit-hub", "url": "https://unstone.github.io/dsh-xray/p/the-syz__dsh-lit-hub.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; the-syz/dsh-lit-hub</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>the-syz/dsh-lit-hub</h1>
+      <p class="sub">DeepSeek Harness 文献库插件：本地 PDF 库、收件箱整理、内置阅读与伴读、Zotero / IMA / Obsidian 同步与引用导出</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/the-syz/dsh-lit-hub" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#the-syz__dsh-lit-hub">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×17 in build output only, e.g. dist/host.js:3, dist/host.js:120</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×8 in development tooling the package does not ship, e.g. scripts/check.mjs:2, scripts/check.mjs:2</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×1 in build output only, e.g. vendor/paper-reader/reader/vendor/pdf.min.mjs:26</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×2 in build output only, e.g. vendor/paper-reader/dist/harness-translate.js:83, vendor/paper-reader/dist/harness-translate.js:177</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_EMBED_API_KEY, GH_TOKEN, GITHUB_TOKEN, IMA_API_KEY, IMA_OPENAPI_APIKEY, TYPESAFE_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">14 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dist/lit-tools.js:22</code> tools.register</li><li><code>dist/lit-tools.js:22</code> tool factory</li><li><code>dist/lit-tools.js:97</code> tools.register</li><li><code>dist/lit-tools.js:97</code> tool factory</li><li><code>vendor/paper-reader/dist/tools.js:97</code> tools.register</li><li><code>vendor/paper-reader/dist/tools.js:97</code> tool factory</li><li><code>vendor/paper-reader/dist/tools.js:137</code> tools.register</li><li><code>vendor/paper-reader/dist/tools.js:137</code> tool factory</li><li><code>vendor/paper-reader/dist/tools.js:207</code> tools.register</li><li><code>vendor/paper-reader/dist/tools.js:207</code> tool factory</li><li><code>vendor/paper-reader/dist/tools.js:385</code> tools.register</li><li><code>vendor/paper-reader/dist/tools.js:385</code> tool factory</li><li><code>vendor/paper-reader/dist/tools.js:447</code> tools.register</li><li><code>vendor/paper-reader/dist/tools.js:447</code> tool factory</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (14)</div><div class="kv"><span>agentDefaultModel</span><span>connection</span><span>layout</span><span>llm</span><span>locale</span><span>sessionController</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>tools</span><span>uiWorkspace</span><span>webServer</span><span>workspaceController</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>api.crossref.org</span><span>mineru.net</span><span>api.zotero.org</span><span>api.github.com</span><span>foo.bar</span><span>api.openalex.org</span><span>doi.org</span><span>ima.qq.com</span><span>docs.astral.sh</span><span>pypi.tuna.tsinghua.edu.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>ZOTERO_USER_ID</span><span>ZOTERO_API_KEY</span><span>DSH_HOME</span><span>IMA_BASE_URL</span><span>IMA_OPENAPI_CLIENTID</span><span>IMA_CLIENT_ID</span><span>IMA_OPENAPI_APIKEY</span><span>IMA_API_KEY</span><span>APPDATA</span><span>USERPROFILE</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/the-syz__dsh-lit-hub.json)](https://unstone.github.io/dsh-xray/registry.html#the-syz__dsh-lit-hub)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

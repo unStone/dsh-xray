@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronicle-IRAS/dsh-wandao — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Chronicle-IRAS/dsh-wandao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta name="description" content="Chronicle-IRAS/dsh-wandao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Chronicle-IRAS__dsh-wandao.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Chronicle-IRAS/dsh-wandao — dsh plugin capability card">
-<meta property="og:description" content="Chronicle-IRAS/dsh-wandao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:description" content="Chronicle-IRAS/dsh-wandao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Chronicle-IRAS__dsh-wandao.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wandao", "identifier": "Chronicle-IRAS/dsh-wandao", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Chronicle-IRAS/dsh-wandao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/Chronicle-IRAS/dsh-wandao", "url": "https://unstone.github.io/dsh-xray/p/Chronicle-IRAS__dsh-wandao.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wandao", "identifier": "Chronicle-IRAS/dsh-wandao", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Chronicle-IRAS/dsh-wandao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.", "codeRepository": "https://github.com/Chronicle-IRAS/dsh-wandao", "url": "https://unstone.github.io/dsh-xray/p/Chronicle-IRAS__dsh-wandao.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. scripts/bundle-runtime.mjs:4, scripts/bundle-runtime.mjs:4</td></tr></tbody></table></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. scripts/bundle-runtime.mjs:4, scripts/bundle-runtime.mjs:4</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. scripts/installed-smoke.mjs:15</td></tr></tbody></table></div>
     <p class="lede">32 static tool registration(s) across 40 code files.</p><ul class="lede"><li><code>dist/index.js:84</code> tools.register</li><li><code>dist/index.js:84</code> tool factory</li><li><code>dist/index.js:101</code> tools.register</li><li><code>dist/index.js:101</code> tool factory</li><li><code>dist/index.js:130</code> tools.register</li><li><code>dist/index.js:130</code> tool factory</li><li><code>dist/index.js:145</code> tools.register</li><li><code>dist/index.js:145</code> tool factory</li><li><code>dist/index.js:163</code> tools.register</li><li><code>dist/index.js:163</code> tool factory</li><li><code>dist/index.js:176</code> tools.register</li><li><code>dist/index.js:176</code> tool factory</li><li><code>dist/index.js:182</code> tools.register</li><li><code>dist/index.js:182</code> tool factory</li><li><code>dist/index.js:191</code> tools.register</li><li><code>dist/index.js:191</code> tool factory</li><li><code>src/index.ts:91</code> tools.register</li><li><code>src/index.ts:91</code> tool factory</li><li><code>src/index.ts:109</code> tools.register</li><li><code>src/index.ts:109</code> tool factory</li><li><code>src/index.ts:133</code> tools.register</li><li><code>src/index.ts:133</code> tool factory</li><li><code>src/index.ts:149</code> tools.register</li><li><code>src/index.ts:149</code> tool factory</li><li><code>src/index.ts:168</code> tools.register</li><li><code>src/index.ts:168</code> tool factory</li><li><code>src/index.ts:182</code> tools.register</li><li><code>src/index.ts:182</code> tool factory</li><li><code>src/index.ts:189</code> tools.register</li><li><code>src/index.ts:189</code> tool factory</li><li><code>src/index.ts:199</code> tools.register</li><li><code>src/index.ts:199</code> tool factory</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>connection</span><span>jobs</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>WANDAO_TEST_PYTHON</span><span>npm_execpath</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>connection</span><span>jobs</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>WANDAO_TEST_PYTHON</span><span>npm_execpath</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

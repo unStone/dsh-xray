@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>Ryuu-64/dsh-answered-questions</h1>
-      <p class="sub">Review answered questions in DeepSeek Harness (DSH): keep all options, selected answers, and free text visible, including dsh-choice cards.</p>
+      <p class="sub">Review AI questions in the original DeepSeek Harness chat. See every option, your selections, and free text, including saved dsh-choice cards.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Ryuu-64/dsh-answered-questions" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Ryuu-64__dsh-answered-questions">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/e2e.mjs:4, scripts/e2e.mjs:41</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/fixture-model.mjs:49</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 19 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>agents</span><span>connection</span><span>locale</span><span>sessionProjections</span><span>sessionQuery</span><span>slots</span><span>typert</span><span>uiConversation</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/inbox/claimed</span><span>agent/inbox/discarded</span><span>session/event</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. scripts/e2e.mjs:4, scripts/e2e.mjs:4</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/fixture-model.mjs:49</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 21 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (10)</div><div class="kv"><span>agents</span><span>connection</span><span>locale</span><span>remote</span><span>sessionProjections</span><span>sessionQuery</span><span>slots</span><span>typert</span><span>uiConversation</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/inbox/claimed</span><span>agent/inbox/discarded</span><span>session/event</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

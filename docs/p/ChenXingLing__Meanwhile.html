@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChenXingLing/Meanwhile — capability card (C2) · dsh-xray</title>
+<meta name="description" content="ChenXingLing/Meanwhile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, runs dynamic code, decodes base64 payloads, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/ChenXingLing__Meanwhile.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChenXingLing/Meanwhile — dsh plugin capability card">
+<meta property="og:description" content="ChenXingLing/Meanwhile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, runs dynamic code, decodes base64 payloads, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/ChenXingLing__Meanwhile.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Meanwhile", "identifier": "ChenXingLing/Meanwhile", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ChenXingLing/Meanwhile is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, runs dynamic code, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/ChenXingLing/Meanwhile", "url": "https://unstone.github.io/dsh-xray/p/ChenXingLing__Meanwhile.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; ChenXingLing/Meanwhile</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>ChenXingLing/Meanwhile</h1>
+      <p class="sub">此间·Meanwhile：面向DSH AuraBot QQ聊天机器人的自主生活整合「在你与我交谈的间隙，生活从未停止」</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/ChenXingLing/Meanwhile" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#ChenXingLing__Meanwhile">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Not a plugin — depends on dsh packages but declares no plugin manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×26 in authored code, e.g. AuraBot-TestBench/compare.mjs:3, AuraBot-TestBench/compare.mjs:3</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×2 in authored code, e.g. extras/install.mjs:65, scripts/panel.mjs:7</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. AuraBot-TestBench/artwork.mjs:15</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. AuraBot-TestBench/bench.mjs:387, AuraBot-TestBench/bench.mjs:443</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 96 code files.</p>
+    <div class="kv-group"><div class="kv-label">Outbound domains (9)</div><div class="kv"><span>schemas.openxmlformats.org</span><span>zh.moegirl.org.cn</span><span>tieba.baidu.com</span><span>www.zhihu.com</span><span>www.xiaohongshu.com</span><span>api-docs.deepseek.com</span><span>api.deepseek.com</span><span>cnmeme.wiki</span><span>hf-mirror.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>SystemRoot</span><span>AURABOT_DATA_DIR</span><span>BENCH_HOST</span><span>CASE</span><span>PHASE</span><span>REPLAY</span><span>TAPE_MODULE</span><span>STORY</span><span>BENCH_NODE24</span><span>MEANWHILE_VOICE_DIR</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/ChenXingLing__Meanwhile.json)](https://unstone.github.io/dsh-xray/registry.html#ChenXingLing__Meanwhile)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

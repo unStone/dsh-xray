@@ -33,20 +33,20 @@
   <div class="detail-page-head">
     <div>
       <h1>a-molecule-of-ATP/dsh-subagent-model-guard</h1>
-      <p class="sub">DeepSeek Harness plugin that gates subagent delegation against DSH&#x27;s official model allow-list, with optional replacement tools for delegation and model discovery that bypass the session snapshot.</p>
+      <p class="sub">【已停止维护 / Deprecated】DSH 插件：按官方模型白名单校验子智能体实际路由。0.3.x 上替身工具会静默放行，见 README；新用法请用 dsh-inherit-guard。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/a-molecule-of-ATP/dsh-subagent-model-guard" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#a-molecule-of-ATP__dsh-subagent-model-guard">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:747</code> Cannot establish the tools service binding</li><li><code>index.js:767</code> Cannot establish the tools service binding</li><li><code>index.js:792</code> Cannot establish the tools service binding</li><li><code>index.js:1228</code> Cannot establish the tools service binding</li><li><code>index.js:1236</code> Cannot establish the tools service binding</li></ul>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:805</code> Cannot establish the tools service binding</li><li><code>index.js:825</code> Cannot establish the tools service binding</li><li><code>index.js:850</code> Cannot establish the tools service binding</li><li><code>index.js:1286</code> Cannot establish the tools service binding</li><li><code>index.js:1294</code> Cannot establish the tools service binding</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>configForms</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/created</span><span>agent/pre-step</span><span>internal/get</span><span>tools/pre-execute</span></div></div>
   </details>
   <div class="badge-bar">

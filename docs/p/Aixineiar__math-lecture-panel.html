@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. tools/dev/build-client.mjs:5, tools/dev/build-client.mjs:5</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×3 in authored code, e.g. tools/dev/build-client.mjs:199, tools/dev/check-merged-package.mjs:131</td></tr></tbody></table></div>
     <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/plugin/math-lecture/lib/tools.mjs:220</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>remote</span><span>slots</span><span>typertGateway</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.osv.dev</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>MLP_NX01_DEBUG_IO</span><span>MLP_NX01_FAIL_RENAME</span><span>DSH_HOME</span><span>MLP_STYLE_CHECKED</span><span>MLP_SOURCE</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>locale</span><span>remote</span><span>slots</span><span>tools</span><span>typertGateway</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.osv.dev</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>MLP_NX01_DEBUG_IO</span><span>MLP_NX01_FAIL_RENAME</span><span>DSH_HOME</span><span>MLP_STYLE_CHECKED</span><span>MLP_SOURCE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

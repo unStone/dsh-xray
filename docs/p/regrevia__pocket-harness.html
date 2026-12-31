@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>regrevia/pocket-harness — capability card (C3) · dsh-xray</title>
+<meta name="description" content="regrevia/pocket-harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/regrevia__pocket-harness.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="regrevia/pocket-harness — dsh plugin capability card">
+<meta property="og:description" content="regrevia/pocket-harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/regrevia__pocket-harness.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "pocket-harness", "identifier": "regrevia/pocket-harness", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "regrevia/pocket-harness is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/regrevia/pocket-harness", "url": "https://unstone.github.io/dsh-xray/p/regrevia__pocket-harness.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; regrevia/pocket-harness</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>regrevia/pocket-harness</h1>
+      <p class="sub">DeepSeek Harness 手机端：会说话的像素鲸鱼娘桌宠 + 语音对话，语音指挥你电脑上的 AI 干活——切项目、派活、换人设全靠嘴。配对码直连，零服务器、零账号，30 MB 自签 APK 扫码即用。</p>
+      <p class="lede">★ 1+ ·
+         <a href="https://github.com/regrevia/pocket-harness" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#regrevia__pocket-harness">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×51 in authored code, e.g. demo/server.mjs:27, demo/server.mjs:138</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×4 in authored code, e.g. scripts/cf-tunnel-token.mjs:77, plugins/pocket-harness/relay.mjs:96</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×14 in authored code, e.g. demo/server.mjs:547, demo/server.mjs:570</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">CNB_TOKEN, PET_HTTP_TOKEN, PET_TOKEN, PV_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>plugins/pocket-harness/index.js:6084</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7195</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7196</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7198</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7201</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7204</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7207</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7208</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7209</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7210</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7211</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7212</code> Cannot establish the tools service binding</li><li><code>plugins/pocket-harness/index.js:7213</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/assistant-stream</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (6)</div><div class="kv"><span>pet.mydomain.dev</span><span>pet.regrevia.com</span><span>api.cloudflare.com</span><span>cnb.cool</span><span>api.cnb.cool</span><span>pet.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>PET_BASE</span><span>PET_DEVICE_ID</span><span>PET_PORT</span><span>PV_BASE</span><span>PV_PORT</span><span>DSH_PET_UPDATE_DIR</span><span>PET_TOKEN</span><span>PET_HTTP_PORT</span><span>PV_TOKEN</span><span>DSH_PET_ASR_PORT</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/regrevia__pocket-harness.json)](https://unstone.github.io/dsh-xray/registry.html#regrevia__pocket-harness)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

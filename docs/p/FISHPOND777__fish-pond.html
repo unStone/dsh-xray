@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. index.js:21, index.js:21</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:3191</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>agentTeams</span><span>agents</span><span>locale</span><span>sessions</span><span>slots</span><span>subagents</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_PROFILE_DIR</span></div></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:3211</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>agentTeams</span><span>agents</span><span>connection</span><span>locale</span><span>sessions</span><span>slots</span><span>subagents</span><span>systemPrompt</span><span>timer</span><span>tools</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_PROFILE_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

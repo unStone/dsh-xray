@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>chanyuenpang/dsh-services-manager — capability card (C3) · dsh-xray</title>
-<meta name="description" content="chanyuenpang/dsh-services-manager is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, dev script server.">
+<meta name="description" content="chanyuenpang/dsh-services-manager is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/chanyuenpang__dsh-services-manager.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="chanyuenpang/dsh-services-manager — dsh plugin capability card">
-<meta property="og:description" content="chanyuenpang/dsh-services-manager is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, dev script server.">
+<meta property="og:description" content="chanyuenpang/dsh-services-manager is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/chanyuenpang__dsh-services-manager.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-services-manager", "identifier": "chanyuenpang/dsh-services-manager", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "chanyuenpang/dsh-services-manager is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, dev script server.", "codeRepository": "https://github.com/chanyuenpang/dsh-services-manager", "url": "https://unstone.github.io/dsh-xray/p/chanyuenpang__dsh-services-manager.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-services-manager", "identifier": "chanyuenpang/dsh-services-manager", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "chanyuenpang/dsh-services-manager is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, starts a network server.", "codeRepository": "https://github.com/chanyuenpang/dsh-services-manager", "url": "https://unstone.github.io/dsh-xray/p/chanyuenpang__dsh-services-manager.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Dev script credentials</strong><span>Credential env reads appear only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×15 in authored code, e.g. src/probe.mjs:14, src/restart-supervisor.mjs:41</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/scratch-server.mjs:8</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 28 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>connection</span><span>slots</span><span>subprocess</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×15 in authored code, e.g. src/probe.mjs:14, src/restart-supervisor.mjs:41</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/static-server.mjs:15</td></tr><tr><td>Dev script credentials</td><td><code class="flag-id">token_env_tooling</code></td><td class="ev-path">in development tooling the package does not ship: DSH_SERVICES_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 42 code files.</p><ul class="lede"><li><code>src/agent-tool.mjs:173</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>connection</span><span>locale</span><span>sandboxPolicy</span><span>sidebarRightTabs</span><span>skills</span><span>slots</span><span>subprocess</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

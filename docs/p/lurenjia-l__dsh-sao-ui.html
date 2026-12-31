@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>lurenjia-l/dsh-sao-ui</h1>
-      <p class="sub">SAO 风格 DSH 界面皮肤：左栏接管 + Link Start 启动画面 + Wallpaper Engine 壁纸层；素材运行时从本机读取，不随包分发。</p>
-      <p class="lede">★ 0 ·
+      <p class="sub">SAO 风格 DeepSeek Harness 界面皮肤：SAO 主钮级联菜单、HUD、Link Start 启动画面、Wallpaper Engine 壁纸实时渲染；新装默认亮色主题，支持浮窗、窗口布局记忆与助手收尾主题化。HUD 余额槽仅将 DEEPSEEK_API_KEY 发送到官方余额接口 https://api.deepseek.com/user/balance。</p>
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/lurenjia-l/dsh-sao-ui" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#lurenjia-l__dsh-sao-ui">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/wallpaper-engine.js:20</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/wallpaper-engine.js:579, lib/wallpaper-engine.js:590</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 14 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>webserver/index-inject</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/wallpaper-engine.js:22</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/wallpaper-engine.js:872, lib/wallpaper-engine.js:883</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_CLIENT_VERSION</span><span>DSH_VERSION</span><span>DSH_LOCALE</span><span>DSH_PROFILE_DIR</span><span>DSH_HOME</span><span>DSH_SAO_WEBWALLGL</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

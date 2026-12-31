@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×23 in authored code, e.g. scripts/resolve-release-targets.mjs:23, scripts/resolve-release-targets.mjs:23</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. packages/dsh-workspace-plus/scripts/probes/drag-drop-marks.mjs:226, packages/dsh-workspace-plus/scripts/probes/drag-guide.mjs:180</td></tr></tbody></table></div>
-    <p class="lede">2 static tool registration(s) across 179 code files.</p><ul class="lede"><li><code>packages/dsh-hello/src/index.ts:44</code> tools.register</li><li><code>packages/dsh-hello/src/tool.ts:14</code> tool factory</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>locale</span><span>remote</span><span>sessions</span><span>slots</span><span>storageDomain</span><span>tools</span><span>workspaces</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>connection/reset</span><span>domain/changed</span><span>session/created</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>CDP_PORT</span><span>GITHUB_OUTPUT</span><span>GITHUB_EVENT_NAME</span><span>GITHUB_REF_NAME</span><span>DSH_BIN</span><span>FORENSICS</span></div></div>
+    <p class="lede">2 static tool registration(s) across 206 code files.</p><ul class="lede"><li><code>packages/dsh-hello/src/index.ts:44</code> tools.register</li><li><code>packages/dsh-hello/src/tool.ts:14</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (10)</div><div class="kv"><span>contextMenus</span><span>locale</span><span>remote</span><span>sessions</span><span>sidebarRightTabs</span><span>slots</span><span>storageDomain</span><span>tools</span><span>uiWorkspace</span><span>workspaces</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>connection/reset</span><span>domain/changed</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>CDP_PORT</span><span>GITHUB_OUTPUT</span><span>GITHUB_EVENT_NAME</span><span>GITHUB_REF_NAME</span><span>DSH_BIN</span><span>FORENSICS</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>Muninn-and-Zmx/dsh-subtext</h1>
-      <p class="sub">????:?????????????,??????????Reads what a message means beneath its literal wording in everyday chat, and steps aside the moment work starts.</p>
+      <p class="sub">言外之意：日常对话里读字面底下那一层（情感 → 需求 → 说不出口的部分），一进工作就暂停。Reads what a message means beneath its literal wording in everyday chat, and steps aside the moment work starts.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Muninn-and-Zmx/dsh-subtext" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Muninn-and-Zmx__dsh-subtext">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:850</code> Cannot establish the tools service binding</li><li><code>index.js:855</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>systemPrompt</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/inbox/inserted</span><span>agent/pre-step</span><span>agent/turn-stopping</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:1124</code> Cannot establish the tools service binding</li><li><code>index.js:1129</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>systemPrompt</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/inbox/inserted</span><span>agent/pre-step</span><span>agent/turn-stopping</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>top10xiaowangzi-byte/dsh-daily-checkin</h1>
-      <p class="sub">DeepSeek Harness 插件：启动时自动完成 WorkBuddy / WPS 灵犀 / Qoder 每日签到，标题栏面板显示结果并支持失败重试，面板挂 shell.overlay。</p>
+      <p class="sub">DeepSeek Harness 插件：启动自动完成 WorkBuddy / WPS 灵犀 / Qoder / MiniMax Code / 码道 CodeArts 的每日签到与积分领取，会话标题栏面板显示结果、积分余额，失败可重试。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/top10xiaowangzi-byte/dsh-daily-checkin" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#top10xiaowangzi-byte__dsh-daily-checkin">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.mjs:14, index.mjs:211</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×5 in authored code, e.g. index.mjs:96, index.mjs:124</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WB_AUTH_DIR</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 3 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>lingxi.wps.cn</span><span>openapi.qoder.com.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>LOCALAPPDATA</span><span>APPDATA</span><span>DSH_HOME</span><span>WB_AUTH_DIR</span><span>WORKBUDDY_EXE</span><span>WORKBUDDY_ELECTRON_BIN</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. doubao-signin.mjs:10, doubao-signin.mjs:33</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×5 in authored code, e.g. index.mjs:100, index.mjs:128</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">MINIMAX_AUTH_FILE, WB_AUTH_DIR</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 5 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>www.doubao.com</span><span>lingxi.wps.cn</span><span>openapi.qoder.com.cn</span><span>agent.minimax.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>LOCALAPPDATA</span><span>DOUBAO_CDP_PORT</span><span>APPDATA</span><span>ProgramFiles</span><span>DOUBAO_SIGNIN_DEBUG</span><span>DSH_HOME</span><span>MINIMAX_AUTH_FILE</span><span>MINIMAX_DISABLED</span><span>DOUBAO_DISABLED</span><span>WB_AUTH_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

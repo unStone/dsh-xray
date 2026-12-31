@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zws20070309/dsh-jianbao — capability card (C3) · dsh-xray</title>
+<meta name="description" content="zws20070309/dsh-jianbao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, base64 decode (build output).">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/zws20070309__dsh-jianbao.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="zws20070309/dsh-jianbao — dsh plugin capability card">
+<meta property="og:description" content="zws20070309/dsh-jianbao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, base64 decode (build output).">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/zws20070309__dsh-jianbao.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-jianbao", "identifier": "zws20070309/dsh-jianbao", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "zws20070309/dsh-jianbao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, base64 decode (build output).", "codeRepository": "https://github.com/zws20070309/dsh-jianbao", "url": "https://unstone.github.io/dsh-xray/p/zws20070309__dsh-jianbao.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; zws20070309/dsh-jianbao</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>zws20070309/dsh-jianbao</h1>
+      <p class="sub">DSH 简报工作台：填基本信息 → 模型按版式规范写简报 → XeLaTeX 编译 PDF（A4／3.7-3.5-2.8-2.6cm／行距 28.8 磅／3 号仿宋／一二级楷体加粗／抄送压末页／页脚 — N —）。没有 LaTeX 时降级为只出 .tex。</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/zws20070309/dsh-jianbao" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#zws20070309__dsh-jianbao">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×12 in authored code, e.g. tools/geometry-diff.mjs:55, tools/geometry-diff.mjs:55</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/client.js:870, lib/index.js:681</td></tr></tbody></table></div>
+    <p class="lede">3 static tool registration(s) across 34 code files.</p><ul class="lede"><li><code>lib/index.js:1088</code> tools.register</li><li><code>lib/index.js:1118</code> tools.register</li><li><code>lib/index.js:1163</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>locale</span><span>remote</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>uiSession</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (9)</div><div class="kv"><span>LOCALAPPDATA</span><span>DSH_JIANBAO_GATE</span><span>DSH_HOME</span><span>WINDIR</span><span>PYTHON</span><span>DSH_PROFILE_NODE_MODULES</span><span>USERPROFILE</span><span>APPDATA</span><span>DSH_PKG</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/zws20070309__dsh-jianbao.json)](https://unstone.github.io/dsh-xray/registry.html#zws20070309__dsh-jianbao)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

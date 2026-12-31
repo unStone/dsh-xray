@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>yubdey/daimeow-dsh</h1>
-      <p class="sub">DaiMeow Monster Hunter Palico desktop pet plugin for DeepSeek Harness</p>
+      <p class="sub">呆喵：运行在 DeepSeek Harness 中的《怪物猎人》艾露猫 Live2D 桌面宠物插件</p>
       <p class="lede">★ 1+ ·
          <a href="https://github.com/yubdey/daimeow-dsh" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yubdey__daimeow-dsh">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. index.js:1, index.js:404</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. screen-reply.js:61, runtime/live2dcubismcore.js:9</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. runtime/electron-helper/main.js:235, runtime/electron-helper/main.js:275</td></tr></tbody></table></div>
-    <p class="lede">3 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:934</code> tools.register</li><li><code>index.js:990</code> tools.register</li><li><code>index.js:1025</code> tools.register</li></ul><p class="lede">3 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
-    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>agentDefaultModel</span><span>llm</span><span>locale</span><span>remote</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_PET_ELECTRON_PATH</span><span>USERPROFILE</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. index.js:1, index.js:283</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. screen-reply.js:31, runtime/live2dcubismcore.js:9</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. runtime/electron-helper/main.js:920, runtime/electron-helper/main.js:966</td></tr></tbody></table></div>
+    <p class="lede">3 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:1075</code> tools.register</li><li><code>index.js:1135</code> tools.register</li><li><code>index.js:1199</code> tools.register</li></ul><p class="lede">3 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>agentDefaultModel</span><span>llm</span><span>locale</span><span>remote</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (8)</div><div class="kv"><span>api.deepseek.com</span><span>npmmirror.com</span><span>api.moonshot.cn</span><span>api.xiaomimimo.com</span><span>dashscope.aliyuncs.com</span><span>open.bigmodel.cn</span><span>ark.cn-beijing.volces.com</span><span>api.siliconflow.cn</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

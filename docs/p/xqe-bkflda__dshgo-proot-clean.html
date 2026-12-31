@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>xqe-bkflda/dshgo-proot-clean</h1>
-      <p class="sub">给 DSH Go 手机 App 加的原生面板：扫描并清理 proot 环境缓存与大目录。工作区垃圾由 AI 经插件代为清理。</p>
+      <p class="sub">给 DSH Go 手机 App 加的原生面板：环境清理、清理缓存与扫描 proot 大目录，工作区垃圾由 AI 经插件代为清理</p>
       <p class="lede">★ 1+ ·
          <a href="https://github.com/xqe-bkflda/dshgo-proot-clean" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#xqe-bkflda__dshgo-proot-clean">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr></tbody></table></div>
     <p class="lede">1 static tool registration(s) across 1 code files.</p><ul class="lede"><li><code>lib/index.js:575</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>dshGo</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

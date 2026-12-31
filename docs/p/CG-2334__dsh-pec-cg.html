@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CG-2334/dsh-pec-cg — capability card (C3) · dsh-xray</title>
-<meta name="description" content="CG-2334/dsh-pec-cg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, network server (build output).">
+<meta name="description" content="CG-2334/dsh-pec-cg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/CG-2334__dsh-pec-cg.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CG-2334/dsh-pec-cg — dsh plugin capability card">
-<meta property="og:description" content="CG-2334/dsh-pec-cg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, network server (build output).">
+<meta property="og:description" content="CG-2334/dsh-pec-cg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/CG-2334__dsh-pec-cg.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pec-cg", "identifier": "CG-2334/dsh-pec-cg", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "CG-2334/dsh-pec-cg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, network server (build output).", "codeRepository": "https://github.com/CG-2334/dsh-pec-cg", "url": "https://unstone.github.io/dsh-xray/p/CG-2334__dsh-pec-cg.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pec-cg", "identifier": "CG-2334/dsh-pec-cg", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "CG-2334/dsh-pec-cg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, decodes base64 payloads.", "codeRepository": "https://github.com/CG-2334/dsh-pec-cg", "url": "https://unstone.github.io/dsh-xray/p/CG-2334__dsh-pec-cg.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×4 in authored code, e.g. scripts/release.mjs:12, scripts/release.mjs:12</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. work/web/app.js:4184</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×1 in build output only, e.g. work/lib/gateway.js:223</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 29 code files.</p>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×4 in build output only, e.g. work/lib/dsh.js:863, work/lib/dsh.js:1133</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. scripts/release.mjs:12, scripts/release.mjs:12</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. work/web/app.js:4274</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×1 in build output only, e.g. work/lib/gateway.js:223</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 33 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>approval/request</span><span>goal/activation-changed</span><span>user-questions/request</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>CCDSH_SHELL</span></div></div>
   </details>
   <div class="badge-bar">

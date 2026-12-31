@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-ok"><span class="dot ok"></span>Low permission (C1)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Not a plugin — depends on dsh packages but declares no plugin manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Missing manifest</strong><span>Ships no dsh plugin manifest.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Missing manifest</td><td><code class="flag-id">no_manifest</code></td><td class="ev-path">uses 2 services, 6 tool regs, no manifest</td></tr></tbody></table></div>
-    <p class="lede">6 static tool registration(s) across 3 code files.</p><ul class="lede"><li><code>packages/team-delegate/lib/index.js:732</code> tool factory</li><li><code>packages/team-delegate/lib/index.js:824</code> tool factory</li><li><code>packages/team-delegate/lib/index.js:907</code> tool factory</li><li><code>packages/team-delegate/lib/index.js:981</code> tools.register</li><li><code>packages/team-delegate/lib/index.js:982</code> tools.register</li><li><code>packages/team-delegate/lib/index.js:983</code> tools.register</li></ul>
+    <p class="lede">6 static tool registration(s) across 5 code files.</p><ul class="lede"><li><code>packages/team-delegate/lib/index.js:775</code> tool factory</li><li><code>packages/team-delegate/lib/index.js:873</code> tool factory</li><li><code>packages/team-delegate/lib/index.js:956</code> tool factory</li><li><code>packages/team-delegate/lib/index.js:1030</code> tools.register</li><li><code>packages/team-delegate/lib/index.js:1031</code> tools.register</li><li><code>packages/team-delegate/lib/index.js:1032</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>subagents</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span><span>agent/session-start</span><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">

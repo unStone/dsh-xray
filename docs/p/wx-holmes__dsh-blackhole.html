@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wx-holmes/dsh-blackhole — capability card (C2) · dsh-xray</title>
-<meta name="description" content="wx-holmes/dsh-blackhole is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>wx-holmes/dsh-blackhole — capability card (C3) · dsh-xray</title>
+<meta name="description" content="wx-holmes/dsh-blackhole is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/wx-holmes__dsh-blackhole.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="wx-holmes/dsh-blackhole — dsh plugin capability card">
-<meta property="og:description" content="wx-holmes/dsh-blackhole is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="wx-holmes/dsh-blackhole is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/wx-holmes__dsh-blackhole.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-blackhole", "identifier": "wx-holmes/dsh-blackhole", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "wx-holmes/dsh-blackhole is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/wx-holmes/dsh-blackhole", "url": "https://unstone.github.io/dsh-xray/p/wx-holmes__dsh-blackhole.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-blackhole", "identifier": "wx-holmes/dsh-blackhole", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "wx-holmes/dsh-blackhole is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, starts a network server.", "codeRepository": "https://github.com/wx-holmes/dsh-blackhole", "url": "https://unstone.github.io/dsh-xray/p/wx-holmes__dsh-blackhole.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/wx-holmes/dsh-blackhole" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#wx-holmes__dsh-blackhole">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">2 static tool registration(s) across 24 code files.</p><ul class="lede"><li><code>src/tools.js:223</code> tools.register</li><li><code>src/tools.js:227</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>llm</span><span>sessions</span><span>tokenMeter</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>BLACKHOLE_ARCHIVE_ROOT</span><span>BLACKHOLE_STATE_ROOT</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×17 in authored code, e.g. scripts/bench-latency.mjs:2, scripts/bench-latency.mjs:2</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/modules/cards/http.js:13</td></tr></tbody></table></div>
+    <p class="lede">2 static tool registration(s) across 139 code files.</p><ul class="lede"><li><code>src/modules/api/register.js:28</code> tools.register</li><li><code>src/modules/api/register.js:32</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>llm</span><span>sessions</span><span>systemPrompt</span><span>tokenMeter</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>BLACKHOLE_COLD_STORE</span><span>BLACKHOLE_TRACE</span><span>USERPROFILE</span><span>BLACKHOLE_STATE_ROOT</span><span>BLACKHOLE_PLUGIN_ROOT</span><span>BLACKHOLE_SAMPLE</span><span>BLACKHOLE_HEARTBEAT</span><span>BLACKHOLE_ARCHIVE_ROOT</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

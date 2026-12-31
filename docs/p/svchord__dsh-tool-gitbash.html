@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>svchord/dsh-tool-gitbash — capability card (C3) · dsh-xray</title>
-<meta name="description" content="svchord/dsh-tool-gitbash is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta name="description" content="svchord/dsh-tool-gitbash is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, spawns subprocesses, runs system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/svchord__dsh-tool-gitbash.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="svchord/dsh-tool-gitbash — dsh plugin capability card">
-<meta property="og:description" content="svchord/dsh-tool-gitbash is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta property="og:description" content="svchord/dsh-tool-gitbash is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, spawns subprocesses, runs system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/svchord__dsh-tool-gitbash.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-tool-gitbash", "identifier": "svchord/dsh-tool-gitbash", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "svchord/dsh-tool-gitbash is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.", "codeRepository": "https://github.com/svchord/dsh-tool-gitbash", "url": "https://unstone.github.io/dsh-xray/p/svchord__dsh-tool-gitbash.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-tool-gitbash", "identifier": "svchord/dsh-tool-gitbash", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "svchord/dsh-tool-gitbash is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, spawns subprocesses, runs system commands.", "codeRepository": "https://github.com/svchord/dsh-tool-gitbash", "url": "https://unstone.github.io/dsh-xray/p/svchord__dsh-tool-gitbash.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>svchord/dsh-tool-gitbash</h1>
-      <p class="sub">面向 Windows 的 DeepSeek Harness 本地 Shell 插件：用本机 Git Bash 提供 bash 工具，并在其可用时隐藏宿主官方的 pwsh、pwsh_persistent 和 bash_persistent 工具及对应提示词。</p>
+      <p class="sub">Windows Git Bash shell plugin for DeepSeek Harness (DSH): an official-compatible bash tool (background jobs, timeout promotion, sandbox escalation, approvals) that hides the bundled pwsh tools, with a</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/svchord/dsh-tool-gitbash" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#svchord__dsh-tool-gitbash">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">system-prompt/assemble</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. scripts/check-pack.mjs:1, scripts/check-pack.mjs:1</td></tr></tbody></table></div>
-    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/bash-tool.ts:674</code> tool factory</li><li><code>src/session-manager.ts:228</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>session/event</span><span>system-prompt/assemble</span><span>tools/change</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>ComSpec</span><span>DSH_BIN</span><span>DSH_VERSION</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">sandbox, subprocess, system-prompt/assemble</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×10 in authored code, e.g. scripts/check-pack.mjs:1, scripts/check-pack.mjs:1</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/bash-tool.ts:696</code> tool factory</li><li><code>src/session-manager.ts:249</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>agents</span><span>configForms</span><span>connection</span><span>jobs</span><span>locale</span><span>sandbox</span><span>sandboxPolicy</span><span>settings</span><span>slots</span><span>subprocess</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (6)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>loader/volatile-update</span><span>session/event</span><span>system-prompt/assemble</span><span>tools/change</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>Path</span><span>ComSpec</span><span>DSH_BIN</span><span>DSH_VERSION</span><span>DSH_GIT_BASH_PATH</span><span>GIT_BASH</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

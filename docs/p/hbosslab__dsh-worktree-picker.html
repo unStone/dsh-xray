@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. src/copy-local-files.mjs:23, src/copy-local-files.mjs:23</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. src/copy-local-files.mjs:23, src/copy-local-files.mjs:23</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 6 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (10)</div><div class="kv"><span>fs</span><span>locale</span><span>sandbox</span><span>sandboxPolicy</span><span>sessionProjections</span><span>sessions</span><span>slots</span><span>subprocess</span><span>uiWorkspace</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/pre-step</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_INSTALL_DIR</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>fs</span><span>locale</span><span>sandbox</span><span>sandboxPolicy</span><span>sessionProjections</span><span>sessions</span><span>slots</span><span>subprocess</span><span>uiWorkspace</span><span>webServer</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/pre-step</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_INSTALL_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

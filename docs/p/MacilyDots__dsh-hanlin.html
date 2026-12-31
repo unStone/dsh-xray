@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MacilyDots/dsh-hanlin — capability card (C3) · dsh-xray</title>
-<meta name="description" content="MacilyDots/dsh-hanlin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, reads credentials.">
+<meta name="description" content="MacilyDots/dsh-hanlin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/MacilyDots__dsh-hanlin.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MacilyDots/dsh-hanlin — dsh plugin capability card">
-<meta property="og:description" content="MacilyDots/dsh-hanlin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, reads credentials.">
+<meta property="og:description" content="MacilyDots/dsh-hanlin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/MacilyDots__dsh-hanlin.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-hanlin", "identifier": "MacilyDots/dsh-hanlin", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "MacilyDots/dsh-hanlin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, reads credentials.", "codeRepository": "https://github.com/MacilyDots/dsh-hanlin", "url": "https://unstone.github.io/dsh-xray/p/MacilyDots__dsh-hanlin.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-hanlin", "identifier": "MacilyDots/dsh-hanlin", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "MacilyDots/dsh-hanlin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, starts a network server.", "codeRepository": "https://github.com/MacilyDots/dsh-hanlin", "url": "https://unstone.github.io/dsh-xray/p/MacilyDots__dsh-hanlin.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>MacilyDots/dsh-hanlin</h1>
-      <p class="sub">面向 DeepSeek Harness（DSH）的独立人审记忆插件：M0–M4 分层档案、双时态检索、按需召回、零后台模型费用。Independent, human-governed memory plugin for DSH: M0–M4 archive, bitemporal retrieval, on-demand recall, zero background LLM cost.</p>
+      <p class="sub">给 DeepSeek Harness 用的本地记忆插件。换个对话，接着做事；记忆按需查，改不改由你定。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/MacilyDots/dsh-hanlin" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#MacilyDots__dsh-hanlin">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×8 in development tooling the package does not ship, e.g. scripts/build-package.mjs:18, scripts/build-package.mjs:18</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">HANLIN_MAINTENANCE_TOKEN</td></tr></tbody></table></div>
-    <p class="lede">3 static tool registration(s) across 54 code files.</p><ul class="lede"><li><code>index.mjs:971</code> tools.register</li><li><code>index.mjs:972</code> tools.register</li><li><code>index.mjs:973</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/inbox/claimed</span><span>agent/inbox/discarded</span><span>agent/inbox/inserted</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>HANLIN_MAINTENANCE_TOKEN</span></div></div>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. core/extract-sync.mjs:7, tools/hanlin-ui.mjs:7</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. tools/hanlin-ui.mjs:275, tools/hanlin-ui.mjs:373</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">HANLIN_MAINTENANCE_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">3 static tool registration(s) across 100 code files.</p><ul class="lede"><li><code>index.mjs:1401</code> tools.register</li><li><code>index.mjs:1402</code> tools.register</li><li><code>index.mjs:1403</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>connection</span><span>slots</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/inbox/claimed</span><span>agent/inbox/discarded</span><span>agent/inbox/inserted</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>reactjs.org</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>HANLIN_DATA_DIR</span><span>HANLIN_PROJECT_ID</span><span>HANLIN_UI_DATA_DIR</span><span>HANLIN_UI_PROPOSAL_QUEUE</span><span>HANLIN_MAINTENANCE_TOKEN</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

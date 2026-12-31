@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yhan-sun/dsh-agy — capability card (C3) · dsh-xray</title>
+<meta name="description" content="yhan-sun/dsh-agy is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/yhan-sun__dsh-agy.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="yhan-sun/dsh-agy — dsh plugin capability card">
+<meta property="og:description" content="yhan-sun/dsh-agy is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/yhan-sun__dsh-agy.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-agy", "identifier": "yhan-sun/dsh-agy", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yhan-sun/dsh-agy is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/yhan-sun/dsh-agy", "url": "https://unstone.github.io/dsh-xray/p/yhan-sun__dsh-agy.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; yhan-sun/dsh-agy</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>yhan-sun/dsh-agy</h1>
+      <p class="sub">Google Antigravity (agy CLI) models for DeepSeek Harness: streaming, thinking, native tool cards, multi-account pool with quota and proxy controls, and an optional experimental direct transport.</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/yhan-sun/dsh-agy" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#yhan-sun__dsh-agy">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×31 in authored code, e.g. src/host/adapter.ts:869, src/host/agy-db.ts:19</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×4 in authored code, e.g. src/host/quota.ts:364, src/host/wincred.ts:139</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×4 in authored code, e.g. src/host/mcp-bridge.ts:164, src/host/mcp-bridge.ts:320</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">AGY_CLIENT_SECRET, DSH_MCP_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">4 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dist/index.js:1002</code> tool factory</li><li><code>dist/index.js:8914</code> tool factory</li><li><code>src/host/ask-tool.ts:66</code> tool factory</li><li><code>src/host/mirror-tool.ts:698</code> tool factory</li><li><code>direct/legacy/src/image.ts:377</code> Cannot establish the tools service binding</li><li><code>direct/legacy/src/video.ts:182</code> Cannot establish the tools service binding</li><li><code>dist/integrated-host-CJLSNbs8.js:8421</code> Cannot establish the tools service binding</li><li><code>dist/integrated-host-CJLSNbs8.js:8724</code> Cannot establish the tools service binding</li></ul><p class="lede">3 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (13)</div><div class="kv"><span>antigravityAuth</span><span>attachments</span><span>commands</span><span>configForms</span><span>connection</span><span>fs</span><span>llm</span><span>locale</span><span>settings</span><span>slots</span><span>tools</span><span>web</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>connection/reset</span><span>loader/volatile-update</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (9)</div><div class="kv"><span>www.googleapis.com</span><span>antigravity.google</span><span>oauth2.googleapis.com</span><span>daily-cloudcode-pa.googleapis.com</span><span>cloudcode-pa.googleapis.com</span><span>accounts.google.com</span><span>daily-cloudcode-pa.sandbox.googleapis.com</span><span>autopush-cloudcode-pa.sandbox.googleapis.com</span><span>antigravity-auto-updater-974169037036.us-central1.run.app</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>AGY_CLIENT_ID</span><span>AGY_CLIENT_SECRET</span><span>https_proxy</span><span>HTTPS_PROXY</span><span>DSH_STATE_DIR</span><span>USERPROFILE</span><span>ALL_PROXY</span><span>all_proxy</span><span>no_proxy</span><span>NO_PROXY</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/yhan-sun__dsh-agy.json)](https://unstone.github.io/dsh-xray/registry.html#yhan-sun__dsh-agy)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

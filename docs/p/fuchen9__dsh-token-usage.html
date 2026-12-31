@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fuchen9/dsh-token-usage — capability card (C2) · dsh-xray</title>
-<meta name="description" content="fuchen9/dsh-token-usage is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, dev script base64.">
+<title>fuchen9/dsh-token-usage — capability card (C3) · dsh-xray</title>
+<meta name="description" content="fuchen9/dsh-token-usage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, dev script base64.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/fuchen9__dsh-token-usage.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="fuchen9/dsh-token-usage — dsh plugin capability card">
-<meta property="og:description" content="fuchen9/dsh-token-usage is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, dev script base64.">
+<meta property="og:description" content="fuchen9/dsh-token-usage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, dev script base64.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/fuchen9__dsh-token-usage.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-token-usage", "identifier": "fuchen9/dsh-token-usage", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "fuchen9/dsh-token-usage is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, dev script base64.", "codeRepository": "https://github.com/fuchen9/dsh-token-usage", "url": "https://unstone.github.io/dsh-xray/p/fuchen9__dsh-token-usage.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-token-usage", "identifier": "fuchen9/dsh-token-usage", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "fuchen9/dsh-token-usage is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, dev script base64.", "codeRepository": "https://github.com/fuchen9/dsh-token-usage", "url": "https://unstone.github.io/dsh-xray/p/fuchen9__dsh-token-usage.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/fuchen9/dsh-token-usage" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#fuchen9__dsh-token-usage">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script base64</strong><span>Base64 decoding appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script base64</strong><span>Base64 decoding appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (5 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. scripts/harness-layout.mjs:20, scripts/harness-layout.mjs:145</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/harness-dom.mjs:104, scripts/make-screenshot.mjs:147</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/make-screenshot.mjs:311</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/harness-host.mjs:193, scripts/harness-host.mjs:194</td></tr></tbody></table></div>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. scripts/harness-layout.mjs:20, scripts/harness-layout.mjs:145</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/harness-dom.mjs:114, scripts/make-screenshot.mjs:147</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/make-screenshot.mjs:313</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/harness-host.mjs:241, scripts/harness-host.mjs:242</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_TOKEN_USAGE_CACHE</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 9 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>locale</span><span>sessionPersistence</span><span>sessions</span><span>slots</span><span>webServer</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>locale</span><span>sessionPersistence</span><span>sessions</span><span>slots</span><span>webServer</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_TOKEN_USAGE_CACHE</span><span>USERPROFILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

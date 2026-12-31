@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ccsensen/dsh-plugin-liuyao — capability card (C3) · dsh-xray</title>
+<meta name="description" content="ccsensen/dsh-plugin-liuyao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/ccsensen__dsh-plugin-liuyao.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ccsensen/dsh-plugin-liuyao — dsh plugin capability card">
+<meta property="og:description" content="ccsensen/dsh-plugin-liuyao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/ccsensen__dsh-plugin-liuyao.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugin-liuyao", "identifier": "ccsensen/dsh-plugin-liuyao", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ccsensen/dsh-plugin-liuyao is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/ccsensen/dsh-plugin-liuyao", "url": "https://unstone.github.io/dsh-xray/p/ccsensen__dsh-plugin-liuyao.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; ccsensen/dsh-plugin-liuyao</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>ccsensen/dsh-plugin-liuyao</h1>
+      <p class="sub">六爻智能分析插件，支持起卦排盘、用神选取、六亲生克、动爻变化、旺衰分析及应期判断</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/ccsensen/dsh-plugin-liuyao" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#ccsensen__dsh-plugin-liuyao">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. src/local-client.mjs:1, src/local-client.mjs:27</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 28 code files.</p><ul class="lede"><li><code>src/tools.mjs:92</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>skills</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/turn-stopping</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>HECRS_HUB_URL</span><span>LIUYAO_PROFILE</span><span>HECRS_INTERNAL_HTTP_TRUSTED_HOSTS</span><span>HECRS_INTERNAL_HTTP_HOST_ISOLATED</span><span>HECRS_DSH_BRIEF_ROOT</span><span>LIUYAO_PYTHON</span><span>MCP_DATA_ROOT</span><span>LIUYAO_DATA_DIR</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/ccsensen__dsh-plugin-liuyao.json)](https://unstone.github.io/dsh-xray/registry.html#ccsensen__dsh-plugin-liuyao)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

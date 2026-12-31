@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myreelsai/myreels-studio — capability card (C2) · dsh-xray</title>
+<meta name="description" content="myreelsai/myreels-studio is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), dev script commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/myreelsai__myreels-studio.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="myreelsai/myreels-studio — dsh plugin capability card">
+<meta property="og:description" content="myreelsai/myreels-studio is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), dev script commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/myreelsai__myreels-studio.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "myreels-studio", "identifier": "myreelsai/myreels-studio", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "myreelsai/myreels-studio is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), dev script commands.", "codeRepository": "https://github.com/myreelsai/myreels-studio", "url": "https://unstone.github.io/dsh-xray/p/myreelsai__myreels-studio.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; myreelsai/myreels-studio</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>myreelsai/myreels-studio</h1>
+      <p class="sub">MyReels Studio 是一个用于 DeepSeek Harness 的短剧制作插件。它把剧本分析、角色与场景资产、分镜视频和整集成片串联到一个工作区中，由会话里的 agent 驱动执行。</p>
+      <p class="lede">★ 1+ ·
+         <a href="https://github.com/myreelsai/myreels-studio" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#myreelsai__myreels-studio">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×37 in build output only, e.g. lib/index.js:6, lib/update-check.js:8</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. scripts/build-episode.mjs:17, scripts/build-episode.mjs:17</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/index.js:748, lib/index.js:791</td></tr></tbody></table></div>
+    <p class="lede">56 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/canvas/tool.js:19</code> tool factory</li><li><code>lib/index.js:2079</code> tools.register</li><li><code>lib/tools/analysis-confirm.js:13</code> tool factory</li><li><code>lib/tools/analysis-retry.js:13</code> tool factory</li><li><code>lib/tools/asset-add.js:18</code> tool factory</li><li><code>lib/tools/asset-apply.js:21</code> tool factory</li><li><code>lib/tools/asset-audit.js:12</code> tool factory</li><li><code>lib/tools/asset-detail.js:12</code> tool factory</li><li><code>lib/tools/asset-main.js:17</code> tool factory</li><li><code>lib/tools/assetcheck.js:20</code> tool factory</li><li><code>lib/tools/assetfix.js:49</code> tool factory</li><li><code>lib/tools/auto.js:15</code> tool factory</li><li><code>lib/tools/autonomy.js:5</code> tool factory</li><li><code>lib/tools/coverage.js:13</code> tool factory</li><li><code>lib/tools/dialogue-fit.js:12</code> tool factory</li><li><code>lib/tools/draw-status.js:20</code> tool factory</li><li><code>lib/tools/env-check.js:108</code> tool factory</li><li><code>lib/tools/episode-add.js:18</code> tool factory</li><li><code>lib/tools/episode-batch.js:59</code> tool factory</li><li><code>lib/tools/finish.js:28</code> tool factory</li><li><code>lib/tools/logout.js:6</code> tool factory</li><li><code>lib/tools/plan.js:13</code> tool factory</li><li><code>lib/tools/preflight.js:20</code> tool factory</li><li><code>lib/tools/preview.js:54</code> tool factory</li><li><code>lib/tools/project-open.js:103</code> tool factory</li><li><code>lib/tools/prompt-export.js:10</code> tool factory</li><li><code>lib/tools/prompt-import.js:10</code> tool factory</li><li><code>lib/tools/refcheck.js:20</code> tool factory</li><li><code>lib/tools/render.js:17</code> tool factory</li><li><code>lib/tools/report.js:34</code> tool factory</li><li><code>lib/tools/review-items.js:58</code> tool factory</li><li><code>lib/tools/review-mode.js:13</code> tool factory</li><li><code>lib/tools/rules.js:6</code> tool factory</li><li><code>lib/tools/run-advance.js:68</code> tool factory</li><li><code>lib/tools/run-confirm.js:13</code> tool factory</li><li><code>lib/tools/run-start.js:20</code> tool factory</li><li><code>lib/tools/run-status.js:12</code> tool factory</li><li><code>lib/tools/runs-claim.js:10</code> tool factory</li><li><code>lib/tools/runs.js:14</code> tool factory</li><li><code>lib/tools/script-check.js:7</code> tool factory</li><li><code>lib/tools/script-fidelity.js:7</code> tool factory</li><li><code>lib/tools/script-split.js:7</code> tool factory</li><li><code>lib/tools/segments.js:31</code> tool factory</li><li><code>lib/tools/settings.js:12</code> tool factory</li><li><code>lib/tools/shot-audit.js:14</code> tool factory</li><li><code>lib/tools/shot-split.js:12</code> tool factory</li><li><code>lib/tools/shotfix.js:16</code> tool factory</li><li><code>lib/tools/snapshot.js:16</code> tool factory</li><li><code>lib/tools/storage.js:9</code> tool factory</li><li><code>lib/tools/subtitle.js:17</code> tool factory</li><li><code>lib/tools/subtitles.js:22</code> tool factory</li><li><code>lib/tools/templates.js:21</code> tool factory</li><li><code>lib/tools/upgrade.js:7</code> tool factory</li><li><code>lib/tools/video-check.js:41</code> tool factory</li><li><code>lib/tools/voice.js:33</code> tool factory</li><li><code>lib/tools/wait.js:18</code> tool factory</li><li><code>lib/canvas/index.js:17</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>hmr</span><span>locale</span><span>pluginManager</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>webServer</span><span>workingDirectory</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>api.github.com</span><span>api.myreels.tv</span><span>cdn.jsdelivr.net</span><span>myreels.tv</span><span>www.myreels.tv</span><span>myreels.ai</span><span>www.myreels.ai</span><span>image.myreels.ai</span><span>image.myreels.tv</span><span>api.myreels</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>MYREELS_PYTHON</span><span>MYREELS_UPDATE_CACHE_FILE</span><span>MYREELS_ASR_DEBUG</span><span>MYREELS_WORKSPACE_DIR</span><span>MYREELS_RUNS_DIR</span><span>MYREELS_WEBUI_ROOT</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/myreelsai__myreels-studio.json)](https://unstone.github.io/dsh-xray/registry.html#myreelsai__myreels-studio)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

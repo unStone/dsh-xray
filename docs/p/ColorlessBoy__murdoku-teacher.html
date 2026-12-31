@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorlessBoy/murdoku-teacher — capability card (C3) · dsh-xray</title>
+<meta name="description" content="ColorlessBoy/murdoku-teacher is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, runs dynamic code.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/ColorlessBoy__murdoku-teacher.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ColorlessBoy/murdoku-teacher — dsh plugin capability card">
+<meta property="og:description" content="ColorlessBoy/murdoku-teacher is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, runs dynamic code.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/ColorlessBoy__murdoku-teacher.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "murdoku-teacher", "identifier": "ColorlessBoy/murdoku-teacher", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ColorlessBoy/murdoku-teacher is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, runs dynamic code.", "codeRepository": "https://github.com/ColorlessBoy/murdoku-teacher", "url": "https://unstone.github.io/dsh-xray/p/ColorlessBoy__murdoku-teacher.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; ColorlessBoy/murdoku-teacher</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>ColorlessBoy/murdoku-teacher</h1>
+      <p class="sub">Murdoku 陪玩：DSH 侧边栏插件 + 教学/考官 skill；内含「寻宝 The Treasure Hunt」24×24 竞赛关互动页（GitHub Pages 在线可玩，含 E2E 闭环检测）</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/ColorlessBoy/murdoku-teacher" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#ColorlessBoy__murdoku-teacher">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. dsh-webpane/headless.js:9, dsh-webpane/headless.js:107</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×2 in authored code, e.g. dsh-webpane/client.js:192, dsh-webpane/index.js:835</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×7 in authored code, e.g. scripts/e2e-contest.mjs:43, archive/chrome-extension/scripts/e2e-full.mjs:15</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">MODEL_API_KEY, STUDENT_MODEL_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dsh-webpane/index.js:830</code> tools.register</li><li><code>.agents/skills/murdoku-webpane/scripts/annotate-step.js:1</code> Cannot parse source: Unexpected token (1:9)</li><li><code>.agents/skills/murdoku-webpane/scripts/highlight-step.js:1</code> Cannot parse source: Unexpected token (1:9)</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>clientModules</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>uiSession</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>murdoku.com</span><span>api.openai.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>PLAYWRIGHT_CORE</span><span>CHROME_PATH</span><span>E2E_HEADED</span><span>E2E_EXT_DIR</span><span>E2E_PROFILE</span><span>LESSON_ROOT</span><span>CDP_URL</span><span>MURDOKU_URL_MATCH</span><span>MURDOKU_OPEN</span><span>WEBPANE_BASE</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/ColorlessBoy__murdoku-teacher.json)](https://unstone.github.io/dsh-xray/registry.html#ColorlessBoy__murdoku-teacher)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

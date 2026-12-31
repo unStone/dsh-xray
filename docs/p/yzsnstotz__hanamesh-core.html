@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>yzsnstotz/hanamesh-core</h1>
-      <p class="sub">HanaMesh MOD-02 identity client plugin (plugin-identity)</p>
+      <p class="sub">Device identity, account linking and component status for the HanaMesh suite in DeepSeek Harness (DSH).</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/yzsnstotz/hanamesh-core" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yzsnstotz__hanamesh-core">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./profile/cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. devkit.consumer.mjs:1, devkit.consumer.mjs:1</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/agent.ts:148, src/agent.ts:149</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/suite/source-package.ts:99</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/routes.ts:71</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>connection</span><span>loader</span><span>pluginPackages</span><span>slots</span><span>storageDomain</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.example.com</span><span>market.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>HM_CORE_RUN</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./profile/cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. devkit.consumer.mjs:1, devkit.consumer.mjs:1</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/agent.ts:175, src/agent.ts:176</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/suite/source-package.ts:99</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>packages/hanamesh-market/src/client.js:512</code> Cannot establish the tools service binding</li><li><code>src/routes.ts:75</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>connection</span><span>loader</span><span>locale</span><span>pluginPackages</span><span>slots</span><span>storageDomain</span><span>theme</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>api.example.com</span><span>market.hanamesh.com</span><span>api.hanamesh.com</span><span>market.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>HM_CORE_RUN</span><span>SystemRoot</span><span>SYSTEMROOT</span><span>HANAMESH_SHARED_HOME</span><span>WINDIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

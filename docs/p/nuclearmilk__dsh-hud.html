@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nuclearmilk/dsh-hud — capability card (C3) · dsh-xray</title>
-<meta name="description" content="nuclearmilk/dsh-hud is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server.">
+<meta name="description" content="nuclearmilk/dsh-hud is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, network server (build output), reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/nuclearmilk__dsh-hud.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="nuclearmilk/dsh-hud — dsh plugin capability card">
-<meta property="og:description" content="nuclearmilk/dsh-hud is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server.">
+<meta property="og:description" content="nuclearmilk/dsh-hud is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, network server (build output), reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/nuclearmilk__dsh-hud.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-hud", "identifier": "nuclearmilk/dsh-hud", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "nuclearmilk/dsh-hud is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server.", "codeRepository": "https://github.com/nuclearmilk/dsh-hud", "url": "https://unstone.github.io/dsh-xray/p/nuclearmilk__dsh-hud.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-hud", "identifier": "nuclearmilk/dsh-hud", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "nuclearmilk/dsh-hud is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, network server (build output), reads credentials.", "codeRepository": "https://github.com/nuclearmilk/dsh-hud", "url": "https://unstone.github.io/dsh-xray/p/nuclearmilk__dsh-hud.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -34,20 +34,20 @@
     <div>
       <h1>nuclearmilk/dsh-hud</h1>
       <p class="sub">Cappella-style floating bubble task notification HUD for DeepSeek Harness</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/nuclearmilk/dsh-hud" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#nuclearmilk__dsh-hud">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×1 in authored code, e.g. runtime/main.js:6</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. runtime/main.js:182, runtime/main.js:244</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 5 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>registry.npmmirror.com</span><span>mirrors.huaweicloud.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>APPDATA</span><span>DSH_HUD_ELECTRON</span><span>DSH_HUD_CONTROL_PORT</span><span>DSH_HUD_ELECTRON_VERSION</span><span>DSH_HUD_ELECTRON_DIR</span><span>DSH_HUD_ELECTRON_MIRROR</span><span>DSH_HUD_PORT</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×1 in authored code, e.g. runtime/main.js:6</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/hud-core.cjs:638</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_HUD_CONTROL_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 10 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>approval/request</span><span>session/event</span><span>user-questions/request</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>registry.npmmirror.com</span><span>mirrors.huaweicloud.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HUD_SPAWN_DELAY_MS</span><span>DSH_HUD_CONTROL_TOKEN</span><span>DSH_HUD_CONTROL_PORT</span><span>APPDATA</span><span>DSH_HUD_ELECTRON</span><span>DSH_HUD_ELECTRON_VERSION</span><span>DSH_HUD_ELECTRON_DIR</span><span>DSH_HUD_ELECTRON_MIRROR</span><span>NO_PROXY</span><span>no_proxy</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

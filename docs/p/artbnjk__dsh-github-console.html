@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>artbnjk/dsh-github-console — capability card (C3) · dsh-xray</title>
-<meta name="description" content="artbnjk/dsh-github-console is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, decodes base64 payloads.">
+<meta name="description" content="artbnjk/dsh-github-console is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs system commands, base64 decode (build output).">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/artbnjk__dsh-github-console.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="artbnjk/dsh-github-console — dsh plugin capability card">
-<meta property="og:description" content="artbnjk/dsh-github-console is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, decodes base64 payloads.">
+<meta property="og:description" content="artbnjk/dsh-github-console is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs system commands, base64 decode (build output).">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/artbnjk__dsh-github-console.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-github-console", "identifier": "artbnjk/dsh-github-console", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "artbnjk/dsh-github-console is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, decodes base64 payloads.", "codeRepository": "https://github.com/artbnjk/dsh-github-console", "url": "https://unstone.github.io/dsh-xray/p/artbnjk__dsh-github-console.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-github-console", "identifier": "artbnjk/dsh-github-console", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "artbnjk/dsh-github-console is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs system commands, base64 decode (build output).", "codeRepository": "https://github.com/artbnjk/dsh-github-console", "url": "https://unstone.github.io/dsh-xray/p/artbnjk__dsh-github-console.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. index.js:1669</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 8 code files.</p><ul class="lede"><li><code>index.js:4241</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.github.com</span><span>uploads.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_WEB_URL</span><span>DSH_HOME</span><span>HTTPS_PROXY</span><span>https_proxy</span><span>HTTP_PROXY</span><span>http_proxy</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. scripts/acceptance.mjs:21, scripts/acceptance.mjs:21</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/gh.mjs:1074</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:212</code> tools.register</li><li><code>client-src/00-prelude.js:300</code> Cannot parse source: Unexpected token (300:0)</li><li><code>client-src/40-console-state.js:676</code> Cannot parse source: Unexpected token (676:0)</li><li><code>client-src/50-console-actions.js:582</code> Cannot parse source: Unexpected token (582:0)</li><li><code>client-src/60-console-views-a.js:557</code> Cannot parse source: Unexpected token (557:0)</li><li><code>client-src/70-console-views-b.js:469</code> Cannot parse source: Unexpected token (469:6)</li><li><code>client-src/80-page-apply.js:59</code> Cannot parse source: Unexpected token (59:2)</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>www.npmjs.com</span><span>api.github.com</span><span>uploads.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_HOME</span><span>DSH_WEB_URL</span><span>HTTPS_PROXY</span><span>https_proxy</span><span>HTTP_PROXY</span><span>http_proxy</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

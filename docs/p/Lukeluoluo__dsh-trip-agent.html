@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lukeluoluo/dsh-trip-agent — capability card (C3) · dsh-xray</title>
+<meta name="description" content="Lukeluoluo/dsh-trip-agent is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, reads credentials.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Lukeluoluo__dsh-trip-agent.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lukeluoluo/dsh-trip-agent — dsh plugin capability card">
+<meta property="og:description" content="Lukeluoluo/dsh-trip-agent is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, reads credentials.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Lukeluoluo__dsh-trip-agent.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-trip-agent", "identifier": "Lukeluoluo/dsh-trip-agent", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Lukeluoluo/dsh-trip-agent is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, reads credentials.", "codeRepository": "https://github.com/Lukeluoluo/dsh-trip-agent", "url": "https://unstone.github.io/dsh-xray/p/Lukeluoluo__dsh-trip-agent.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; Lukeluoluo/dsh-trip-agent</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>Lukeluoluo/dsh-trip-agent</h1>
+      <p class="sub">旅游agent，能输出酒店（价格，剩余房型，好评差评），餐厅（价格和评价），机票（所有信息），天气（最近七天），所有地标（酒店景点餐厅等，给出高德链接），路线规划，景区信息，所有的预算等信息（全部真实可靠）</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/Lukeluoluo/dsh-trip-agent" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#Lukeluoluo__dsh-trip-agent">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">AMAP_API_KEY, QWEATHER_KEY, TAVILY_API_KEY, TUNIU_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">48 static tool registration(s) across 26 code files.</p><ul class="lede"><li><code>dist/index.js:35</code> tools.register</li><li><code>dist/index.js:36</code> tools.register</li><li><code>dist/index.js:37</code> tools.register</li><li><code>dist/index.js:38</code> tools.register</li><li><code>dist/index.js:39</code> tools.register</li><li><code>dist/index.js:40</code> tools.register</li><li><code>dist/index.js:41</code> tools.register</li><li><code>dist/index.js:42</code> tools.register</li><li><code>dist/index.js:43</code> tools.register</li><li><code>dist/index.js:44</code> tools.register</li><li><code>dist/index.js:45</code> tools.register</li><li><code>dist/index.js:46</code> tools.register</li><li><code>dist/tools/basic.js:4</code> tool factory</li><li><code>dist/tools/basic.js:33</code> tool factory</li><li><code>dist/tools/basic.js:59</code> tool factory</li><li><code>dist/tools/config.js:45</code> tool factory</li><li><code>dist/tools/distance.js:15</code> tool factory</li><li><code>dist/tools/file.js:25</code> tool factory</li><li><code>dist/tools/navigation.js:28</code> tool factory</li><li><code>dist/tools/train.js:76</code> tool factory</li><li><code>dist/tools/tuniu.js:3</code> tool factory</li><li><code>dist/tools/tuniu.js:14</code> tool factory</li><li><code>dist/tools/tuniu.js:25</code> tool factory</li><li><code>dist/tools/tuniu.js:35</code> tool factory</li><li><code>src/index.ts:34</code> tools.register</li><li><code>src/index.ts:35</code> tools.register</li><li><code>src/index.ts:36</code> tools.register</li><li><code>src/index.ts:37</code> tools.register</li><li><code>src/index.ts:38</code> tools.register</li><li><code>src/index.ts:39</code> tools.register</li><li><code>src/index.ts:40</code> tools.register</li><li><code>src/index.ts:41</code> tools.register</li><li><code>src/index.ts:42</code> tools.register</li><li><code>src/index.ts:43</code> tools.register</li><li><code>src/index.ts:44</code> tools.register</li><li><code>src/index.ts:45</code> tools.register</li><li><code>src/tools/basic.ts:5</code> tool factory</li><li><code>src/tools/basic.ts:34</code> tool factory</li><li><code>src/tools/basic.ts:57</code> tool factory</li><li><code>src/tools/config.ts:46</code> tool factory</li><li><code>src/tools/distance.ts:17</code> tool factory</li><li><code>src/tools/file.ts:28</code> tool factory</li><li><code>src/tools/navigation.ts:36</code> tool factory</li><li><code>src/tools/train.ts:74</code> tool factory</li><li><code>src/tools/tuniu.ts:4</code> tool factory</li><li><code>src/tools/tuniu.ts:16</code> tool factory</li><li><code>src/tools/tuniu.ts:28</code> tool factory</li><li><code>src/tools/tuniu.ts:39</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (9)</div><div class="kv"><span>restapi.amap.com</span><span>uri.amap.com</span><span>lbs.amap.com</span><span>open.tuniu.com</span><span>dev.qweather.com</span><span>tavily.com</span><span>openapi.tuniu.cn</span><span>api.tavily.com</span><span>mcp.pianam.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>AMAP_API_KEY</span><span>TAVILY_API_KEY</span><span>TUNIU_API_KEY</span><span>QWEATHER_KEY</span><span>QWEATHER_HOST</span><span>DSH_TRIP_OUTPUT_DIR</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/Lukeluoluo__dsh-trip-agent.json)](https://unstone.github.io/dsh-xray/registry.html#Lukeluoluo__dsh-trip-agent)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

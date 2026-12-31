@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/routes.js:1303</td></tr></tbody></table></div>
-    <p class="lede">6 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/tools.js:436</code> tool factory</li><li><code>lib/tools.js:500</code> tool factory</li><li><code>lib/tools.js:565</code> tool factory</li><li><code>lib/tools.js:656</code> tool factory</li><li><code>lib/tools.js:745</code> tool factory</li><li><code>lib/tools.js:795</code> tool factory</li><li><code>lib/tools.js:401</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>slots</span><span>systemPrompt</span><span>tools</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/routes.js:1304</td></tr></tbody></table></div>
+    <p class="lede">6 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/tools.js:445</code> tool factory</li><li><code>lib/tools.js:509</code> tool factory</li><li><code>lib/tools.js:574</code> tool factory</li><li><code>lib/tools.js:665</code> tool factory</li><li><code>lib/tools.js:754</code> tool factory</li><li><code>lib/tools.js:804</code> tool factory</li><li><code>lib/tools.js:410</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>configForms</span><span>locale</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>webServer</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

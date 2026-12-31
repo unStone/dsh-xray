@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>JY129279/dsh-context-compression-options</h1>
-      <p class="sub">上下文压缩选项：面向 DeepSeek Harness（DSH 0.3.0-rc.2）的本地优先插件。用可编辑的 S/A/B/C/D 保留优先级榜接管上下文压缩，支持逐条定级与定位、脱敏悬停预览、压缩前存档、同会话回退到插件重建的恢复卡，以及校验后的热更新。</p>
+      <p class="sub">上下文压缩选项 — DSH 插件：按保留优先级榜重建压缩上下文，S/A/B/C/D 悬停查看脱敏保留预览；A 只保留原文摘录与用户备注，预算按 DSH 估算器计算；支持存档、同会话回退与显式选择加入的校验热更新。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/JY129279/dsh-context-compression-options" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#JY129279__dsh-context-compression-options">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (1 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">[&#x27;./cordis.patch.yml&#x27;, &#x27;./presets/takeover-standard.patch.yml&#x27;, &#x27;./presets/takeover-chat.patch.yml&#x27;, &#x27;./presets/takeover-ptc.patch.yml&#x27;, &#x27;./presets/takeover-minimal.patch.yml&#x27;, &#x27;./presets/takeover-cordis.patch.yml&#x27;]</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 20 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>sessions</span><span>slots</span><span>tokenMeter</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/pre-step</span><span>agent/request-error</span><span>agent/status</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>CCO_UPDATE_TEST_FEED_URL</span><span>CCO_UPDATE_TEST_LOG</span><span>DSH_HOME</span><span>USERPROFILE</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>connection</span><span>locale</span><span>sessions</span><span>slots</span><span>tokenMeter</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/pre-step</span><span>agent/request-error</span><span>agent/status</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>CCO_UPDATE_TEST_FEED_URL</span><span>CCO_UPDATE_TEST_LOG</span><span>DSH_HOME</span><span>USERPROFILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>ssy-in/dsh-my-phone</h1>
-      <p class="sub">手机远程连DSH，手机扫码直连家里的 DeepSeek Harness。零安装网页客户端、局域网 / 隧道双入口、自带多重消息提示与通知弹窗（三档气泡与音效 + 红点）、桌面悬浮球。</p>
+      <p class="sub">手机远程连DSH，手机扫码直连家里的 DeepSeek Harness。专门优化移动端 UI 界面与对话体验。零安装网页客户端、局域网 / 隧道双入口、自带多重消息提示与通知弹窗、桌面悬浮球，设备连接管理。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/ssy-in/dsh-my-phone" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#ssy-in__dsh-my-phone">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script base64</strong><span>Base64 decoding appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×4 in authored code, e.g. src/tunnel.js:4, src/tunnel.js:4</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. tools/submit-stores.cjs:86</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. src/gate.js:1317, src/gate.js:1337</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 47 code files.</p>
-    <div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>approval/request</span><span>session/event</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (5)</div><div class="kv"><span>cloudflare.com</span><span>www.baidu.com</span><span>ghfast.top</span><span>ghproxy.net</span><span>gh-proxy.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×4 in authored code, e.g. src/tunnel.js:5, src/tunnel.js:5</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. tools/submit-stores.cjs:86</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. src/gate.js:1217, src/gate.js:1237</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 72 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>connection</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/error</span><span>approval/request</span><span>session/event</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (5)</div><div class="kv"><span>cloudflare.com</span><span>www.baidu.com</span><span>ghfast.top</span><span>ghproxy.net</span><span>gh-proxy.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>SystemRoot</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xthingillu-sketch/dsh-mnemos-continuity — capability card (C3) · dsh-xray</title>
-<meta name="description" content="xthingillu-sketch/dsh-mnemos-continuity is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, reads credentials.">
+<meta name="description" content="xthingillu-sketch/dsh-mnemos-continuity is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, spawns subprocesses, controls tool execution.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/xthingillu-sketch__dsh-mnemos-continuity.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="xthingillu-sketch/dsh-mnemos-continuity — dsh plugin capability card">
-<meta property="og:description" content="xthingillu-sketch/dsh-mnemos-continuity is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, reads credentials.">
+<meta property="og:description" content="xthingillu-sketch/dsh-mnemos-continuity is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, spawns subprocesses, controls tool execution.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/xthingillu-sketch__dsh-mnemos-continuity.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-mnemos-continuity", "identifier": "xthingillu-sketch/dsh-mnemos-continuity", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "xthingillu-sketch/dsh-mnemos-continuity is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, reads credentials.", "codeRepository": "https://github.com/xthingillu-sketch/dsh-mnemos-continuity", "url": "https://unstone.github.io/dsh-xray/p/xthingillu-sketch__dsh-mnemos-continuity.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-mnemos-continuity", "identifier": "xthingillu-sketch/dsh-mnemos-continuity", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "xthingillu-sketch/dsh-mnemos-continuity is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, spawns subprocesses, controls tool execution.", "codeRepository": "https://github.com/xthingillu-sketch/dsh-mnemos-continuity", "url": "https://unstone.github.io/dsh-xray/p/xthingillu-sketch__dsh-mnemos-continuity.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -34,20 +34,20 @@
     <div>
       <h1>xthingillu-sketch/dsh-mnemos-continuity</h1>
       <p class="sub">Cross-model continuity for DeepSeek Harness: memory, skills and rules in local files</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/xthingillu-sketch/dsh-mnemos-continuity" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#xthingillu-sketch__dsh-mnemos-continuity">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">MNEMOS_CONSTITUTION_PASSWORD</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 35 code files.</p><ul class="lede"><li><code>src/index.js:2029</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>skills</span><span>subagents</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>session/event</span><span>tools/post-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>MNEMOS_CONSTITUTION_PASSWORD</span></div></div>
+    <summary>Source code evidence (7 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">subprocess, systemPrompt, system-prompt/assemble, tools/pre-execute</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. src/bili-publish.js:3, src/bili-publish.js:114</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/embedding-index.js:20, src/github.js:97</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">MNEMOS_CONSTITUTION_PASSWORD, MNEMOS_EMBEDDING_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/index.js:2291</code> tools.register</li><li><code>dev-lab/host-harness.mjs:74</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (10)</div><div class="kv"><span>configForms</span><span>remote</span><span>sessionData</span><span>sessions</span><span>skills</span><span>slots</span><span>subagents</span><span>subprocess</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (8)</div><div class="kv"><span>agent/pre-step</span><span>agent/request-error</span><span>llm/stream</span><span>session/event</span><span>system-prompt/assemble</span><span>tools/execute</span><span>tools/post-execute</span><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>SystemRoot</span><span>MNEMOS_DSH_ASAR</span><span>DSH_ASAR</span><span>DSH_NODE_EXECUTABLE</span><span>LOCALAPPDATA</span><span>DSH_INSTALL_DIR</span><span>MNEMOS_CONSTITUTION_PASSWORD</span><span>MNEMOS_EMBEDDING_URL</span><span>MNEMOS_EMBEDDING_MODEL</span><span>MNEMOS_EMBEDDING_API_KEY</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

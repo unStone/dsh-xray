@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. index.js:20, index.js:227</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">BILI_COOKIES, MEMCORE_API_KEY</td></tr></tbody></table></div>
-    <p class="lede">8 static tool registration(s) across 35 code files.</p><ul class="lede"><li><code>index.js:418</code> tools.register</li><li><code>index.js:504</code> tools.register</li><li><code>index.js:595</code> tools.register</li><li><code>index.js:691</code> tools.register</li><li><code>index.js:781</code> tools.register</li><li><code>index.js:851</code> tools.register</li><li><code>index.js:875</code> tools.register</li><li><code>index.js:888</code> tools.register</li></ul>
+    <p class="lede">8 static tool registration(s) across 35 code files.</p><ul class="lede"><li><code>index.js:425</code> tools.register</li><li><code>index.js:521</code> tools.register</li><li><code>index.js:684</code> tools.register</li><li><code>index.js:790</code> tools.register</li><li><code>index.js:880</code> tools.register</li><li><code>index.js:950</code> tools.register</li><li><code>index.js:974</code> tools.register</li><li><code>index.js:987</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>AJTC_SHADOW_DIR</span><span>USERPROFILE</span><span>DSH_SESSION_ID</span><span>LOCALAPPDATA</span><span>VK_CONFIG_DIR</span><span>BILI_COOKIES</span><span>VK_OUTPUT_DIR</span><span>AJTC_ROOT</span><span>VK_PYTHON</span><span>VK_WORKDIR</span></div></div>
   </details>
   <div class="badge-bar">

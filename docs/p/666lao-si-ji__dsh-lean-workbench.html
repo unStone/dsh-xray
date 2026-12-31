@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>666lao-si-ji/dsh-lean-workbench — capability card (C3) · dsh-xray</title>
-<meta name="description" content="666lao-si-ji/dsh-lean-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta name="description" content="666lao-si-ji/dsh-lean-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/666lao-si-ji__dsh-lean-workbench.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="666lao-si-ji/dsh-lean-workbench — dsh plugin capability card">
-<meta property="og:description" content="666lao-si-ji/dsh-lean-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:description" content="666lao-si-ji/dsh-lean-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/666lao-si-ji__dsh-lean-workbench.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-lean-workbench", "identifier": "666lao-si-ji/dsh-lean-workbench", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "666lao-si-ji/dsh-lean-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/666lao-si-ji/dsh-lean-workbench", "url": "https://unstone.github.io/dsh-xray/p/666lao-si-ji__dsh-lean-workbench.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-lean-workbench", "identifier": "666lao-si-ji/dsh-lean-workbench", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "666lao-si-ji/dsh-lean-workbench is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.", "codeRepository": "https://github.com/666lao-si-ji/dsh-lean-workbench", "url": "https://unstone.github.io/dsh-xray/p/666lao-si-ji__dsh-lean-workbench.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:6, index.js:42</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 4 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>betterSidebar</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_HOME</span><span>WB_RUNTIME_PYTHON</span><span>WB_VAULT_PYTHON</span><span>WB_CONTROL_PORT</span><span>LEAN_WORKBENCH_HOME</span><span>WB_DSH_DATA_DIR</span><span>WB_RUNTIME_DIR</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. index.js:7, index.js:225</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×18 in authored code, e.g. runtime/tools/deepseek_web.mjs:43, runtime/tools/deepseek_web.mjs:62</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 13 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>betterSidebar</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>chat.deepseek.com</span><span>api.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>WB_DSH_DATA_DIR</span><span>WB_RUNTIME_PYTHON</span><span>WB_VAULT_PYTHON</span><span>WB_NODE_PATH</span><span>WB_CONTROL_PORT</span><span>LEAN_WORKBENCH_HOME</span><span>WB_RUNTIME_DIR</span><span>WB_WORKSPACE_ROOT</span><span>WB_DELEGATION_AUDIT</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

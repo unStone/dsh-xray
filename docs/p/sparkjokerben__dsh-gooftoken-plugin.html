@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sparkjokerben/dsh-gooftoken-plugin — capability card (C3) · dsh-xray</title>
-<meta name="description" content="sparkjokerben/dsh-gooftoken-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta name="description" content="sparkjokerben/dsh-gooftoken-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/sparkjokerben__dsh-gooftoken-plugin.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sparkjokerben/dsh-gooftoken-plugin — dsh plugin capability card">
-<meta property="og:description" content="sparkjokerben/dsh-gooftoken-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:description" content="sparkjokerben/dsh-gooftoken-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/sparkjokerben__dsh-gooftoken-plugin.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-gooftoken-plugin", "identifier": "sparkjokerben/dsh-gooftoken-plugin", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "sparkjokerben/dsh-gooftoken-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/sparkjokerben/dsh-gooftoken-plugin", "url": "https://unstone.github.io/dsh-xray/p/sparkjokerben__dsh-gooftoken-plugin.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-gooftoken-plugin", "identifier": "sparkjokerben/dsh-gooftoken-plugin", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "sparkjokerben/dsh-gooftoken-plugin is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, reads credentials.", "codeRepository": "https://github.com/sparkjokerben/dsh-gooftoken-plugin", "url": "https://unstone.github.io/dsh-xray/p/sparkjokerben__dsh-gooftoken-plugin.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. tsdown.config.ts:8, scripts/pack-release.mjs:6</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/commands.ts:113</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>agents</span><span>commands</span><span>credentials</span><span>sessions</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>www.gooftoken.cn</span><span>code.gooftoken.cn</span><span>www.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_VERSION</span><span>DSH_REMOTE_DEBUG</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×12 in authored code, e.g. scripts/pack-release.mjs:6, scripts/pack-release.mjs:6</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">GOOFTOKEN_CLIENT_ID, GOOFTOKEN_DEBUG, GOOFTOKEN_GATEWAY, GOOFTOKEN_HOME, GOOFTOKEN_ISSUER, GOOFTOKEN_STATE</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 122 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>agents</span><span>credentials</span><span>sessions</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>www.example.com</span><span>www.gooftoken.cloud</span><span>code.gooftoken.cloud</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DSH_REMOTE_DEBUG</span><span>GOOFTOKEN_DEBUG</span><span>GOOFTOKEN_ISSUER</span><span>GOOFTOKEN_GATEWAY</span><span>GOOFTOKEN_CLIENT_ID</span><span>GOOFTOKEN_HOME</span><span>USERPROFILE</span><span>GOOFTOKEN_STATE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

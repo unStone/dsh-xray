@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Not a plugin — depends on dsh packages but declares no plugin manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs install script</strong><span>Executes code automatically during installation.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs install script</td><td><code class="flag-id">install_script</code></td><td class="ev-path">postinstall: node scripts/ensure-electron.mjs</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×28 in authored code, e.g. electron/dsh-manager.ts:12, electron/dsh-manager.ts:193</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. electron/credential-store.ts:54</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 53 code files.</p>
+    <p class="lede">0 static tool registration(s) across 56 code files.</p>
     <div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>npmmirror.com</span><span>api.deepseek.com</span><span>platform.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>VITE_DEV_SERVER_URL</span><span>npm_node_execpath</span><span>npm_config_node_execpath</span><span>npm_node_install_path</span><span>DSH_DESKTOP_UPDATE_HTTP_IDLE_TIMEOUT_MS</span><span>XDG_CACHE_HOME</span><span>XDG_RUNTIME_DIR</span><span>DISPLAY</span></div></div>
   </details>
   <div class="badge-bar">

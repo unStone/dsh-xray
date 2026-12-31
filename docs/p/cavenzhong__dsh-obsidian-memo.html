@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cavenzhong/dsh-obsidian-memo — capability card (C2) · dsh-xray</title>
-<meta name="description" content="cavenzhong/dsh-obsidian-memo is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), base64 decode (build output).">
+<meta name="description" content="cavenzhong/dsh-obsidian-memo is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, base64 decode (build output).">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/cavenzhong__dsh-obsidian-memo.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="cavenzhong/dsh-obsidian-memo — dsh plugin capability card">
-<meta property="og:description" content="cavenzhong/dsh-obsidian-memo is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), base64 decode (build output).">
+<meta property="og:description" content="cavenzhong/dsh-obsidian-memo is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, base64 decode (build output).">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/cavenzhong__dsh-obsidian-memo.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-obsidian-memo", "identifier": "cavenzhong/dsh-obsidian-memo", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "cavenzhong/dsh-obsidian-memo is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), base64 decode (build output).", "codeRepository": "https://github.com/cavenzhong/dsh-obsidian-memo", "url": "https://unstone.github.io/dsh-xray/p/cavenzhong__dsh-obsidian-memo.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-obsidian-memo", "identifier": "cavenzhong/dsh-obsidian-memo", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "cavenzhong/dsh-obsidian-memo is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, base64 decode (build output).", "codeRepository": "https://github.com/cavenzhong/dsh-obsidian-memo", "url": "https://unstone.github.io/dsh-xray/p/cavenzhong__dsh-obsidian-memo.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>cavenzhong/dsh-obsidian-memo</h1>
-      <p class="sub">DeepSeek Harness 的 Obsidian 便签插件：把 Obsidian 文件夹变成淡色便签墙，支持快速记录、AI 评论与开档，笔记仍是本地 Markdown。</p>
+      <p class="sub">DeepSeek Harness 的 Obsidian 便签插件：把 Obsidian 文件夹变成淡色便签墙，随手记、贴图、勾待办；值得继续的想法拖成项目。笔记仍是本地 Markdown。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/cavenzhong/dsh-obsidian-memo" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#cavenzhong__dsh-obsidian-memo">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/obsidian.js:13</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/capture.js:110</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 22 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>agentDefaultModel</span><span>connection</span><span>directoryPickerController</span><span>llm</span><span>locale</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_STICKY_NOTES_SETTINGS</span><span>DSH_STICKY_NOTES_DEBUG</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×5 in build output only, e.g. lib/config-picker.js:2, lib/obsidian-cli.js:2</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×6 in development tooling the package does not ship, e.g. scripts/check-public-repo.mjs:1, scripts/check-public-repo.mjs:1</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/capture.js:73</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 202 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>agentDefaultModel</span><span>connection</span><span>contextMenus</span><span>directoryPickerController</span><span>llm</span><span>locale</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>help.obsidian.md</span><span>obsidian.md</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>SystemRoot</span><span>LOCALAPPDATA</span><span>DSH_STICKY_NOTES_SETTINGS</span><span>DSH_STICKY_NOTES_DEBUG</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

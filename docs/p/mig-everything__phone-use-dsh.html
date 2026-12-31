@@ -34,20 +34,20 @@
     <div>
       <h1>mig-everything/phone-use-dsh</h1>
       <p class="sub">Phone Use for DeepSeek Harness: HarmonyOS, Android and iPhone tools with a multi-device sidebar and a shared SDK/MCP core</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/mig-everything/phone-use-dsh" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#mig-everything__phone-use-dsh">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×48 in authored code, e.g. scripts/build-harmony-bridge.mjs:3, scripts/build-harmony-bridge.mjs:3</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×6 in authored code, e.g. scripts/smoke-device.mjs:72, scripts/smoke-device.mjs:80</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×8 in authored code, e.g. scripts/start-android-emulator.mjs:43, scripts/start-android-emulator.mjs:56</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">PHONE_USE_TOKEN</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 101 code files.</p><ul class="lede"><li><code>src/hosts/dsh/index.ts:60</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>skills</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/disposed</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>PHONE_USE_FFMPEG</span><span>ANDROID_SDK_ROOT</span><span>ANDROID_HOME</span><span>LOCALAPPDATA</span><span>PHONE_USE_CONFIG</span><span>PHONE_USE_STATE_DIR</span><span>PHONE_USE_NATIVE_SDK</span><span>npm_execpath</span><span>PHONE_USE_OPENSSL</span><span>PHONE_USE_TOKEN</span></div></div>
+    <p class="lede">1 static tool registration(s) across 103 code files.</p><ul class="lede"><li><code>src/hosts/dsh/index.ts:60</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>connection</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>skills</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/disposed</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>PHONE_USE_FFMPEG</span><span>ANDROID_SDK_ROOT</span><span>ANDROID_HOME</span><span>LOCALAPPDATA</span><span>PHONE_USE_CONFIG</span><span>PHONE_USE_STATE_DIR</span><span>PHONE_USE_NATIVE_SDK</span><span>npm_execpath</span><span>PHONE_USE_OPENSSL</span><span>PHONE_USE_TOKEN</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>xua123/dsh-server-monitor</h1>
-      <p class="sub">Server resource monitor for DeepSeek Harness: CPU, memory, disk, GPU/NPU/DCU, processes and Docker.</p>
+      <p class="sub">DeepSeek Harness server monitor with SSH resource metrics, workspace-bound terminals/files, Docker controls, and container folder/terminal access.</p>
       <p class="lede">★ 1+ ·
          <a href="https://github.com/xua123/dsh-server-monitor" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#xua123__dsh-server-monitor">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×3 in build output only, e.g. lib/docker.js:7, lib/gpu.js:8</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">SSH_AUTH_SOCK</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 12 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>USERNAME</span><span>SystemDrive</span><span>SSH_AUTH_SOCK</span><span>DSH_HOME</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×10 in build output only, e.g. lib/docker.js:7, lib/gpu.js:8</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">SSH_AUTH_SOCK</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 19 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>connection</span><span>remote</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>webServer</span><span>workspaces</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>USERNAME</span><span>SystemDrive</span><span>SSH_AUTH_SOCK</span><span>DSH_NODE_EXECUTABLE</span><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>frankfurtlin/dsh-wallstreet — capability card (C3) · dsh-xray</title>
+<meta name="description" content="frankfurtlin/dsh-wallstreet is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), runs dynamic code, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/frankfurtlin__dsh-wallstreet.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="frankfurtlin/dsh-wallstreet — dsh plugin capability card">
+<meta property="og:description" content="frankfurtlin/dsh-wallstreet is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), runs dynamic code, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/frankfurtlin__dsh-wallstreet.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-wallstreet", "identifier": "frankfurtlin/dsh-wallstreet", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "frankfurtlin/dsh-wallstreet is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), runs dynamic code, starts a network server.", "codeRepository": "https://github.com/frankfurtlin/dsh-wallstreet", "url": "https://unstone.github.io/dsh-xray/p/frankfurtlin__dsh-wallstreet.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; frankfurtlin/dsh-wallstreet</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>frankfurtlin/dsh-wallstreet</h1>
+      <p class="sub">Market panel for DeepSeek Harness: indices, breadth, turnover, valuation</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/frankfurtlin/dsh-wallstreet" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#frankfurtlin__dsh-wallstreet">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/hub/digest.js:692, lib/hub/digest.js:717</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. verification/verify-ui.mjs:298</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×4 in authored code, e.g. verification/verify-hub.mjs:500, verification/verify-hub.mjs:529</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_WEB_TOKEN, MX_APIKEY, TAVILY_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 46 code files.</p><ul class="lede"><li><code>lib/index.js:483</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>layout</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>finance.sina.com.cn</span><span>www.cninfo.com.cn</span><span>wallstreetcn.com</span><span>data.eastmoney.com</span><span>push2ex.eastmoney.com</span><span>www.pbc.gov.cn</span><span>www.stats.gov.cn</span><span>web.ifzq.gtimg.cn</span><span>push2.eastmoney.com</span><span>feed.mix.sina.com.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_WALLSTREET_DATA_DIR</span><span>DSH_WEB_TOKEN</span><span>DSH_WEB_URL</span><span>PLAYWRIGHT_MODULE_DIR</span><span>DSH_WALLSTREET_DATA</span><span>DSH_WALLSTREET_MARKET_JSON</span><span>DSH_WALLSTREET_FLOW_JSON</span><span>DSH_WALLSTREET_ALLOW_PRIVATE_FETCH</span><span>DSH_WALLSTREET_HUB_DB</span><span>DSH_WALLSTREET_MEMBERS_FILE</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/frankfurtlin__dsh-wallstreet.json)](https://unstone.github.io/dsh-xray/registry.html#frankfurtlin__dsh-wallstreet)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

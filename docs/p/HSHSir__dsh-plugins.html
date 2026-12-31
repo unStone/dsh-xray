@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HSHSir/dsh-plugins — capability card (C3) · dsh-xray</title>
-<meta name="description" content="HSHSir/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta name="description" content="HSHSir/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, dev script base64.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/HSHSir__dsh-plugins.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="HSHSir/dsh-plugins — dsh plugin capability card">
-<meta property="og:description" content="HSHSir/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta property="og:description" content="HSHSir/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, dev script base64.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/HSHSir__dsh-plugins.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugins", "identifier": "HSHSir/dsh-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "HSHSir/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.", "codeRepository": "https://github.com/HSHSir/dsh-plugins", "url": "https://unstone.github.io/dsh-xray/p/HSHSir__dsh-plugins.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-plugins", "identifier": "HSHSir/dsh-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "HSHSir/dsh-plugins is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, dev script base64.", "codeRepository": "https://github.com/HSHSir/dsh-plugins", "url": "https://unstone.github.io/dsh-xray/p/HSHSir__dsh-plugins.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script base64</strong><span>Base64 decoding appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. dsh-a6-failover/scripts/package-release.mjs:4, dsh-a6-failover/scripts/package-release.mjs:4</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 25 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>locale</span><span>slots</span><span>systemPrompt</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/request-error</span><span>llm/stream</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>a6api.vip</span><span>down.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_HOME</span><span>HTTPS_PROXY</span><span>https_proxy</span><span>HTTP_PROXY</span><span>http_proxy</span><span>ALL_PROXY</span><span>all_proxy</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. dsh-a6-failover/scripts/install.mjs:30, dsh-a6-failover/scripts/install.mjs:30</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. dsh-a6-failover/scripts/icon-test.mjs:57</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 40 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>locale</span><span>slots</span><span>systemPrompt</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/request-error</span><span>llm/stream</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>a6api.vip</span><span>api.example.com</span><span>down.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_HOME</span><span>HTTPS_PROXY</span><span>https_proxy</span><span>HTTP_PROXY</span><span>http_proxy</span><span>ALL_PROXY</span><span>all_proxy</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alen-hh/dsh-reference — capability card (C3) · dsh-xray</title>
-<meta name="description" content="alen-hh/dsh-reference is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, decodes base64 payloads.">
+<meta name="description" content="alen-hh/dsh-reference is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dynamic code (build output), decodes base64 payloads, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/alen-hh__dsh-reference.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alen-hh/dsh-reference — dsh plugin capability card">
-<meta property="og:description" content="alen-hh/dsh-reference is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, decodes base64 payloads.">
+<meta property="og:description" content="alen-hh/dsh-reference is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dynamic code (build output), decodes base64 payloads, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/alen-hh__dsh-reference.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-reference", "identifier": "alen-hh/dsh-reference", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "alen-hh/dsh-reference is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, decodes base64 payloads.", "codeRepository": "https://github.com/alen-hh/dsh-reference", "url": "https://unstone.github.io/dsh-xray/p/alen-hh__dsh-reference.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-reference", "identifier": "alen-hh/dsh-reference", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "alen-hh/dsh-reference is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dynamic code (build output), decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/alen-hh/dsh-reference", "url": "https://unstone.github.io/dsh-xray/p/alen-hh__dsh-reference.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dynamic code (build output)</strong><span>eval appears inside bundled build files.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. client.js:281</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 4 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>locale</span><span>sessions</span><span>slots</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dynamic code (build output)</td><td><code class="flag-id">eval_bundled</code></td><td class="ev-path">×51 in build output only, e.g. vendor/drawio/js/orgchart.min.js:8, vendor/drawio/js/orgchart.min.js:8</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×4 in authored code, e.g. client.js:275, client.js:4326</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. host-drawing.js:166, host-drawing.js:173</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>host-notes.js:1177</code> tools.register</li><li><code>vendor/drawio/js/embed.dev.js:939</code> Cannot parse source: Unexpected token (939:0)</li><li><code>vendor/drawio/js/libavoid-js/libavoid.min.js:15</code> Cannot establish the tools service binding</li></ul><p class="lede">7 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>commandUi</span><span>contextMenus</span><span>locale</span><span>sessions</span><span>shortcuts</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>tools</span><span>uiConversation</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>cdn1.iconfinder.com</span><span>app.diagrams.net</span><span>graph.microsoft.com</span><span>fonts.googleapis.com</span><span>login.microsoftonline.com</span><span>fonts.gstatic.com</span><span>www.dropbox.com</span><span>api.onedrive.com</span><span>login.live.com</span><span>onedrive.live.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

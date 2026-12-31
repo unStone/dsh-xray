@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>mlongm/dsh-sysmon-widget</h1>
-      <p class="sub">面向 DeepSeek Harness 的 Windows 原生系统监视器悬浮窗：显示 CPU 与显卡温度及占用率、内存占用率、当前会话 Token 吞吐量、DeepSeek 账户余额和全部会话的后台任务进度。</p>
+      <p class="sub">面向 DeepSeek Harness 的 Windows 原生系统监视器悬浮窗：显示 CPU/GPU/内存、瞬时 Token/s 与 DeepSeek 余额；悬停 Token 查看日/月/年消耗柱形图，支持透明度、大小、背景色外观设置。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/mlongm/dsh-sysmon-widget" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#mlongm__dsh-sysmon-widget">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×4 in authored code, e.g. plugins/dsh-sysmon-widget/index.js:1, plugins/dsh-sysmon-widget/index.js:1</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 1 code files.</p>
-    <div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>LOCALAPPDATA</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>commands</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/assistant-stream</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>LOCALAPPDATA</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

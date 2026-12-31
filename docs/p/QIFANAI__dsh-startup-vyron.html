@@ -33,19 +33,19 @@
   <div class="detail-page-head">
     <div>
       <h1>QIFANAI/dsh-startup-vyron</h1>
-      <p class="sub">VYRON 星海鲸航 — DSH 启动动画 + UI 皮肤插件（公开源码版；不含第三方壁纸素材，缺失时按降级链运行）</p>
+      <p class="sub">VYRON 星海鲸航 — DSH 启动动画 + UI 皮肤插件；完整素材开源版（v0.2.2：4K 底板 3 张 + Anurati 字体随仓库与 Release 发布）</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/QIFANAI/dsh-startup-vyron" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#QIFANAI__dsh-startup-vyron">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/check-public.mjs:17, scripts/check-public.mjs:17</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. preview/js/engine.js:416</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/check-public.mjs:21, scripts/check-public.mjs:21</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. preview/js/engine.js:416</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 17 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>

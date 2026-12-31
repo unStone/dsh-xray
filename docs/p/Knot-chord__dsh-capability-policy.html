@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>Knot-chord/dsh-capability-policy</h1>
-      <p class="sub">DSH 插件：让多个自动化插件不抢同一窗口——同一目标一回合一个动手类，决策写入 JSONL 审计。</p>
+      <p class="sub">DSH 调度插件：每次工具调用被读成请求（目标 + 方式），一回合一个面只发一张租约给驱动方；只读取证与置前不占位；说出目标必进仲裁，没说清就记账不猜。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Knot-chord/dsh-capability-policy" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Knot-chord__dsh-capability-policy">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, tools/pre-execute</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 2 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/turn-stopping</span><span>tools/pre-execute</span><span>tools/result</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>LOCALAPPDATA</span><span>XDG_STATE_HOME</span><span>XDG_DATA_HOME</span><span>USERPROFILE</span></div></div>
+    <p class="lede">0 static tool registration(s) across 8 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/disposed</span><span>agent/turn-stopping</span><span>tools/execute</span><span>tools/pre-execute</span><span>tools/result</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>LOCALAPPDATA</span><span>XDG_STATE_HOME</span><span>XDG_DATA_HOME</span><span>DSH_PROFILE_DIR</span><span>USERPROFILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

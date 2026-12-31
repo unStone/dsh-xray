@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script credentials</strong><span>Credential env reads appear only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×8 in development tooling the package does not ship, e.g. scripts/e2e.mjs:3, scripts/e2e.mjs:3</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/e2e.mjs:33</td></tr><tr><td>Dev script credentials</td><td><code class="flag-id">token_env_tooling</code></td><td class="ev-path">in development tooling the package does not ship: DEEPSEEK_API_KEY</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 27 code files.</p>
+    <p class="lede">0 static tool registration(s) across 28 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>conversation</span><span>locale</span><span>sessions</span></div></div>
   </details>
   <div class="badge-bar">

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dinhdev666/dsh-vi-pack — capability card (C3) · dsh-xray</title>
-<meta name="description" content="dinhdev666/dsh-vi-pack is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, decodes base64 payloads.">
+<meta name="description" content="dinhdev666/dsh-vi-pack is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, runs dynamic code.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/dinhdev666__dsh-vi-pack.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="dinhdev666/dsh-vi-pack — dsh plugin capability card">
-<meta property="og:description" content="dinhdev666/dsh-vi-pack is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, decodes base64 payloads.">
+<meta property="og:description" content="dinhdev666/dsh-vi-pack is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, runs dynamic code.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/dinhdev666__dsh-vi-pack.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-vi-pack", "identifier": "dinhdev666/dsh-vi-pack", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "dinhdev666/dsh-vi-pack is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, decodes base64 payloads.", "codeRepository": "https://github.com/dinhdev666/dsh-vi-pack", "url": "https://unstone.github.io/dsh-xray/p/dinhdev666__dsh-vi-pack.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-vi-pack", "identifier": "dinhdev666/dsh-vi-pack", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "dinhdev666/dsh-vi-pack is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands, runs dynamic code.", "codeRepository": "https://github.com/dinhdev666/dsh-vi-pack", "url": "https://unstone.github.io/dsh-xray/p/dinhdev666__dsh-vi-pack.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>dinhdev666/dsh-vi-pack</h1>
-      <p class="sub">Gói ngôn ngữ tiếng Việt cho giao diện DeepSeek Harness (DSH).</p>
+      <p class="sub">Gói ngôn ngữ tiếng Việt (vi) cho DeepSeek Harness — 92 namespaces, tiêu đề và mô tả gói đã cài, cùng lời nhắc phê duyệt, có dự phòng tiếng Anh.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/dinhdev666/dsh-vi-pack" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#dinhdev666__dsh-vi-pack">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./plugin/cordis.patch.yml</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. extract/reference/locale-client.js:320</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. extract/reference/locale-client.js:118, extract/reference/locale-client.js:119</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 22 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>configForms</span><span>loader</span><span>locale</span><span>remote</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>internal/plugin</span><span>locale/change</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>api.deepseek.com</span><span>npm.example.com</span><span>api-docs.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_APP_ASAR</span><span>LOCALAPPDATA</span><span>ProgramFiles</span></div></div>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./plugin/cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×1 in build output only, e.g. tools/build/client.ts:74</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×6 in development tooling the package does not ship, e.g. tools/check/upstream.ts:3, tools/check/upstream.ts:3</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. extract/reference/locale-client.js:2</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. extract/reference/locale-client.js:2</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 52 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>loader</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>internal/plugin</span><span>internal/status</span><span>loader/volatile-update</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>api-docs.deepseek.com</span><span>npm.example.com</span><span>deepseek-harness.github.io</span><span>api.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_APP_ASAR</span><span>LOCALAPPDATA</span><span>ProgramFiles</span><span>XDG_DATA_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

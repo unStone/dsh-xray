@@ -34,20 +34,20 @@
     <div>
       <h1>mishiqian/lan-im</h1>
       <p class="sub">让局域网内所有安装本插件的 DeepSeek Harness 实例以账号身份互相发现、可靠地互发消息聊天。</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/mishiqian/lan-im" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#mishiqian__lan-im">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. scripts/e2e.mjs:7, scripts/e2e.mjs:26</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. src/host/file-transfer.ts:60, src/host/file-transfer.ts:137</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. scripts/e2e-node.mjs:30</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 25 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_HOME</span><span>DATA_DIR</span><span>CONTROL_PORT</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. scripts/e2e.mjs:7, scripts/e2e.mjs:26</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×9 in authored code, e.g. src/host/envelope.ts:51, src/host/envelope.ts:64</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. scripts/e2e-node.mjs:30, src/host/hub-launcher.ts:51</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 38 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_HOME</span><span>DATA_DIR</span><span>CONTROL_PORT</span><span>LANIM_HUB_ID</span><span>DSH_PROFILE_DIR</span><span>DSH_PROFILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

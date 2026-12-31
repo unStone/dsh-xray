@@ -34,20 +34,20 @@
     <div>
       <h1>yanming119/dsh-spectacles</h1>
       <p class="sub">Let DSH open its eyes - read the window you point at, no screenshots, no uploads.</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/yanming119/dsh-spectacles" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yanming119__dsh-spectacles">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×1 in authored code, e.g. index.js:12</td></tr></tbody></table></div>
-    <p class="lede">3 static tool registration(s) across 4 code files.</p><ul class="lede"><li><code>index.js:649</code> tools.register</li><li><code>index.js:657</code> tools.register</li><li><code>index.js:665</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>systemPrompt</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>DSH_LOOK_POWERSHELL</span><span>DSH_LOOK_DATA</span><span>DSH_LOOK_PUBLIC</span><span>DSH_LOOK_INTERNAL</span><span>DSH_LOOK_RAISE</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. index.js:12, index.js:164</td></tr></tbody></table></div>
+    <p class="lede">6 static tool registration(s) across 6 code files.</p><ul class="lede"><li><code>eyesight/index.js:561</code> tools.register</li><li><code>eyesight/index.js:562</code> tools.register</li><li><code>eyesight/index.js:563</code> tools.register</li><li><code>index.js:649</code> tools.register</li><li><code>index.js:657</code> tools.register</li><li><code>index.js:665</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>systemPrompt</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_LOOK_POWERSHELL</span><span>DSH_LOOK_DATA</span><span>DSH_LOOK_PUBLIC</span><span>DSH_LOOK_INTERNAL</span><span>DSH_LOOK_RAISE</span><span>DSH_EYESIGHT_POWERSHELL</span><span>DSH_EYESIGHT_DATA</span><span>DSH_EYESIGHT_MODE</span><span>DSH_EYESIGHT_MAP_WIDTH</span><span>USERPROFILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

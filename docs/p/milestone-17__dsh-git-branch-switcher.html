@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>milestone-17/dsh-git-branch-switcher</h1>
-      <p class="sub">Git branch switcher composer chip for DeepSeek Harness (open source)</p>
+      <p class="sub">Composer chip and popup for git in DeepSeek Harness: switch or create branches, commit and push selected changes, merge branches, stash or restore part of the tree, and read diffs in chat</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/milestone-17/dsh-git-branch-switcher" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#milestone-17__dsh-git-branch-switcher">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×1 in authored code, e.g. index.js:120</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:134, index.js:158</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 4 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>remote</span><span>sessionController</span><span>subprocess</span><span>workingDirectory</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>layout</span><span>remote</span><span>sessionController</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>subprocess</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>agent/turn-stopping</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

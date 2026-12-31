@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vikrant-Aleph/dsh-exa-tools — capability card (C3) · dsh-xray</title>
-<meta name="description" content="Vikrant-Aleph/dsh-exa-tools is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, reads credentials.">
+<meta name="description" content="Vikrant-Aleph/dsh-exa-tools is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Vikrant-Aleph__dsh-exa-tools.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vikrant-Aleph/dsh-exa-tools — dsh plugin capability card">
-<meta property="og:description" content="Vikrant-Aleph/dsh-exa-tools is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, reads credentials.">
+<meta property="og:description" content="Vikrant-Aleph/dsh-exa-tools is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Vikrant-Aleph__dsh-exa-tools.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-exa-tools", "identifier": "Vikrant-Aleph/dsh-exa-tools", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Vikrant-Aleph/dsh-exa-tools is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, reads credentials.", "codeRepository": "https://github.com/Vikrant-Aleph/dsh-exa-tools", "url": "https://unstone.github.io/dsh-xray/p/Vikrant-Aleph__dsh-exa-tools.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-exa-tools", "identifier": "Vikrant-Aleph/dsh-exa-tools", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Vikrant-Aleph/dsh-exa-tools is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, reads credentials.", "codeRepository": "https://github.com/Vikrant-Aleph/dsh-exa-tools", "url": "https://unstone.github.io/dsh-xray/p/Vikrant-Aleph__dsh-exa-tools.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>Vikrant-Aleph/dsh-exa-tools</h1>
-      <p class="sub">无需API Key给DSH接入Exa的免费搜索和Fetch工具，也可以填入API Key获得更好体验。|  Free Exa search and fetch tools for DSH, no API key required. Add an API key for a better experience.</p>
+      <p class="sub">为 DeepSeek Harness 接入免费的 Exa 语义搜索与网页抓取工具，无需 API Key，支持高级搜索与自动回退。 | Free Exa semantic search and web fetch for DeepSeek Harness. No API key required for basic tools, with advanced search and automatic </p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Vikrant-Aleph/dsh-exa-tools" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Vikrant-Aleph__dsh-exa-tools">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">EXA_API_KEY</td></tr></tbody></table></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">EXA_API_KEY</td></tr></tbody></table></div>
     <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:210</code> Cannot establish the tools service binding</li><li><code>index.js:289</code> Cannot establish the tools service binding</li><li><code>index.js:365</code> Cannot establish the tools service binding</li><li><code>index.js:418</code> Cannot establish the tools service binding</li><li><code>index.js:513</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>configForms</span><span>locale</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>api.exa.ai</span><span>dashboard.exa.ai</span><span>mcp.exa.ai</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>EXA_API_KEY</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>configForms</span><span>locale</span><span>settings</span><span>slots</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>api.exa.ai</span><span>dashboard.exa.ai</span><span>mcp.exa.ai</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>EXA_API_KEY</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

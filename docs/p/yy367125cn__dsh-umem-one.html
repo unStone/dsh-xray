@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yy367125cn/dsh-umem-one — capability card (C3) · dsh-xray</title>
-<meta name="description" content="yy367125cn/dsh-umem-one is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: rewrites system prompt, runs system commands.">
+<title>yy367125cn/dsh-umem-one — capability card (C2) · dsh-xray</title>
+<meta name="description" content="yy367125cn/dsh-umem-one is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output).">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/yy367125cn__dsh-umem-one.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="yy367125cn/dsh-umem-one — dsh plugin capability card">
-<meta property="og:description" content="yy367125cn/dsh-umem-one is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: rewrites system prompt, runs system commands.">
+<meta property="og:description" content="yy367125cn/dsh-umem-one is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output).">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/yy367125cn__dsh-umem-one.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-umem-one", "identifier": "yy367125cn/dsh-umem-one", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yy367125cn/dsh-umem-one is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: rewrites system prompt, runs system commands.", "codeRepository": "https://github.com/yy367125cn/dsh-umem-one", "url": "https://unstone.github.io/dsh-xray/p/yy367125cn__dsh-umem-one.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-umem-one", "identifier": "yy367125cn/dsh-umem-one", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yy367125cn/dsh-umem-one is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output).", "codeRepository": "https://github.com/yy367125cn/dsh-umem-one", "url": "https://unstone.github.io/dsh-xray/p/yy367125cn__dsh-umem-one.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/yy367125cn/dsh-umem-one" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yy367125cn__dsh-umem-one">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×3 in authored code, e.g. selflearn/run_cycle.mjs:3, selflearn/run_cycle.mjs:3</td></tr></tbody></table></div>
-    <p class="lede">8 static tool registration(s) across 12 code files.</p><ul class="lede"><li><code>lib/index.mjs:768</code> tools.register</li><li><code>lib/index.mjs:768</code> tool factory</li><li><code>lib/index.mjs:817</code> tools.register</li><li><code>lib/index.mjs:817</code> tool factory</li><li><code>lib/index.mjs:862</code> tools.register</li><li><code>lib/index.mjs:862</code> tool factory</li><li><code>lib/index.mjs:884</code> tools.register</li><li><code>lib/index.mjs:884</code> tool factory</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>commands</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./bundle.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/index.mjs:15, lib/index.mjs:818</td></tr></tbody></table></div>
+    <p class="lede">10 static tool registration(s) across 34 code files.</p><ul class="lede"><li><code>lib/index.mjs:1244</code> tools.register</li><li><code>lib/index.mjs:1244</code> tool factory</li><li><code>lib/index.mjs:1294</code> tools.register</li><li><code>lib/index.mjs:1294</code> tool factory</li><li><code>lib/index.mjs:1318</code> tools.register</li><li><code>lib/index.mjs:1318</code> tool factory</li><li><code>lib/index.mjs:1372</code> tools.register</li><li><code>lib/index.mjs:1372</code> tool factory</li><li><code>lib/index.mjs:1394</code> tools.register</li><li><code>lib/index.mjs:1394</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>commands</span><span>slots</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_HOME</span><span>UMEM_KB_TIMEOUT_MS</span><span>DSH_QUALITY_MODE</span><span>UMEM_KB_BASE</span><span>KB_API_BASE</span><span>UMEM_KB</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

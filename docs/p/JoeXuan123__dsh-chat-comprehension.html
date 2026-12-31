@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoeXuan123/dsh-chat-comprehension — capability card (C3) · dsh-xray</title>
+<meta name="description" content="JoeXuan123/dsh-chat-comprehension is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), base64 decode (build output).">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/JoeXuan123__dsh-chat-comprehension.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JoeXuan123/dsh-chat-comprehension — dsh plugin capability card">
+<meta property="og:description" content="JoeXuan123/dsh-chat-comprehension is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), base64 decode (build output).">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/JoeXuan123__dsh-chat-comprehension.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-chat-comprehension", "identifier": "JoeXuan123/dsh-chat-comprehension", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "JoeXuan123/dsh-chat-comprehension is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), base64 decode (build output).", "codeRepository": "https://github.com/JoeXuan123/dsh-chat-comprehension", "url": "https://unstone.github.io/dsh-xray/p/JoeXuan123__dsh-chat-comprehension.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; JoeXuan123/dsh-chat-comprehension</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>JoeXuan123/dsh-chat-comprehension</h1>
+      <p class="sub">Unified companion panel for DeepSeek Harness: per-project/QQ personas, isolated memory, Bilibili duty, memes, video storyboarding, and cloud/local CUDA TTS.</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/JoeXuan123/dsh-chat-comprehension" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#JoeXuan123__dsh-chat-comprehension">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer, system-prompt/assemble</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×98 in build output only, e.g. lib/index.js:15, lib/index.js:366</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×5 in build output only, e.g. lib/tts-mcp-client.mjs:321, vendor/dsh-bili-scroll/index.js:884</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_COMPANION_COOKIE, DSH_COMPANION_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">24 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>vendor/dsh-bili-scroll/index.js:781</code> tools.register</li><li><code>vendor/dsh-meme/index.js:1274</code> tools.register</li><li><code>vendor/dsh-meme/index.js:1274</code> tool factory</li><li><code>vendor/dsh-meme/index.js:1409</code> tools.register</li><li><code>vendor/dsh-meme/index.js:1409</code> tool factory</li><li><code>vendor/dsh-meme/index.js:1463</code> tools.register</li><li><code>vendor/dsh-meme/index.js:1463</code> tool factory</li><li><code>vendor/dsh-meme/memes.js:891</code> tools.register</li><li><code>vendor/dsh-meme/memes.js:891</code> tool factory</li><li><code>vendor/dsh-video-storyboard/src/index.js:93</code> tools.register</li><li><code>vendor/dsh-world/lib/ecosystem/wechat/messages.js:23</code> tool factory</li><li><code>vendor/dsh-world/lib/ecosystem/wechat/sending.js:136</code> tool factory</li><li><code>vendor/dsh-world/lib/ecosystem/wechat/sending.js:163</code> tool factory</li><li><code>vendor/dsh-world/lib/life/tools.js:11</code> tool factory</li><li><code>vendor/dsh-world/lib/life/tools.js:21</code> tool factory</li><li><code>vendor/dsh-world/lib/life/tools.js:44</code> tool factory</li><li><code>vendor/dsh-world/lib/life/tools.js:45</code> tool factory</li><li><code>vendor/dsh-world/src/ecosystem/wechat/messages.ts:31</code> tool factory</li><li><code>vendor/dsh-world/src/ecosystem/wechat/sending.ts:113</code> tool factory</li><li><code>vendor/dsh-world/src/ecosystem/wechat/sending.ts:135</code> tool factory</li><li><code>vendor/dsh-world/src/life/tools.ts:28</code> tool factory</li><li><code>vendor/dsh-world/src/life/tools.ts:38</code> tool factory</li><li><code>vendor/dsh-world/src/life/tools.ts:58</code> tool factory</li><li><code>vendor/dsh-world/src/life/tools.ts:59</code> tool factory</li><li><code>vendor/dsh-world/lib/ecosystem/wechat/index.js:29</code> Cannot establish the tools service binding</li><li><code>vendor/dsh-world/lib/life/toolRegistry.js:26</code> Cannot establish the tools service binding</li><li><code>vendor/dsh-world/src/ecosystem/wechat/index.ts:32</code> Cannot establish the tools service binding</li><li><code>vendor/dsh-world/src/life/toolRegistry.ts:25</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (18)</div><div class="kv"><span>agentDefaultModel</span><span>agentPresets</span><span>agents</span><span>attachments</span><span>companionQq</span><span>connection</span><span>llm</span><span>permissionPresets</span><span>sessionController</span><span>sessionPersistence</span><span>sessions</span><span>settings</span><span>slots</span><span>systemPrompt</span><span>tokenMeter</span><span>tools</span><span>webServer</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (11)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/inbox/inserted</span><span>agent/pre-step</span><span>agent/request-error</span><span>agent/request-finish</span><span>agent/status</span><span>companionQq/available</span><span>llm/stream</span><span>session/event</span><span>system-prompt/assemble</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>www.bilibili.com</span><span>api.bilibili.com</span><span>cdn.jsdmirror.com</span><span>astral.sh</span><span>aigengtu.com</span><span>mirrors.aliyun.com</span><span>pypi.tuna.tsinghua.edu.cn</span><span>gh-proxy.com</span><span>mirrors.ustc.edu.cn</span><span>ghfast.top</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>LOCALAPPDATA</span><span>ProgramFiles</span><span>Path</span><span>APPDATA</span><span>DSH_VIDEO_BROWSER_PATH</span><span>DSH_QQBOT_HOME</span><span>DSH_MEME_HOME</span><span>SystemRoot</span><span>DSH_PROFILE</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/JoeXuan123__dsh-chat-comprehension.json)](https://unstone.github.io/dsh-xray/registry.html#JoeXuan123__dsh-chat-comprehension)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

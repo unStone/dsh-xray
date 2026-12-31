@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>yzsnstotz/hanamesh-usage</h1>
-      <p class="sub">HanaMesh MOD-11 activity plugin (activity)</p>
+      <p class="sub">Review DSH plugin activity and delivery status, and control reporting of device-signed usage events.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/yzsnstotz/hanamesh-usage" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yzsnstotz__hanamesh-usage">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./profile/cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. tools/package-agent.mjs:7, tools/package-agent.mjs:7</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×7 in development tooling the package does not ship, e.g. tools/agent-compat-smoke.mjs:13, tools/agent-compat-smoke.mjs:33</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/host/mount.js:159</code> Context or tools service passed to an unresolved helper</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>agents</span><span>loader</span><span>remote</span><span>sessionPersistence</span><span>sessions</span><span>slots</span><span>storage</span><span>storageDomain</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>internal/get</span><span>internal/service</span><span>session/disposed</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.hanamesh.com</span><span>market.hanamesh.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>SystemRoot</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./profile/cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. tools/package-agent.mjs:7, tools/package-agent.mjs:7</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×9 in development tooling the package does not ship, e.g. tools/agent-compat-smoke.mjs:13, tools/agent-compat-smoke.mjs:33</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/host/mount.js:201</code> Context or tools service passed to an unresolved helper</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>agents</span><span>connection</span><span>loader</span><span>locale</span><span>remote</span><span>sessionPersistence</span><span>sessions</span><span>slots</span><span>storage</span><span>storageDomain</span><span>typertGateway</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>internal/get</span><span>internal/service</span><span>session/disposed</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.hanamesh.com</span><span>market.hanamesh.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>SystemRoot</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

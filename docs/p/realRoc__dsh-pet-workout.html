@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>realRoc/dsh-pet-workout — capability card (C2) · dsh-xray</title>
-<meta name="description" content="realRoc/dsh-pet-workout is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands.">
+<meta name="description" content="realRoc/dsh-pet-workout is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/realRoc__dsh-pet-workout.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="realRoc/dsh-pet-workout — dsh plugin capability card">
-<meta property="og:description" content="realRoc/dsh-pet-workout is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands.">
+<meta property="og:description" content="realRoc/dsh-pet-workout is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/realRoc__dsh-pet-workout.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pet-workout", "identifier": "realRoc/dsh-pet-workout", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "realRoc/dsh-pet-workout is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, dev script commands.", "codeRepository": "https://github.com/realRoc/dsh-pet-workout", "url": "https://unstone.github.io/dsh-xray/p/realRoc__dsh-pet-workout.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pet-workout", "identifier": "realRoc/dsh-pet-workout", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "realRoc/dsh-pet-workout is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands.", "codeRepository": "https://github.com/realRoc/dsh-pet-workout", "url": "https://unstone.github.io/dsh-xray/p/realRoc__dsh-pet-workout.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>realRoc/dsh-pet-workout</h1>
-      <p class="sub">dsh-pet 配套插件：让大肥鱼带你锻炼（DeepSeek Harness plugin）</p>
+      <p class="sub">dsh-pet 配套插件：大肥鱼带你锻炼、到点催你喝水（不理她就一级级加码）｜Workout + water reminder for dsh-pet (DeepSeek Harness plugin)</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/realRoc/dsh-pet-workout" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#realRoc__dsh-pet-workout">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/normalize-clips.mjs:8, scripts/normalize-clips.mjs:8</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 6 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>dispose</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/idle.js:7, lib/idle.js:11</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/normalize-clips.mjs:9, scripts/normalize-clips.mjs:9</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 15 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>connection</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>dispose</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_PET_WATER_SPEED</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

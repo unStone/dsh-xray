@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lq287/ai-memory-pg — capability card (C2) · dsh-xray</title>
-<meta name="description" content="lq287/ai-memory-pg is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output).">
+<title>lq287/ai-memory-pg — capability card (C3) · dsh-xray</title>
+<meta name="description" content="lq287/ai-memory-pg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/lq287__ai-memory-pg.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="lq287/ai-memory-pg — dsh plugin capability card">
-<meta property="og:description" content="lq287/ai-memory-pg is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output).">
+<meta property="og:description" content="lq287/ai-memory-pg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/lq287__ai-memory-pg.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ai-memory-pg", "identifier": "lq287/ai-memory-pg", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lq287/ai-memory-pg is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output).", "codeRepository": "https://github.com/lq287/ai-memory-pg", "url": "https://unstone.github.io/dsh-xray/p/lq287__ai-memory-pg.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ai-memory-pg", "identifier": "lq287/ai-memory-pg", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lq287/ai-memory-pg is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), reads credentials.", "codeRepository": "https://github.com/lq287/ai-memory-pg", "url": "https://unstone.github.io/dsh-xray/p/lq287__ai-memory-pg.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/lq287/ai-memory-pg" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#lq287__ai-memory-pg">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. plugin/lib/sidecar.js:19, plugin/lib/sidecar.js:78</td></tr></tbody></table></div>
-    <p class="lede">8 static tool registration(s) across 5 code files.</p><ul class="lede"><li><code>plugin/lib/index.js:86</code> tool factory</li><li><code>plugin/lib/index.js:137</code> tools.register</li><li><code>plugin/lib/index.js:176</code> tools.register</li><li><code>plugin/lib/index.js:222</code> tools.register</li><li><code>plugin/lib/index.js:249</code> tools.register</li><li><code>plugin/lib/index.js:282</code> tools.register</li><li><code>plugin/lib/index.js:306</code> tools.register</li><li><code>plugin/lib/index.js:348</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>agents</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/pre-step</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>MEM_PGLITE_PORT</span><span>MEM_PGLITE_HOST</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×6 in build output only, e.g. plugin/lib/sidecar.js:19, plugin/lib/sidecar.js:78</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_SSH_PASS</td></tr></tbody></table></div>
+    <p class="lede">8 static tool registration(s) across 8 code files.</p><ul class="lede"><li><code>plugin/lib/index.js:375</code> tools.register</li><li><code>plugin/lib/index.js:414</code> tools.register</li><li><code>plugin/lib/index.js:463</code> tools.register</li><li><code>plugin/lib/index.js:490</code> tools.register</li><li><code>plugin/lib/index.js:523</code> tools.register</li><li><code>plugin/lib/index.js:547</code> tools.register</li><li><code>plugin/lib/index.js:589</code> tools.register</li><li><code>plugin/lib/index.js:614</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/pre-step</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>MEM_PGLITE_PORT</span><span>MEM_PGLITE_HOST</span><span>DSH_HOME</span><span>MEM_PG_DSN</span><span>MEM_SERVER_DSN</span><span>DSH_SSH_HOST</span><span>DSH_SSH_USER</span><span>DSH_SSH_PASS</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

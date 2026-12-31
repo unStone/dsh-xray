@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>Midnight-1991/dsh-project-supervisor</h1>
-      <p class="sub">DSH 项目主管 / Project Supervisor for DeepSeek Harness：常驻规则 + 并行对话框 + Web 面板；自动工作（含谷价经济模式）、只读队列/团队看板、环境体检与一键验收。v1.0.0 正式版（插件 1.0.0 / 套件 2.0.0，MIT）</p>
+      <p class="sub">DSH 项目主管：常驻规则包 + 并行对话框（Agent Teams）+ Web「主管」面板；自动工作（含谷价经济模式）、只读队列消息、团队与任务看板、模型协作、环境体检/一键验收/交接单。插件 v1.0.2 / 套件 v2.0.2（MIT）。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Midnight-1991/dsh-project-supervisor" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Midnight-1991__dsh-project-supervisor">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×20 in authored code, e.g. scripts/compat-check.mjs:22, scripts/compat-check.mjs:22</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. scripts/e2e-screenshot.mjs:338, kit/plugin/dsh-project-supervisor/scripts/e2e-screenshot.mjs:338</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:1041</code> Cannot establish the tools service binding</li><li><code>kit/plugin/dsh-project-supervisor/index.js:1041</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>remote</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_HOME</span><span>PROFILE</span><span>PROFILE_DIR</span><span>PSUP_PRIVACY_DIR</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×30 in authored code, e.g. index.js:68, index.js:1092</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. scripts/e2e-screenshot.mjs:338, kit/plugin/dsh-project-supervisor/scripts/e2e-screenshot.mjs:338</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:1419</code> Cannot establish the tools service binding</li><li><code>kit/plugin/dsh-project-supervisor/index.js:1419</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>remote</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DSH_SUPERVISOR_KIT</span><span>DSH_HOME</span><span>DSH_NODE_EXECUTABLE</span><span>PROFILE</span><span>PROFILE_DIR</span><span>PSUP_PRIVACY_DIR</span><span>DSH_NM</span><span>DSH_RC5_NM</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

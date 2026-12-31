@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iHeadWater/dsh-hydrosystem — capability card (C3) · dsh-xray</title>
+<meta name="description" content="iHeadWater/dsh-hydrosystem is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/iHeadWater__dsh-hydrosystem.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iHeadWater/dsh-hydrosystem — dsh plugin capability card">
+<meta property="og:description" content="iHeadWater/dsh-hydrosystem is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/iHeadWater__dsh-hydrosystem.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-hydrosystem", "identifier": "iHeadWater/dsh-hydrosystem", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "iHeadWater/dsh-hydrosystem is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/iHeadWater/dsh-hydrosystem", "url": "https://unstone.github.io/dsh-xray/p/iHeadWater__dsh-hydrosystem.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; iHeadWater/dsh-hydrosystem</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>iHeadWater/dsh-hydrosystem</h1>
+      <p class="sub">DeepSeek Harness（DSH）水文学工具包：用于水文数据质量控制、NSE/KGE模拟诊断、水文过程线、单位转换及模型校准。内部集成了camels等多种数据源，内置xaj、gr4j等模型，也支持外部扩展模型。DSH扩展包形式安装，可在多轮对话中复用。</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/iHeadWater/dsh-hydrosystem" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#iHeadWater__dsh-hydrosystem">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. src/bridge/node-io.js:12, src/bridge/node-io.js:202</td></tr></tbody></table></div>
+    <p class="lede">12 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/packages/hydrodataset/tools/catalog.js:269</code> tool factory</li><li><code>src/packages/hydrodataset/tools/dataset.js:386</code> tool factory</li><li><code>src/packages/hydrodataset/tools/series.js:218</code> tool factory</li><li><code>src/packages/hydromodel/tools/model-graph.js:9</code> tool factory</li><li><code>src/packages/hydromodel/tools/model.js:188</code> tool factory</li><li><code>src/packages/hydromodel/tools/run-tool.js:24</code> tool factory</li><li><code>src/packages/hydroutils/tools/convert.js:94</code> tool factory</li><li><code>src/packages/hydroutils/tools/diagnose.js:91</code> tool factory</li><li><code>src/packages/hydroutils/tools/inspect.js:131</code> tool factory</li><li><code>src/packages/hydroutils/tools/plot.js:123</code> tool factory</li><li><code>src/packages/hydroutils/tools/qc.js:291</code> tool factory</li><li><code>src/packages/hydroutils/tools/workspace.js:508</code> tool factory</li><li><code>src/index.js:161</code> Context or tools service passed to an unresolved helper</li><li><code>src/packages/hydrodataset/tools/catalog.js:354</code> Cannot establish the tools service binding</li><li><code>src/packages/hydrodataset/tools/dataset.js:540</code> Cannot establish the tools service binding</li><li><code>src/packages/hydrodataset/tools/series.js:323</code> Cannot establish the tools service binding</li><li><code>src/packages/hydromodel/tools/model-graph.js:57</code> Cannot establish the tools service binding</li><li><code>src/packages/hydromodel/tools/model.js:232</code> Cannot establish the tools service binding</li><li><code>src/packages/hydromodel/tools/run-tool.js:53</code> Cannot establish the tools service binding</li><li><code>src/packages/hydroutils/tools/convert.js:233</code> Cannot establish the tools service binding</li><li><code>src/packages/hydroutils/tools/diagnose.js:203</code> Cannot establish the tools service binding</li><li><code>src/packages/hydroutils/tools/inspect.js:251</code> Cannot establish the tools service binding</li><li><code>src/packages/hydroutils/tools/plot.js:289</code> Cannot establish the tools service binding</li><li><code>src/packages/hydroutils/tools/qc.js:426</code> Cannot establish the tools service binding</li><li><code>src/packages/hydroutils/tools/workspace.js:579</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>zenodo.org</span><span>doi.org</span><span>data-package.ceh.ac.uk</span><span>snd.se</span><span>dataverse.geus.dk</span><span>figshare.canterbury.ac.nz</span><span>www.hydroshare.org</span><span>osf.io</span><span>dataverse.ird.fr</span><span>catalogue.ceh.ac.uk</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/iHeadWater__dsh-hydrosystem.json)](https://unstone.github.io/dsh-xray/registry.html#iHeadWater__dsh-hydrosystem)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

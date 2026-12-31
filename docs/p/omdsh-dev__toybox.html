@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">A skill, not an installable plugin — ships SKILL.md with no plugin manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. scripts/build.mjs:12, scripts/build.mjs:12</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×20 in authored code, e.g. plugins/almanac-mcp/.dsh-plugin/server/almanac.mjs:2, plugins/almanac-mcp/.dsh-plugin/server/almanac.mjs:63</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×5 in authored code, e.g. plugins/almanac-mcp/.dsh-plugin/server/almanac.mjs:71, plugins/chinese-colors-mcp/.dsh-plugin/server/chinese-colors.mjs:70</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 15 code files.</p>
-    <div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>static.modelcontextprotocol.io</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>TOYBOX_GITHUB_REPOSITORY</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×10 in authored code, e.g. scripts/build.mjs:12, scripts/build.mjs:12</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×20 in authored code, e.g. plugins/almanac-mcp/.dsh-plugin/server/almanac.mjs:2, plugins/almanac-mcp/.dsh-plugin/server/almanac.mjs:63</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×5 in authored code, e.g. plugins/almanac-mcp/.dsh-plugin/server/almanac.mjs:71, plugins/chinese-colors-mcp/.dsh-plugin/server/chinese-colors.mjs:70</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 16 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>skills</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>static.modelcontextprotocol.io</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>TOYBOX_GITHUB_REPOSITORY</span><span>DSH_BIN</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

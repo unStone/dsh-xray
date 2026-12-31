@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×3 in build output only, e.g. lib/trash.js:9, lib/trash.js:9</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×9 in development tooling the package does not ship, e.g. scripts/check-client.mjs:9, scripts/check-client.mjs:9</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 49 code files.</p><ul class="lede"><li><code>lib/index.js:2518</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>commands</span><span>locale</span><span>skills</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/created</span><span>commands/change</span><span>internal/service</span></div></div>
+    <p class="lede">1 static tool registration(s) across 53 code files.</p><ul class="lede"><li><code>lib/index.js:2538</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>commands</span><span>locale</span><span>skills</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/created</span><span>commands/change</span><span>connection/reset</span><span>internal/service</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>skillhub.cn</span><span>api.skillhub.cn</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>andrewngg/dsh-superagent-battlestar — capability card (C3) · dsh-xray</title>
-<meta name="description" content="andrewngg/dsh-superagent-battlestar is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server, reads credentials.">
+<meta name="description" content="andrewngg/dsh-superagent-battlestar is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, base64 decode (build output), starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/andrewngg__dsh-superagent-battlestar.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="andrewngg/dsh-superagent-battlestar — dsh plugin capability card">
-<meta property="og:description" content="andrewngg/dsh-superagent-battlestar is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server, reads credentials.">
+<meta property="og:description" content="andrewngg/dsh-superagent-battlestar is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, base64 decode (build output), starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/andrewngg__dsh-superagent-battlestar.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-superagent-battlestar", "identifier": "andrewngg/dsh-superagent-battlestar", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "andrewngg/dsh-superagent-battlestar is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server, reads credentials.", "codeRepository": "https://github.com/andrewngg/dsh-superagent-battlestar", "url": "https://unstone.github.io/dsh-xray/p/andrewngg__dsh-superagent-battlestar.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-superagent-battlestar", "identifier": "andrewngg/dsh-superagent-battlestar", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "andrewngg/dsh-superagent-battlestar is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, base64 decode (build output), starts a network server.", "codeRepository": "https://github.com/andrewngg/dsh-superagent-battlestar", "url": "https://unstone.github.io/dsh-xray/p/andrewngg__dsh-superagent-battlestar.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>andrewngg/dsh-superagent-battlestar</h1>
-      <p class="sub">多设备 AI 管家：母机统一管理设备能力申报、在线检测与任务路由；支持 CLI、ComfyUI、Mika 手机工作机；附 Android APK 与 DeepSeek Harness 插件。Multi-device AI butler for DSH.</p>
+      <p class="sub">BattleStar — self-hosted multi-device AI butler for DeepSeek Harness: capability manifests, capability-aware routing, task orchestration, phone control, Android APK + DSH plugin. | 多设备 AI 管家：设备能力申报、在线</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/andrewngg/dsh-superagent-battlestar" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#andrewngg__dsh-superagent-battlestar">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×20 in authored code, e.g. device-agent/agent.js:23, device-agent/agent.js:658</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. hub/web/dev-server.js:994</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">BUTLER_ADMIN_TOKEN</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 68 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>locale</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (5)</div><div class="kv"><span>apihub.agnes-ai.com</span><span>api.github.com</span><span>api.deepseek.com</span><span>ark.cn-beijing.volces.com</span><span>opencode.ai</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>BUTLER_LOG_LEVEL</span><span>HERMES_HOME</span><span>LOCALAPPDATA</span><span>BUTLER_CLI_HERMES_EXE</span><span>BUTLER_CLI_OPENCODE_EXE</span><span>BUTLER_CLI_SESSION_FILE</span><span>BUTLER_CLI_WORKDIR</span><span>BUTLER_CLI_TIMEOUT_MS</span><span>BUTLER_CLI_OPENCODE_MODEL</span><span>BUTLER_CLI_SKILLS</span></div></div>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×34 in authored code, e.g. device-agent/agent.js:23, device-agent/agent.js:23</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×2 in build output only, e.g. device-agent/lib/agent-update.js:32, hub/lib/screenshot.js:1415</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. hub/web/dev-server.js:994</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">BRAIN_MAX_TOKENS, BUTLER_ADMIN_TOKEN, BUTLER_GITHUB_TOKEN, GH_TOKEN, GITHUB_TOKEN, GITLAB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 205 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>locale</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (7)</div><div class="kv"><span>api.deepseek.com</span><span>apihub.agnes-ai.com</span><span>web.whatsapp.com</span><span>api.github.com</span><span>ark.cn-beijing.volces.com</span><span>opencode.ai</span><span>gitlab.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>LOCALAPPDATA</span><span>BUTLER_DATA_DIR</span><span>BUTLER_ADMIN_TOKEN</span><span>GITLAB_TOKEN</span><span>GIT_TERMINAL_PROMPT</span><span>BUTLER_LOG_LEVEL</span><span>HERMES_HOME</span><span>BUTLER_CLI_HERMES_EXE</span><span>BUTLER_CLI_OPENCODE_EXE</span><span>BUTLER_CLI_SESSION_FILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

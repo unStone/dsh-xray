@@ -34,20 +34,20 @@
     <div>
       <h1>sdf123098/dsh-plugin-penpot</h1>
       <p class="sub">把 Penpot 接进 DSH：三种连接目标 + REST 读写通道（不用浏览器也能改设计稿）</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/sdf123098/dsh-plugin-penpot" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#sdf123098__dsh-plugin-penpot">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×13 in authored code, e.g. src/browser.js:38, src/browser.js:359</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. src/tools.js:755</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×3 in authored code, e.g. src/browser.js:398, src/browser.js:400</td></tr></tbody></table></div>
     <p class="lede">9 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/tools.js:159</code> tool factory</li><li><code>src/tools.js:218</code> tool factory</li><li><code>src/tools.js:239</code> tool factory</li><li><code>src/tools.js:256</code> tool factory</li><li><code>src/tools.js:278</code> tool factory</li><li><code>src/tools.js:376</code> tool factory</li><li><code>src/tools.js:404</code> tool factory</li><li><code>src/tools.js:476</code> tool factory</li><li><code>src/tools.js:630</code> tool factory</li><li><code>src/tools.js:154</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>design.penpot.app</span><span>penpot.example.com</span><span>test-mcp.penpot.dev</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>LOCALAPPDATA</span><span>APPDATA</span><span>DSH_HOME</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>betterSidebar</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>design.penpot.app</span><span>penpot.example.com</span><span>test-mcp.penpot.dev</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>LOCALAPPDATA</span><span>APPDATA</span><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

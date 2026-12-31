@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JayYuen666/dsh-dir-prep-organize — capability card (C3) · dsh-xray</title>
-<meta name="description" content="JayYuen666/dsh-dir-prep-organize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, runs dynamic code.">
+<meta name="description" content="JayYuen666/dsh-dir-prep-organize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/JayYuen666__dsh-dir-prep-organize.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="JayYuen666/dsh-dir-prep-organize — dsh plugin capability card">
-<meta property="og:description" content="JayYuen666/dsh-dir-prep-organize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, runs dynamic code.">
+<meta property="og:description" content="JayYuen666/dsh-dir-prep-organize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/JayYuen666__dsh-dir-prep-organize.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-dir-prep-organize", "identifier": "JayYuen666/dsh-dir-prep-organize", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "JayYuen666/dsh-dir-prep-organize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, runs dynamic code.", "codeRepository": "https://github.com/JayYuen666/dsh-dir-prep-organize", "url": "https://unstone.github.io/dsh-xray/p/JayYuen666__dsh-dir-prep-organize.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-dir-prep-organize", "identifier": "JayYuen666/dsh-dir-prep-organize", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "JayYuen666/dsh-dir-prep-organize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code.", "codeRepository": "https://github.com/JayYuen666/dsh-dir-prep-organize", "url": "https://unstone.github.io/dsh-xray/p/JayYuen666__dsh-dir-prep-organize.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/gen-defaults-lib.mjs:13, scripts/gen-defaults-lib.mjs:13</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. src/default-templates.generated.ts:84</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>host.ts:2295</code> Context or tools service passed to an unresolved helper</li></ul>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. probe-install.mjs:46, probe-install.mjs:567</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. src/default-templates.generated.ts:84</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>host.ts:2344</code> Context or tools service passed to an unresolved helper</li><li><code>src/remote.ts:266</code> Context or tools service passed to an unresolved helper</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>configForms</span><span>locale</span><span>settings</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (9)</div><div class="kv"><span>gitmoji.dev</span><span>spark.apache.org</span><span>docs.databricks.com</span><span>docs.delta.io</span><span>docs.aws.amazon.com</span><span>fluxui.dev</span><span>zhuanlan.zhihu.com</span><span>mp.csdn.net</span><span>creator.xiaohongshu.com</span></div></div>
   </details>
   <div class="badge-bar">

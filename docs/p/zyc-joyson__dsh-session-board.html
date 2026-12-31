@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>zyc-joyson/dsh-session-board</h1>
-      <p class="sub">DeepSeek Harness 插件：会话白板 / 轮次折叠 / 工作区迁移 / 交接包导出</p>
+      <p class="sub">DeepSeek Harness 插件：会话白板。按轮次折叠/复原（模型看不到某几轮、界面照旧）、从任意轮次分叉、按轮导出脱敏交接包并投递到已有或新建会话；另有任务清单总结与工作区迁移。Hide turns from the model, fork at any turn, export &amp; deliver handoff packs.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/zyc-joyson/dsh-session-board" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#zyc-joyson__dsh-session-board">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:1073, index.js:1074</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 3 code files.</p><ul class="lede"><li><code>index.js:916</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (14)</div><div class="kv"><span>agentDefaultModel</span><span>agentPresets</span><span>agents</span><span>llm</span><span>sessionProjections</span><span>sessionQuery</span><span>sessionTitle</span><span>sessions</span><span>sidebarRight</span><span>slots</span><span>tools</span><span>uiWorkspace</span><span>webServer</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>USERNAME</span><span>DSH_HOME</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:1092, index.js:1093</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 3 code files.</p><ul class="lede"><li><code>index.js:935</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (15)</div><div class="kv"><span>agentDefaultModel</span><span>agentPresets</span><span>agents</span><span>llm</span><span>sessionProjections</span><span>sessionQuery</span><span>sessionTitle</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>tools</span><span>uiWorkspace</span><span>webServer</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>USERNAME</span><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

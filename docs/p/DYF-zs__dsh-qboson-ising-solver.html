@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>DYF-zs/dsh-qboson-ising-solver</h1>
-      <p class="sub">A DeepSeek Harness Agent Tool for solving Ising problems with QBoson Kaiwu/SPQC.</p>
+      <p class="sub">QBoson plugin for DeepSeek Harness with Kaiwu QUBO/Ising modeling, KPP energy-model training, SPQC hardware solving, Python environment setup, and browser-based SDK authorization.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/DYF-zs/dsh-qboson-ising-solver" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#DYF-zs__dsh-qboson-ising-solver">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×5 in authored code, e.g. bin/dsh-ising-doctor.js:6, bin/dsh-ising-doctor.js:6</td></tr></tbody></table></div>
-    <p class="lede">6 static tool registration(s) across 21 code files.</p><ul class="lede"><li><code>src/execution-tools.js:11</code> tools.register</li><li><code>src/execution-tools.js:11</code> tool factory</li><li><code>src/execution-tools.js:34</code> tools.register</li><li><code>src/execution-tools.js:34</code> tool factory</li><li><code>src/tool.js:8</code> tools.register</li><li><code>src/tool.js:8</code> tool factory</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>credentials</span><span>isingSolver</span><span>skills</span><span>subprocess</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>astral.sh</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>QBOSON_ISING_PYTHON</span><span>DSH_HOME</span><span>QBOSON_ISING_RUNTIME_DIR</span><span>ISING_DSH_TIMEOUT_MS</span><span>ISING_DSH_GRACE_MS</span><span>KAIWU_CIM_INTERVAL_MINUTES</span><span>KAIWU_PROJECT_NO</span><span>KAIWU_CHECKPOINT_DIR</span><span>KAIWU_TASK_NAME_PREFIX</span><span>ISING_DSH_LOG_PATH</span></div></div>
+    <p class="lede">6 static tool registration(s) across 23 code files.</p><ul class="lede"><li><code>src/execution-tools.js:12</code> tools.register</li><li><code>src/execution-tools.js:12</code> tool factory</li><li><code>src/execution-tools.js:35</code> tools.register</li><li><code>src/execution-tools.js:35</code> tool factory</li><li><code>src/tool.js:9</code> tools.register</li><li><code>src/tool.js:9</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>fs</span><span>isingSolver</span><span>skills</span><span>subprocess</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>astral.sh</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>QBOSON_ISING_PYTHON</span><span>DSH_HOME</span><span>QBOSON_ISING_RUNTIME_DIR</span><span>KAIWU_EXTRA_ENVS</span><span>ISING_DSH_TIMEOUT_MS</span><span>ISING_DSH_GRACE_MS</span><span>KAIWU_CIM_INTERVAL_MINUTES</span><span>KAIWU_PROJECT_NO</span><span>KAIWU_CHECKPOINT_DIR</span><span>KAIWU_TASK_NAME_PREFIX</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

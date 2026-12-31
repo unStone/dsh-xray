@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/harness.mjs:1, scripts/harness.mjs:54</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×3 in authored code, e.g. index.js:9, src/host/preview.ts:127</td></tr></tbody></table></div>
-    <p class="lede">2 static tool registration(s) across 33 code files.</p><ul class="lede"><li><code>index.js:11</code> tools.register</li><li><code>src/index.ts:53</code> tools.register</li></ul>
+    <p class="lede">2 static tool registration(s) across 35 code files.</p><ul class="lede"><li><code>index.js:11</code> tools.register</li><li><code>src/index.ts:54</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>connection</span><span>sessionPersistence</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>tools</span><span>uiConversation</span><span>workspaceRegistry</span></div></div>
   </details>
   <div class="badge-bar">

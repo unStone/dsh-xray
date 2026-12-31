@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geesonwong/dsh-piline — capability card (C3) · dsh-xray</title>
+<meta name="description" content="geesonwong/dsh-piline is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/geesonwong__dsh-piline.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="geesonwong/dsh-piline — dsh plugin capability card">
+<meta property="og:description" content="geesonwong/dsh-piline is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/geesonwong__dsh-piline.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-piline", "identifier": "geesonwong/dsh-piline", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "geesonwong/dsh-piline is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.", "codeRepository": "https://github.com/geesonwong/dsh-piline", "url": "https://unstone.github.io/dsh-xray/p/geesonwong__dsh-piline.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; geesonwong/dsh-piline</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>geesonwong/dsh-piline</h1>
+      <p class="sub">PiLine 的 DSH 插件：任务编排、工作流与人工闸门</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/geesonwong/dsh-piline" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#geesonwong__dsh-piline">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×17 in authored code, e.g. gates/run.mjs:4, gates/run.mjs:4</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/host/transport/tools.ts:49</code> Context or tools service passed to an unresolved helper</li><li><code>src/host/transport/tools.ts:65</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (13)</div><div class="kv"><span>agents</span><span>connection</span><span>layout</span><span>sessionController</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>subagents</span><span>systemPrompt</span><span>theme</span><span>uiWorkspace</span><span>workspaceController</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.dicebear.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>GATES_ROOT</span><span>PILINE_L2_REACTIVATE_MAX</span><span>PILINE_L2_NUDGE_MAX</span><span>PILINE_ARCH_ROOT</span><span>PILINE_ASK_TIMEOUT_MS</span><span>PILINE_SSE_PING_MS</span><span>GATES_LOG_DIR</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/geesonwong__dsh-piline.json)](https://unstone.github.io/dsh-xray/registry.html#geesonwong__dsh-piline)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

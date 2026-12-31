@@ -40,13 +40,13 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×5 in authored code, e.g. site/scripts/generate-assets.mjs:5, site/scripts/generate-assets.mjs:5</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×4 in authored code, e.g. site/scripts/generate-assets.mjs:104, site/scripts/generate-assets.mjs:113</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/host/tools.js:143</code> Cannot establish the tools service binding</li><li><code>src/host/tools.ts:162</code> Cannot establish the tools service binding</li></ul>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. site/scripts/generate-assets.mjs:5, site/scripts/generate-assets.mjs:5</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×4 in authored code, e.g. site/scripts/generate-assets.mjs:104, site/scripts/generate-assets.mjs:113</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/host/tools.js:144</code> Cannot establish the tools service binding</li><li><code>src/host/tools.ts:163</code> Cannot establish the tools service binding</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>maxid.github.io</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_KANBAN_MASTER_SCAN_INTERVAL_MS</span><span>DSH_HOME</span><span>DSH_KANBAN_MASTER_TEST_BACKEND</span></div></div>
   </details>
   <div class="badge-bar">

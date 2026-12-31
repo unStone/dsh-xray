@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pomelotea-yuzu/dsh-cona — capability card (C2) · dsh-xray</title>
-<meta name="description" content="pomelotea-yuzu/dsh-cona is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands.">
+<title>pomelotea-yuzu/dsh-cona — capability card (C3) · dsh-xray</title>
+<meta name="description" content="pomelotea-yuzu/dsh-cona is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, test/example surface only.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/pomelotea-yuzu__dsh-cona.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="pomelotea-yuzu/dsh-cona — dsh plugin capability card">
-<meta property="og:description" content="pomelotea-yuzu/dsh-cona is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands.">
+<meta property="og:description" content="pomelotea-yuzu/dsh-cona is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, test/example surface only.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/pomelotea-yuzu__dsh-cona.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-cona", "identifier": "pomelotea-yuzu/dsh-cona", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "pomelotea-yuzu/dsh-cona is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands.", "codeRepository": "https://github.com/pomelotea-yuzu/dsh-cona", "url": "https://unstone.github.io/dsh-xray/p/pomelotea-yuzu__dsh-cona.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-cona", "identifier": "pomelotea-yuzu/dsh-cona", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "pomelotea-yuzu/dsh-cona is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, test/example surface only.", "codeRepository": "https://github.com/pomelotea-yuzu/dsh-cona", "url": "https://unstone.github.io/dsh-xray/p/pomelotea-yuzu__dsh-cona.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/pomelotea-yuzu/dsh-cona" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#pomelotea-yuzu__dsh-cona">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
-  <p class="lede">No dsh integration found — carries the dsh-plugin topic without connecting to dsh</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Test/example surface only</strong><span>Powerful capability appears only in test or example files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×15 in authored code, e.g. scripts/check-hygiene.mjs:16, scripts/check-hygiene.mjs:16</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 3 code files.</p>
-    
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×25 in authored code, e.g. scripts/check-hygiene.mjs:16, scripts/check-hygiene.mjs:16</td></tr><tr><td>Test/example surface only</td><td><code class="flag-id">dev_surface</code></td><td class="ev-path">in code that does not ship: systemPrompt</td></tr></tbody></table></div>
+    <p class="lede">2 static tool registration(s) across 180 code files.</p><ul class="lede"><li><code>packages/project-plugin/src/host/index.ts:123</code> tools.register</li><li><code>packages/project-plugin/src/host/index.ts:224</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>agents</span><span>sessionController</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

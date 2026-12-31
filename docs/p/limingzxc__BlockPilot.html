@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>limingzxc/BlockPilot — capability card (C3) · dsh-xray</title>
+<meta name="description" content="limingzxc/BlockPilot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs system commands, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/limingzxc__BlockPilot.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="limingzxc/BlockPilot — dsh plugin capability card">
+<meta property="og:description" content="limingzxc/BlockPilot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs system commands, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/limingzxc__BlockPilot.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BlockPilot", "identifier": "limingzxc/BlockPilot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "limingzxc/BlockPilot is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs system commands, starts a network server.", "codeRepository": "https://github.com/limingzxc/BlockPilot", "url": "https://unstone.github.io/dsh-xray/p/limingzxc__BlockPilot.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; limingzxc/BlockPilot</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>limingzxc/BlockPilot</h1>
+      <p class="sub">命令行 Minecraft 启动器内核：安装整合包、预检、启动、崩溃归因（开源参考实现）</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/limingzxc/BlockPilot" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#limingzxc__BlockPilot">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×18 in authored code, e.g. scripts/bin-smoke.mjs:9, scripts/bin-smoke.mjs:9</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×4 in authored code, e.g. scripts/e2e.ts:2163, scripts/e2e.ts:2170</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">BLOCKPILOT_CF_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">38 static tool registration(s) across 355 code files.</p><ul class="lede"><li><code>integrations/dsh-blockpilot/src/tools/accounts.ts:16</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/accounts.ts:17</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/assets.ts:11</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/assets.ts:12</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/config.ts:25</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/config.ts:26</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/create.ts:17</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/create.ts:18</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/deploy.ts:15</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/deploy.ts:16</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/diagnose.ts:14</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/diagnose.ts:15</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/install.ts:17</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/install.ts:18</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/instances.ts:11</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/instances.ts:12</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/java-install.ts:16</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/java-install.ts:17</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/java.ts:16</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/java.ts:17</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/launch.ts:33</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/launch.ts:34</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/loader.ts:18</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/loader.ts:19</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/logs.ts:12</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/logs.ts:13</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/mod-toggle.ts:12</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/mod-toggle.ts:13</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/mods.ts:12</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/mods.ts:13</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/preflight.ts:13</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/preflight.ts:14</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/setup.ts:12</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/setup.ts:13</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/update-check.ts:12</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/update-check.ts:13</code> tool factory</li><li><code>integrations/dsh-blockpilot/src/tools/verify.ts:12</code> tools.register</li><li><code>integrations/dsh-blockpilot/src/tools/verify.ts:13</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>cdn.modrinth.com</span><span>api.modrinth.com</span><span>mod.mcimirror.top</span><span>api.minecraftservices.com</span><span>piston-meta.mojang.com</span><span>bmclapi2.bangbang93.com</span><span>piston-data.mojang.com</span><span>api.curseforge.com</span><span>resources.download.minecraft.net</span><span>login.microsoftonline.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>BP_E2E_STOP</span><span>APPDATA</span><span>XDG_DATA_HOME</span><span>BLOCKPILOT_PROXY</span><span>HTTPS_PROXY</span><span>https_proxy</span><span>HTTP_PROXY</span><span>http_proxy</span><span>ALL_PROXY</span><span>all_proxy</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/limingzxc__BlockPilot.json)](https://unstone.github.io/dsh-xray/registry.html#limingzxc__BlockPilot)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

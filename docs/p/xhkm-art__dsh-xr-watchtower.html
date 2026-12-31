@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/guardian.mjs:11, lib/guardian.mjs:46</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WATCHTOWER_CRED</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 12 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>sessionController</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>api.bilibili.com</span><span>t.bilibili.com</span><span>www.bilibili.com</span><span>search.bilibili.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>USERPROFILE</span><span>WATCHTOWER_CRED</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×4 in build output only, e.g. lib/guardian.mjs:11, lib/guardian.mjs:46</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WATCHTOWER_CRED</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 36 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>sessionController</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (5)</div><div class="kv"><span>api.bilibili.com</span><span>t.bilibili.com</span><span>www.bilibili.com</span><span>passport.bilibili.com</span><span>search.bilibili.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>USERPROFILE</span><span>WATCHTOWER_CRED</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

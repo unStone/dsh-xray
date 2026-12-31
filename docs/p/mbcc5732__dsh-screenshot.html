@@ -33,19 +33,19 @@
   <div class="detail-page-head">
     <div>
       <h1>mbcc5732/dsh-screenshot</h1>
-      <p class="sub">DSH 对话截屏插件：豆包同款选区界面，框选后作为图片附件插入当前草稿（Windows only）</p>
+      <p class="sub">DSH 截图/截屏插件（Windows）：框选屏幕区域，涂画标注（画笔/方框/箭头/马赛克/撤销/换色），一键插入当前对话。Screenshot &amp; annotate for DeepSeek Harness: capture a screen region, draw on it, insert the PNG as a chat attachment.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/mbcc5732/dsh-screenshot" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#mbcc5732__dsh-screenshot">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. index.js:1, index.js:39</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. client.js:51</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. index.js:1, index.js:81</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. client.js:211</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 3 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>commandUi</span><span>connection</span><span>conversation</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_MARKET_STAGED</span></div></div>
   </details>

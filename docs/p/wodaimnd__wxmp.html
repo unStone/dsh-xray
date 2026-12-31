@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wodaimnd/wxmp — capability card (C3) · dsh-xray</title>
-<meta name="description" content="wodaimnd/wxmp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<title>wodaimnd/wxmp — capability card (C2) · dsh-xray</title>
+<meta name="description" content="wodaimnd/wxmp is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, decodes base64 payloads, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/wodaimnd__wxmp.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="wodaimnd/wxmp — dsh plugin capability card">
-<meta property="og:description" content="wodaimnd/wxmp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:description" content="wodaimnd/wxmp is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, decodes base64 payloads, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/wodaimnd__wxmp.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "wxmp", "identifier": "wodaimnd/wxmp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "wodaimnd/wxmp is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/wodaimnd/wxmp", "url": "https://unstone.github.io/dsh-xray/p/wodaimnd__wxmp.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "wxmp", "identifier": "wodaimnd/wxmp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "wodaimnd/wxmp is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, decodes base64 payloads, reads credentials.", "codeRepository": "https://github.com/wodaimnd/wxmp", "url": "https://unstone.github.io/dsh-xray/p/wodaimnd__wxmp.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>wodaimnd/wxmp</h1>
-      <p class="sub">公众号文章工作台：在 DSH 里写稿、排版、生成封面、建草稿并发布到微信公众号。模型侧提供 wxmp 工具，界面侧提供三栏工作台（文章列表 / 预览 / 发布流水线）。</p>
+      <p class="sub">公众号文章工作台：微信公众号（服务号/订阅号）文章制作与发布 CLI + DSH 插件。Markdown → 微信内联样式 HTML → 草稿箱 → 发布，零依赖</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/wodaimnd/wxmp" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#wodaimnd__wxmp">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:16, index.js:328</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 3 code files.</p><ul class="lede"><li><code>index.js:479</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>WXMP_CLI_JS</span><span>LOCALAPPDATA</span><span>WXMP_HOME</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×10 in authored code, e.g. dsh-plugin/index.js:16, dsh-plugin/index.js:613</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. dsh-plugin/ui-backend.js:934</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WXMP_SECRET</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 55 code files.</p><ul class="lede"><li><code>dsh-plugin/index.js:1149</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>mp.weixin.qq.com</span><span>ark.cn-beijing.volces.com</span><span>api.example.com</span><span>api.weixin.qq.com</span><span>api.openai.com</span><span>your-resource.openai.azure.com</span><span>dashscope.aliyuncs.com</span><span>api.minimax.chat</span><span>openrouter.ai</span><span>api.replicate.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>WXMP_CLI_JS</span><span>LOCALAPPDATA</span><span>WXMP_HOME</span><span>WXMP_APPID</span><span>WXMP_SECRET</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

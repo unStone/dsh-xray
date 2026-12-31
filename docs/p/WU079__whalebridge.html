@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>WU079/whalebridge</h1>
-      <p class="sub">WhaleBridge - local-first multi-agent workbench and DSH plugin for DeepSeek Harness, Codex and Antigravity: shared projects, tasks, channels, workflow runs, peer review, human gates, 15 MCP tools and </p>
+      <p class="sub">WhaleBridge - local-first multi-agent workbench and DSH plugin for DeepSeek Harness: shared projects and task board, team templates, isolated Git worktrees, independent checks, human-approved merges, </p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/WU079/whalebridge" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#WU079__whalebridge">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×11 in authored code, e.g. demo/parallel.mjs:7, src/checks.mjs:3</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. src/attachments.mjs:21</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/app.mjs:511</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WHALE_DSH_AUTH_PATCH, WHALE_HUB_TOKEN</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 49 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>mcpManager</span><span>shortcuts</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>WHALE_DATA_DIR</span><span>LOCALAPPDATA</span><span>DSH_HOME</span><span>WHALE_PORT</span><span>WHALE_HUB_DATA</span><span>WHALE_HUB_PORT</span><span>WHALE_HUB_URL</span><span>WHALE_AGENT</span><span>WHALE_HUB_TOKEN</span><span>WHALE_WAKE_MAX_DEPTH</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×19 in authored code, e.g. demo/parallel.mjs:7, src/checks.mjs:3</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. src/attachments.mjs:21</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/app.mjs:531</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WHALE_DSH_AUTH_PATCH, WHALE_HUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 55 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>mcpManager</span><span>shortcuts</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>WHALE_DATA_DIR</span><span>LOCALAPPDATA</span><span>DSH_HOME</span><span>WHALE_PORT</span><span>WHALE_HUB_DATA</span><span>WHALE_HUB_PORT</span><span>WHALE_HUB_URL</span><span>WHALE_ANTIGRAVITY_LS_EXE</span><span>CODEX_HOME</span><span>WHALE_AGENT</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

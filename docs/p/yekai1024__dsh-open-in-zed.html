@@ -34,20 +34,20 @@
     <div>
       <h1>yekai1024/dsh-open-in-zed</h1>
       <p class="sub">DSH Plugin, Add &quot;Open in Zed&quot; operation</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/yekai1024/dsh-open-in-zed" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yekai1024__dsh-open-in-zed">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:21, index.js:104</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 2 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>connection</span><span>locale</span><span>slots</span><span>subprocess</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>LOCALAPPDATA</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. index.js:37, index.js:143</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:254</code> Context or tools service passed to an unresolved helper</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>slots</span><span>subprocess</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>webserver/request</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>LOCALAPPDATA</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

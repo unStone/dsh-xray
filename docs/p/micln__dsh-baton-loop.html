@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script server</strong><span>Network server appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. src/host/restart.js:11, src/host/restart.js:28</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/host-smoke.mjs:144, scripts/host-smoke.mjs:443</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 175 code files.</p><ul class="lede"><li><code>src/host/host-dsh.js:276</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (7)</div><div class="kv"><span>agents</span><span>locale</span><span>remote</span><span>sessions</span><span>slots</span><span>storageDomain</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>WB_DEBUG</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. src/host/restart.js:11, src/host/restart.js:28</td></tr><tr><td>Dev script server</td><td><code class="flag-id">net_server_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/host-smoke.mjs:154, scripts/host-smoke.mjs:463</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 176 code files.</p><ul class="lede"><li><code>src/host/host-dsh.js:276</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>agents</span><span>locale</span><span>remote</span><span>sessions</span><span>slots</span><span>storageDomain</span><span>tools</span><span>uiSession</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>WB_DEBUG</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

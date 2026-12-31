@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>greenscallionfish/dsh-workspace-identity</h1>
-      <p class="sub">给你的工作区一个id，让你在资源管理器里修改工作区文件夹名字Deep seek Harness也能够识别不会报错</p>
+      <p class="sub">工作区文件夹改名后，自动修复 DSH 路径与会话归属；重启一次完成迁移。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/greenscallionfish/dsh-workspace-identity" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#greenscallionfish__dsh-workspace-identity">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. tools/check.mjs:12, tools/check.mjs:12</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 7 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>agents</span><span>workingDirectory</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/created</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>index.js:300</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/created</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>DSH_INSTALL_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

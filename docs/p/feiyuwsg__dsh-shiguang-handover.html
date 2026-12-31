@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>feiyuwsg/dsh-shiguang-handover — capability card (C2) · dsh-xray</title>
-<meta name="description" content="feiyuwsg/dsh-shiguang-handover is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>feiyuwsg/dsh-shiguang-handover — capability card (C3) · dsh-xray</title>
+<meta name="description" content="feiyuwsg/dsh-shiguang-handover is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, controls tool execution, runs system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/feiyuwsg__dsh-shiguang-handover.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="feiyuwsg/dsh-shiguang-handover — dsh plugin capability card">
-<meta property="og:description" content="feiyuwsg/dsh-shiguang-handover is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="feiyuwsg/dsh-shiguang-handover is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, controls tool execution, runs system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/feiyuwsg__dsh-shiguang-handover.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-shiguang-handover", "identifier": "feiyuwsg/dsh-shiguang-handover", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "feiyuwsg/dsh-shiguang-handover is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/feiyuwsg/dsh-shiguang-handover", "url": "https://unstone.github.io/dsh-xray/p/feiyuwsg__dsh-shiguang-handover.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-shiguang-handover", "identifier": "feiyuwsg/dsh-shiguang-handover", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "feiyuwsg/dsh-shiguang-handover is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, controls tool execution, runs system commands.", "codeRepository": "https://github.com/feiyuwsg/dsh-shiguang-handover", "url": "https://unstone.github.io/dsh-xray/p/feiyuwsg__dsh-shiguang-handover.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>feiyuwsg/dsh-shiguang-handover</h1>
-      <p class="sub">给 AI 一副不会忘的骨架：交接三行、清单与白名单、一次体检。DeepSeek Harness plugin with three tools: init / handover / check.</p>
+      <p class="sub">给 AI 一副不会忘的骨架：交接、清单与白名单、体检、情绪账、人格锚。DeepSeek Harness 插件（0.2.0-rc.1 ~ 0.3.x），不联网，只读写工作区里的纯文本。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/feiyuwsg/dsh-shiguang-handover" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#feiyuwsg__dsh-shiguang-handover">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 2 code files.</p><ul class="lede"><li><code>index.js:381</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, tools/pre-execute</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. mood/index.js:10, mood/index.js:10</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 14 code files.</p><ul class="lede"><li><code>index.js:264</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>agents</span><span>llm</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (6)</div><div class="kv"><span>agent/pre-step</span><span>agent/turn-stopping</span><span>llm/stream</span><span>session/event</span><span>tools/post-execute</span><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>USERPROFILE</span><span>DSH_PERSONA_TRAIL</span><span>DSH_HOME</span><span>DSH_PYTHON</span><span>PYTHON</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

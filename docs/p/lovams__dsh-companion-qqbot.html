@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lovams/dsh-companion-qqbot — capability card (C2) · dsh-xray</title>
-<meta name="description" content="lovams/dsh-companion-qqbot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, base64 decode (build output).">
+<meta name="description" content="lovams/dsh-companion-qqbot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), base64 decode (build output).">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/lovams__dsh-companion-qqbot.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="lovams/dsh-companion-qqbot — dsh plugin capability card">
-<meta property="og:description" content="lovams/dsh-companion-qqbot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, base64 decode (build output).">
+<meta property="og:description" content="lovams/dsh-companion-qqbot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), base64 decode (build output).">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/lovams__dsh-companion-qqbot.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-companion-qqbot", "identifier": "lovams/dsh-companion-qqbot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lovams/dsh-companion-qqbot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, base64 decode (build output).", "codeRepository": "https://github.com/lovams/dsh-companion-qqbot", "url": "https://unstone.github.io/dsh-xray/p/lovams__dsh-companion-qqbot.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-companion-qqbot", "identifier": "lovams/dsh-companion-qqbot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "lovams/dsh-companion-qqbot is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs commands (build output), base64 decode (build output).", "codeRepository": "https://github.com/lovams/dsh-companion-qqbot", "url": "https://unstone.github.io/dsh-xray/p/lovams__dsh-companion-qqbot.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>lovams/dsh-companion-qqbot</h1>
-      <p class="sub">适配官方 QQ Bot 的 DSH 伴侣预设插件，给 DSH 加一个有人设、有记忆、会随好感变化的聊天角色，可选合成语音发到 QQ。</p>
-      <p class="lede">★ 1+ ·
+      <p class="sub">适配官方 QQ Bot 的 DSH 伴侣预设插件，给 DSH 加一个有人设、有记忆、会随好感变化的聊天角色，可选合成语音。</p>
+      <p class="lede">★ 0 ·
          <a href="https://github.com/lovams/dsh-companion-qqbot" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#lovams__dsh-companion-qqbot">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/tts.js:173</td></tr></tbody></table></div>
-    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>agent.js:189</code> tools.register</li><li><code>index.js:249</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>slots</span><span>systemPrompt</span><span>timer</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.xiaomimimo.com</span><span>cn-beijing.maas.qianwenaiapi.com</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×6 in build output only, e.g. lib/script-vendor.js:24, lib/script-vendor.js:440</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/script-vendor.js:489, lib/tts.js:279</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>agent.js:494</code> tools.register</li><li><code>index.js:350</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>slots</span><span>systemPrompt</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (7)</div><div class="kv"><span>api.example.com</span><span>api.xiaomimimo.com</span><span>cn-beijing.maas.qianwenaiapi.com</span><span>api.minimax.cn</span><span>mimo.mi.com</span><span>platform.qianwenai.com</span><span>platform.minimax.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>COMPANION_TTS_OUTPUT</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

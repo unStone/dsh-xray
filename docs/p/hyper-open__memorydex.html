@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>hyper-open/memorydex</h1>
-      <p class="sub">A general-purpose AI memory system: multi-database (sqlite/pgvector/qdrant), four cognitive memory kinds (working/episodic/semantic/procedural), auto-recall + auto-sediment integration for DSH, MCP + </p>
+      <p class="sub">AI memory system: four cognitive memory kinds (working, episodic, semantic, procedural), multi-database (SQLite, pgvector, Qdrant), auto-recall and auto-sediment for DSH, MCP + HTTP + web UI, two-way </p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/hyper-open/memorydex" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#hyper-open__memorydex">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. src/http/server.ts:62</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">MEMORYDEX_EMBED_KEY, MEMORYDEX_VECTOR_KEY</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 42 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>MEMORYDEX_DB_PATH</span><span>MEMORYDEX_DB_URL</span><span>MEMORYDEX_EMBED_URL</span><span>MEMORYDEX_EMBED_MODEL</span><span>MEMORYDEX_EMBED_KEY</span><span>MEMORYDEX_VECTOR_URL</span><span>MEMORYDEX_VECTOR_KEY</span><span>MEMORYDEX_VECTOR_COLLECTION</span><span>MEMORYDEX_PORT</span><span>MEMORYDEX_CONFIG</span></div></div>
+    <p class="lede">2 static tool registration(s) across 42 code files.</p><ul class="lede"><li><code>integrations/dsh-memory/src/index.ts:213</code> tools.register</li><li><code>integrations/dsh-memory/src/index.ts:213</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>systemPrompt</span><span>tools</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/pre-step</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>MEMORYDEX_DB_PATH</span><span>MEMORYDEX_DB_URL</span><span>MEMORYDEX_EMBED_URL</span><span>MEMORYDEX_EMBED_MODEL</span><span>MEMORYDEX_EMBED_KEY</span><span>MEMORYDEX_VECTOR_URL</span><span>MEMORYDEX_VECTOR_KEY</span><span>MEMORYDEX_VECTOR_COLLECTION</span><span>MEMORYDEX_PORT</span><span>MEMORYDEX_CONFIG</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

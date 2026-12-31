@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>xMasterSolidx/security-audit-dsh — capability card (C2) · dsh-xray</title>
-<meta name="description" content="xMasterSolidx/security-audit-dsh is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>xMasterSolidx/security-audit-dsh — capability card (C3) · dsh-xray</title>
+<meta name="description" content="xMasterSolidx/security-audit-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/xMasterSolidx__security-audit-dsh.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="xMasterSolidx/security-audit-dsh — dsh plugin capability card">
-<meta property="og:description" content="xMasterSolidx/security-audit-dsh is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="xMasterSolidx/security-audit-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/xMasterSolidx__security-audit-dsh.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "security-audit-dsh", "identifier": "xMasterSolidx/security-audit-dsh", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "xMasterSolidx/security-audit-dsh is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/xMasterSolidx/security-audit-dsh", "url": "https://unstone.github.io/dsh-xray/p/xMasterSolidx__security-audit-dsh.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "security-audit-dsh", "identifier": "xMasterSolidx/security-audit-dsh", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "xMasterSolidx/security-audit-dsh is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server.", "codeRepository": "https://github.com/xMasterSolidx/security-audit-dsh", "url": "https://unstone.github.io/dsh-xray/p/xMasterSolidx__security-audit-dsh.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/xMasterSolidx/security-audit-dsh" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#xMasterSolidx__security-audit-dsh">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./adapters/dsh/cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 9 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>skills</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./adapters/dsh/cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×18 in authored code, e.g. skills/security-audit/safe-git.cjs:43, skills/security-audit/safe-git.cjs:43</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. skills/security-audit/delegate/run-agents.cjs:706, skills/security-audit/delegate/run-agents.cjs:708</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 42 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>skills</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>pypi.org</span><span>proxy.golang.org</span><span>rubygems.org</span><span>api.nuget.org</span><span>pub.dev</span><span>api.osv.dev</span><span>packagist.org</span><span>registry.yarnpkg.com</span><span>pypi.python.org</span><span>files.pythonhosted.org</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>SystemRoot</span><span>XDG_CONFIG_HOME</span><span>COPILOT_HOME</span><span>GOPRIVATE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

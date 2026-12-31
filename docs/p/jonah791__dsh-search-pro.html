@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>jonah791/dsh-search-pro</h1>
-      <p class="sub">深度搜索插件：三层检索（表层多引擎/深网挖掘/Tor代理）+ 23 工具（搜索/抓取/OSINT/归档/分享检索）</p>
+      <p class="sub">深度搜索插件：多引擎检索、网页与附件抽取、OSINT 与归档发现、增量情报监控统一到一个工具面。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/jonah791/dsh-search-pro" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#jonah791__dsh-search-pro">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Not a plugin — depends on dsh packages but declares no plugin manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Missing manifest</strong><span>Ships no dsh plugin manifest.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. src/document.ts:17, src/fetch.ts:3</td></tr><tr><td>Missing manifest</td><td><code class="flag-id">no_manifest</code></td><td class="ev-path">uses 2 services, 2 tool regs, no manifest</td></tr></tbody></table></div>
-    <p class="lede">2 static tool registration(s) across 68 code files.</p><ul class="lede"><li><code>src/index.ts:410</code> tools.register</li><li><code>src/index.ts:410</code> tool factory</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>web.archive.org</span><span>t.me</span><span>api.semanticscholar.org</span><span>export.arxiv.org</span><span>google.serper.dev</span><span>rdap.org</span><span>crt.sh</span><span>sourcegraph.com</span><span>ahmia.fi</span><span>www.xuebapan.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>TEMP</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×12 in authored code, e.g. src/document.ts:17, src/fetch.ts:3</td></tr><tr><td>Missing manifest</td><td><code class="flag-id">no_manifest</code></td><td class="ev-path">uses 2 services, 2 tool regs, no manifest</td></tr></tbody></table></div>
+    <p class="lede">2 static tool registration(s) across 70 code files.</p><ul class="lede"><li><code>src/index.ts:410</code> tools.register</li><li><code>src/index.ts:410</code> tool factory</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>web.archive.org</span><span>t.me</span><span>api.semanticscholar.org</span><span>export.arxiv.org</span><span>google.serper.dev</span><span>rdap.org</span><span>crt.sh</span><span>sourcegraph.com</span><span>ahmia.fi</span><span>www.xuebapan.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_HOME</span><span>SEARXNG_BASE</span><span>TEMP</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

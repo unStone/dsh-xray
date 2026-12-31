@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mono-kit/dsh-enhancements — capability card (C3) · dsh-xray</title>
+<meta name="description" content="mono-kit/dsh-enhancements is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server, reads credentials.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/mono-kit__dsh-enhancements.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="mono-kit/dsh-enhancements — dsh plugin capability card">
+<meta property="og:description" content="mono-kit/dsh-enhancements is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server, reads credentials.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/mono-kit__dsh-enhancements.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-enhancements", "identifier": "mono-kit/dsh-enhancements", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "mono-kit/dsh-enhancements is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, starts a network server, reads credentials.", "codeRepository": "https://github.com/mono-kit/dsh-enhancements", "url": "https://unstone.github.io/dsh-xray/p/mono-kit__dsh-enhancements.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; mono-kit/dsh-enhancements</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>mono-kit/dsh-enhancements</h1>
+      <p class="sub">Enhancement layer for the official experimental DSH side-conversation plugin: adds a Side chat card to the right-sidebar Start page.</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/mono-kit/dsh-enhancements" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#mono-kit__dsh-enhancements">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×29 in authored code, e.g. scripts/publish-release.mjs:7, scripts/publish-release.mjs:7</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. tools/dsh-compat-matrix/src/mock-llm.mjs:106, tools/dsh-compat-matrix/src/mock-llm.mjs:234</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">18 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>packages/dsh-subagent-manager/lib/index.js:1163</code> tool factory</li><li><code>packages/dsh-subagent-manager/lib/index.js:1217</code> tool factory</li><li><code>packages/dsh-subagent-manager/lib/index.js:1238</code> tool factory</li><li><code>packages/dsh-subagent-manager/lib/index.js:1264</code> tool factory</li><li><code>packages/dsh-subagent-manager/lib/index.js:1303</code> tool factory</li><li><code>packages/dsh-subagent-manager/src/service.ts:846</code> tool factory</li><li><code>packages/dsh-subagent-manager/src/service.ts:882</code> tool factory</li><li><code>packages/dsh-subagent-manager/src/service.ts:904</code> tool factory</li><li><code>packages/dsh-subagent-manager/src/service.ts:929</code> tool factory</li><li><code>packages/dsh-subagent-manager/src/service.ts:959</code> tool factory</li><li><code>packages/dsh-worktree-manager/lib/index.js:2865</code> tool factory</li><li><code>packages/dsh-worktree-manager/lib/index.js:2885</code> tool factory</li><li><code>packages/dsh-worktree-manager/lib/index.js:2912</code> tool factory</li><li><code>packages/dsh-worktree-manager/lib/index.js:2971</code> tool factory</li><li><code>packages/dsh-worktree-manager/src/service.ts:415</code> tool factory</li><li><code>packages/dsh-worktree-manager/src/service.ts:438</code> tool factory</li><li><code>packages/dsh-worktree-manager/src/service.ts:464</code> tool factory</li><li><code>packages/dsh-worktree-manager/src/service.ts:504</code> tool factory</li><li><code>packages/dsh-enhancements-updater/src/client/index.ts:16</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-sidechat-enhancements/src/client/index.ts:18</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-sidechat-enhancements/src/index.ts:17</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-subagent-manager/lib/index.js:617</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/lib/index.js:618</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/lib/index.js:619</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/lib/index.js:620</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/lib/index.js:621</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/src/client/index.tsx:16</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-subagent-manager/src/index.ts:30</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-subagent-manager/src/service.ts:205</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/src/service.ts:206</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/src/service.ts:207</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/src/service.ts:208</code> Cannot establish the tools service binding</li><li><code>packages/dsh-subagent-manager/src/service.ts:209</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/lib/index.js:2606</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/lib/index.js:2607</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/lib/index.js:2608</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/lib/index.js:2609</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/src/client/index.tsx:16</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-worktree-manager/src/index.ts:20</code> Context or tools service passed to an unresolved helper</li><li><code>packages/dsh-worktree-manager/src/service.ts:143</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/src/service.ts:144</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/src/service.ts:145</code> Cannot establish the tools service binding</li><li><code>packages/dsh-worktree-manager/src/service.ts:146</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>agents</span><span>fs</span><span>locale</span><span>sessionQuery</span><span>sessions</span><span>slots</span><span>subagents</span><span>tools</span><span>uiConversation</span><span>workingDirectory</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>connection/reset</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>api.github.com</span><span>cdn.jsdelivr.net</span><span>unpkg.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_MATRIX_CHROME_PATH</span><span>DSH_PROFILE_DIR</span><span>DSH_HOME</span><span>DSH_MATRIX_BROWSER_CHANNEL</span><span>CHROME_PATH</span><span>DSH_SUBAGENT_MANAGER_PROVIDER</span><span>DSH_SUBAGENT_MANAGER_STATE_DIR</span><span>DSH_WORKTREE_MANAGER_STATE_DIR</span><span>GH_TOKEN</span><span>GITHUB_TOKEN</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/mono-kit__dsh-enhancements.json)](https://unstone.github.io/dsh-xray/registry.html#mono-kit__dsh-enhancements)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

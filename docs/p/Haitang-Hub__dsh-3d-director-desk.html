@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>Haitang-Hub/dsh-3d-director-desk</h1>
-      <p class="sub">3D 导演台 —— DSH 桌面端插件，把 3D 场景编排（摆角色、设镜头、时间轴预演、导出视频）暴露为 MCP 工具，供 AI Agent 直接调用，本地数据落盘、开箱即用。</p>
+      <p class="sub">3D导演台 | DeepSeek Harness 插件：基于 three.js 的 3D 场景导演台，摆放角色、运镜、时间轴预演与镜头导出，AI Agent 通过本地零依赖 MCP 桥实时编排场景，支持从无限画布跨项目导入。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Haitang-Hub/dsh-3d-director-desk" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Haitang-Hub__dsh-3d-director-desk">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. dsh/index.js:16, dsh/index.js:153</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. bridge/src/server/http.js:204</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DIRECTOR_BRIDGE_TOKEN</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×2 in authored code, e.g. dsh/index.js:16, dsh/index.js:431</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×1 in authored code, e.g. bridge/src/server/http.js:227</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DIRECTOR_BRIDGE_TOKEN</td></tr></tbody></table></div>
     <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>sidebarRightTabs</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>react.dev</span><span>docs.pmnd.rs</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DIRECTOR_STORE_DIR</span><span>DIRECTOR_BRIDGE_URL</span><span>STORE_PORT</span><span>STORE_HOST</span><span>DIRECTOR_DESK_PORT</span><span>DIRECTOR_SITE_DIR</span><span>DIRECTOR_BRIDGE_TOKEN</span><span>DIRECTOR_DESK</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>sidebarRightTabs</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (6)</div><div class="kv"><span>api.deepseek.com</span><span>ark.cn-beijing.volces.com</span><span>dashscope.aliyuncs.com</span><span>api.openai.com</span><span>react.dev</span><span>docs.pmnd.rs</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DIRECTOR_BRIDGE_TOKEN</span><span>DIRECTOR_STORE_DIR</span><span>DIRECTOR_BRIDGE_URL</span><span>STORE_PORT</span><span>STORE_HOST</span><span>DIRECTOR_DESK</span><span>DIRECTOR_DESK_PORT</span><span>DIRECTOR_SITE_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr></tbody></table></div>
-    <p class="lede">8 static tool registration(s) across 12 code files.</p><ul class="lede"><li><code>index.js:151</code> tools.register</li><li><code>index.js:214</code> tools.register</li><li><code>index.js:384</code> tools.register</li><li><code>index.js:517</code> tools.register</li><li><code>index.js:713</code> tools.register</li><li><code>index.js:751</code> tools.register</li><li><code>index.js:931</code> tools.register</li><li><code>index.js:992</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>agents</span><span>systemPrompt</span><span>tools</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_INSTALL_DIR</span></div></div>
+    <p class="lede">9 static tool registration(s) across 30 code files.</p><ul class="lede"><li><code>index.js:215</code> tools.register</li><li><code>index.js:288</code> tools.register</li><li><code>index.js:504</code> tools.register</li><li><code>index.js:557</code> tools.register</li><li><code>index.js:796</code> tools.register</li><li><code>index.js:960</code> tools.register</li><li><code>index.js:998</code> tools.register</li><li><code>index.js:1262</code> tools.register</li><li><code>index.js:1323</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>agents</span><span>systemPrompt</span><span>tools</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/pre-step</span><span>agent/status</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_INSTALL_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

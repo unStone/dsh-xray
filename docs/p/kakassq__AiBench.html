@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×27 in authored code, e.g. scripts/check-all.mjs:6, scripts/check-all.mjs:6</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. scripts/forge-e2e.mjs:62, scripts/forge-e2e.mjs:69</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">GITHUB_TOKEN, NPM_TOKEN</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 40 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>AIBENCH_DATA_DIR</span><span>AIBENCH_BIN_DIR</span><span>FFMPEG_BIN</span><span>AIBENCH_ORIGIN</span><span>GITHUB_TOKEN</span><span>USERPROFILE</span><span>AIBENCH_NPM_REGISTRY</span><span>NPM_TOKEN</span><span>FFMPEG</span><span>DSH_PROFILE_DIR</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>skills</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>AIBENCH_DATA_DIR</span><span>AIBENCH_BIN_DIR</span><span>FFMPEG_BIN</span><span>AIBENCH_ORIGIN</span><span>GITHUB_TOKEN</span><span>USERPROFILE</span><span>AIBENCH_NPM_REGISTRY</span><span>NPM_TOKEN</span><span>FFMPEG</span><span>DSH_PROFILE_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

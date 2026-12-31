@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>notnames/dsh-delete-guard-plus — capability card (C2) · dsh-xray</title>
-<meta name="description" content="notnames/dsh-delete-guard-plus is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs commands (build output).">
+<meta name="description" content="notnames/dsh-delete-guard-plus is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs commands (build output), base64 decode (build output).">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/notnames__dsh-delete-guard-plus.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="notnames/dsh-delete-guard-plus — dsh plugin capability card">
-<meta property="og:description" content="notnames/dsh-delete-guard-plus is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs commands (build output).">
+<meta property="og:description" content="notnames/dsh-delete-guard-plus is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs commands (build output), base64 decode (build output).">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/notnames__dsh-delete-guard-plus.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-delete-guard-plus", "identifier": "notnames/dsh-delete-guard-plus", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "notnames/dsh-delete-guard-plus is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs commands (build output).", "codeRepository": "https://github.com/notnames/dsh-delete-guard-plus", "url": "https://unstone.github.io/dsh-xray/p/notnames__dsh-delete-guard-plus.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-delete-guard-plus", "identifier": "notnames/dsh-delete-guard-plus", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "notnames/dsh-delete-guard-plus is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution, runs commands (build output), base64 decode (build output).", "codeRepository": "https://github.com/notnames/dsh-delete-guard-plus", "url": "https://unstone.github.io/dsh-xray/p/notnames__dsh-delete-guard-plus.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,12 +40,12 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/recycle.js:15, lib/recycle.js:73</td></tr></tbody></table></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/recycle.js:15, lib/recycle.js:73</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/analyze.js:946</td></tr></tbody></table></div>
     <p class="lede">3 static tool registration(s) across 17 code files.</p><ul class="lede"><li><code>lib/tools.js:72</code> tools.register</li><li><code>lib/tools.js:172</code> tools.register</li><li><code>lib/tools.js:213</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>SystemRoot</span><span>LOCALAPPDATA</span></div></div>
   </details>

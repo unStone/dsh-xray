@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaustDream/dsh-local-plugins — capability card (C2) · dsh-xray</title>
+<meta name="description" content="FaustDream/dsh-local-plugins is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, runs dynamic code, decodes base64 payloads, network server (build output).">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/FaustDream__dsh-local-plugins.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FaustDream/dsh-local-plugins — dsh plugin capability card">
+<meta property="og:description" content="FaustDream/dsh-local-plugins is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, runs dynamic code, decodes base64 payloads, network server (build output).">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/FaustDream__dsh-local-plugins.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-local-plugins", "identifier": "FaustDream/dsh-local-plugins", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "FaustDream/dsh-local-plugins is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, runs dynamic code, decodes base64 payloads, network server (build output).", "codeRepository": "https://github.com/FaustDream/dsh-local-plugins", "url": "https://unstone.github.io/dsh-xray/p/FaustDream__dsh-local-plugins.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; FaustDream/dsh-local-plugins</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>FaustDream/dsh-local-plugins</h1>
+      <p class="sub">DSH 自用插件仓库（monorepo）：集中维护本地工具合集 dsh-local-suite 等 DeepSeek Harness 插件</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/FaustDream/dsh-local-plugins" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#FaustDream__dsh-local-plugins">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×33 in authored code, e.g. scripts/link-local-suite-workspace.mjs:6, scripts/link-local-suite-workspace.mjs:6</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×3 in authored code, e.g. packages/dsh-local-suite-web-crawler/cli.mjs:67, packages/dsh-local-suite-brief/brief-sidebar/index.mjs:130</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×4 in authored code, e.g. packages/dsh-local-suite-brief/brief-sidebar/index.mjs:1727, packages/dsh-local-suite-brief/brief-sidebar/index.mjs:1778</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×7 in build output only, e.g. packages/dsh-local-suite-context/billion-context/dist/inline-engine.js:3, packages/dsh-local-suite-context/billion-context/dist/inline-engine.js:3</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">BILI_ENCRYPTION_KEY, BILI_IMAGE_TOKEN_CAP, BILI_LAUNCH_TOKEN, GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">5 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>packages/dsh-local-suite-market/host-market-updater.js:149</code> tools.register</li><li><code>packages/dsh-local-suite-session-move/host-session-move.js:587</code> tools.register</li><li><code>packages/dsh-local-suite-skills/host-skill-manager.js:1082</code> tools.register</li><li><code>packages/dsh-local-suite-web-crawler/host-web-crawler.js:70</code> tools.register</li><li><code>packages/dsh-local-suite-web-crawler/host-web-crawler.js:104</code> tools.register</li><li><code>packages/dsh-local-suite-archive/archive-manager/archive-tools.js:45</code> Cannot establish the tools service binding</li><li><code>packages/dsh-local-suite-brief/client.js:5726</code> Cannot establish the tools service binding</li><li><code>packages/dsh-local-suite-context/billion-context/dist/agent/dsh-native.js:3</code> Cannot establish the tools service binding</li><li><code>packages/dsh-local-suite-prompt/prompt-rewriter/index.js:3113</code> Cannot establish the tools service binding</li><li><code>packages/dsh-local-suite-prompt/prompt-rewriter/index.js:3123</code> Cannot establish the tools service binding</li><li><code>packages/dsh-local-suite-web-crawler/client.js:605</code> Cannot establish the tools service binding</li></ul><p class="lede">2 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (41)</div><div class="kv"><span>agentDefaultModel</span><span>agents</span><span>approval</span><span>betterSidebar</span><span>commandUi</span><span>commands</span><span>configForms</span><span>connection</span><span>contextMenus</span><span>conversation</span><span>credentials</span><span>documentPreviews</span><span>dshGo</span><span>fs</span><span>llm</span><span>locale</span><span>modelDirectories</span><span>pluginManager</span><span>profileContext</span><span>remote</span><span>sessionPersistence</span><span>sessionProjectionCache</span><span>sessionProjections</span><span>sessionQuery</span><span>sessionTitle</span><span>sessions</span><span>settings</span><span>shortcuts</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>skills</span><span>slots</span><span>storageDomain</span><span>tools</span><span>typert</span><span>uiConversation</span><span>uiSession</span><span>webServer</span><span>workingDirectory</span><span>workspaceFiles</span><span>workspaceRegistry</span></div></div><div class="kv-group"><div class="kv-label">Hooks (11)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span><span>connection/reset</span><span>internal/config</span><span>session/created</span><span>session/disposed</span><span>session/event</span><span>workspace/session-activity</span><span>workspace/session-archived</span><span>workspace/session-unarchiving</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>x.com</span><span>www.zhihu.com</span><span>api.anthropic.com</span><span>api.day.app</span><span>www.xiaoheihe.cn</span><span>api.github.com</span><span>api.skillhub.cn</span><span>skillsmp.com</span><span>tencent.sso.codebuddy.cn</span><span>api.openai.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>BILLION_CONTEXT_PROXY</span><span>NODE_TEST_CONTEXT</span><span>BILI_MCP_PROXY</span><span>LOCALAPPDATA</span><span>APPDATA</span><span>SystemRoot</span><span>DSH_HOME</span><span>ProgramFiles</span><span>BILI_ENCRYPTION_KEY</span><span>USERPROFILE</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/FaustDream__dsh-local-plugins.json)](https://unstone.github.io/dsh-xray/registry.html#FaustDream__dsh-local-plugins)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

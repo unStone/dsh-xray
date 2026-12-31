@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>JiaL12/dsh-mcp-events</h1>
-      <p class="sub">Opt-in MCP Events polling and durable delivery for DeepSeek Harness Sessions.</p>
+      <p class="sub">Event-driven automation for DeepSeek Harness. Subscribe to MCP Events and automatically wake Agents with natural-language configuration.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/JiaL12/dsh-mcp-events" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#JiaL12__dsh-mcp-events">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×4 in authored code, e.g. demo/dsh-issue-demo.mjs:4, demo/dsh-issue-demo.mjs:4</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. demo/issue-server.mjs:25, demo/issue-server.mjs:58</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 9 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>agents</span><span>sandboxPolicy</span><span>sessions</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (9)</div><div class="kv"><span>DEMO_BRIDGE_BEARER</span><span>DSH_MCP_TEST_RUN</span><span>DSH_HOME</span><span>DSH_ASAR</span><span>DEMO_GIT</span><span>DEMO_NODE</span><span>SystemRoot</span><span>TEMP</span><span>TMP</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×24 in authored code, e.g. bench/faults.mjs:2, bench/native-chat.mjs:7</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×18 in authored code, e.g. bench/fault-source.mjs:40, bench/fault-source.mjs:81</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/chat.js:191</code> tools.register</li><li><code>bench/native-push.mjs:69</code> Cannot establish the tools service binding</li><li><code>bench/retention.mjs:18</code> Cannot establish the tools service binding</li><li><code>demo/experiment-acceptance.mjs:20</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>agents</span><span>locale</span><span>remote</span><span>sandboxPolicy</span><span>sessions</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>SystemRoot</span><span>DSH_HOME</span><span>DSH_MCP_TEST_RUN</span><span>DSH_ASAR</span><span>DEMO_BRIDGE_BEARER</span><span>SYSTEM_NODE</span><span>npm_execpath</span><span>DEMO_GIT</span><span>DEMO_NODE</span><span>TEMP</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

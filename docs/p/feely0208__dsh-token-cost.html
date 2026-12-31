@@ -33,20 +33,20 @@
   <div class="detail-page-head">
     <div>
       <h1>feely0208/dsh-token-cost</h1>
-      <p class="sub"></p>
+      <p class="sub">深鲸 Token 花费：读取本机 DSH 会话日志里的 token 用量，按 DeepSeek 官方定价估算今日 / 近 7 天 / 近 30 天 / 本月花费、缓存命中节省、模型与会话排行、预算进度，可导出 CSV/JSON（本机估算，非官方账单）</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/feely0208/dsh-token-cost" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#feely0208__dsh-token-cost">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/logs.js:16, lib/logs.js:40</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_TOKEN_COST_BUDGET, DSH_TOKEN_COST_USD_CNY</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 9 code files.</p>
+    <p class="lede">0 static tool registration(s) across 11 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api-docs.deepseek.com</span><span>deepwhale.org.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_TOKEN_COST_USD_CNY</span><span>DSH_TOKEN_COST_BUDGET</span><span>DSH_SESSIONS_DIR</span><span>DSH_ZSTD_BIN</span></div></div>
   </details>
   <div class="badge-bar">

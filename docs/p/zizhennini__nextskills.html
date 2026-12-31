@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>zizhennini/nextskills — capability card (C2) · dsh-xray</title>
-<meta name="description" content="zizhennini/nextskills is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>zizhennini/nextskills — capability card (C3) · dsh-xray</title>
+<meta name="description" content="zizhennini/nextskills is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, starts a network server.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/zizhennini__nextskills.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="zizhennini/nextskills — dsh plugin capability card">
-<meta property="og:description" content="zizhennini/nextskills is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="zizhennini/nextskills is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, starts a network server.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/zizhennini__nextskills.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "nextskills", "identifier": "zizhennini/nextskills", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "zizhennini/nextskills is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/zizhennini/nextskills", "url": "https://unstone.github.io/dsh-xray/p/zizhennini__nextskills.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "nextskills", "identifier": "zizhennini/nextskills", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "zizhennini/nextskills is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, starts a network server.", "codeRepository": "https://github.com/zizhennini/nextskills", "url": "https://unstone.github.io/dsh-xray/p/zizhennini__nextskills.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/zizhennini/nextskills" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#zizhennini__nextskills">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 3 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>skills</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×14 in authored code, e.g. plugins/dsh-plugin-nexlink-mcp/index.js:22, plugins/dsh-plugin-nexlink-mcp/index.js:89</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×2 in authored code, e.g. plugins/dsh-plugin-lvgl-workbench/test.mjs:8, plugins/dsh-plugin-lvgl-workbench/test.mjs:19</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. plugins/dsh-plugin-mcu-workbench/dev/cw32-swd.mjs:8, plugins/dsh-plugin-mcu-workbench/dev/cw32-swd.mjs:14</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>plugins/dsh-plugin-lvgl-workbench/index.js:30</code> tools.register</li><li><code>plugins/dsh-plugin-mcu-workbench/index.js:104</code> Cannot establish the tools service binding</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>sidebarRight</span><span>sidebarRightTabs</span><span>skills</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>NEXLINK_IP</span><span>MCU_TEST_TOOLS</span><span>DSH_PROFILE_DIR</span><span>MCU_CHECK_IDF</span><span>IDF_TOOLS_PATH</span><span>DSH_INSTALL_DIR</span><span>IDF_PATH</span><span>MCU_CHECK_BOARDS</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

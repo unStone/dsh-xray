@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yingning1991/dsh-pbyugujia — capability card (C2) · dsh-xray</title>
+<meta name="description" content="yingning1991/dsh-pbyugujia is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, reads credentials.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/yingning1991__dsh-pbyugujia.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="yingning1991/dsh-pbyugujia — dsh plugin capability card">
+<meta property="og:description" content="yingning1991/dsh-pbyugujia is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, reads credentials.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/yingning1991__dsh-pbyugujia.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-pbyugujia", "identifier": "yingning1991/dsh-pbyugujia", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yingning1991/dsh-pbyugujia is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: runs system commands, reads credentials.", "codeRepository": "https://github.com/yingning1991/dsh-pbyugujia", "url": "https://unstone.github.io/dsh-xray/p/yingning1991__dsh-pbyugujia.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; yingning1991/dsh-pbyugujia</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>yingning1991/dsh-pbyugujia</h1>
+      <p class="sub">给 AI Agent 的记忆与判断骨架：事实为根、改口留痕、硬回滚、脱敏可带走（122 个文件）。</p>
+      <p class="lede">★ 1+ ·
+         <a href="https://github.com/yingning1991/dsh-pbyugujia" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#yingning1991__dsh-pbyugujia">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">A skill, not an installable plugin — ships SKILL.md with no plugin manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×77 in authored code, e.g. patches/dsh-pbyugujia-index-1110-threadcount.js:664, patches/dsh-pbyugujia-index-1116-base.js:834</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">BILI_COOKIE_JSON, BILI_WEBVIEW_COOKIES, DSH_SECRETS_DIR, GH_TOKEN, GITEE_TOKEN, GITHUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">4 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>patches/dsh-pbyugujia-index-1110-threadcount.js:1037</code> tools.register</li><li><code>patches/dsh-pbyugujia-index-1116-base.js:1238</code> tools.register</li><li><code>patches/dsh-pbyugujia-index-1117-rerank.js:1248</code> tools.register</li><li><code>patches/dsh-pbyugujia-index-1128-startup.js:1316</code> tools.register</li><li><code>patches/dsh-pbyugujia-index-1128-startup.js:1338</code> Context or tools service passed to an unresolved helper</li></ul>
+    <div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>api.bilibili.com</span><span>www.bilibili.com</span><span>api.github.com</span><span>gitee.com</span><span>wttr.in</span><span>registry.npmmirror.com</span><span>api.anysearch.com</span><span>www.anysearch.com</span><span>api.tavily.com</span><span>gh-proxy.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>DSH_SESSION_ID</span><span>DSHPB_W_RANK2</span><span>DSHPB_W_RANK3</span><span>DSHPB_W_RANK4</span><span>DSHPB_W_PRIMARY</span><span>DSH_DATA_DIR</span><span>DSH_SESSION</span><span>DSHPB_SCENE_GUARD</span><span>DSHPB_W_RANK5</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/yingning1991__dsh-pbyugujia.json)](https://unstone.github.io/dsh-xray/registry.html#yingning1991__dsh-pbyugujia)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

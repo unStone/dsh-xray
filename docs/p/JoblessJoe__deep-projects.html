@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JoblessJoe/deep-projects — capability card (C2) · dsh-xray</title>
-<meta name="description" content="JoblessJoe/deep-projects is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>JoblessJoe/deep-projects — capability card (C3) · dsh-xray</title>
+<meta name="description" content="JoblessJoe/deep-projects is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, dev script eval, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/JoblessJoe__deep-projects.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="JoblessJoe/deep-projects — dsh plugin capability card">
-<meta property="og:description" content="JoblessJoe/deep-projects is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="JoblessJoe/deep-projects is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, dev script eval, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/JoblessJoe__deep-projects.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "deep-projects", "identifier": "JoblessJoe/deep-projects", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "JoblessJoe/deep-projects is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/JoblessJoe/deep-projects", "url": "https://unstone.github.io/dsh-xray/p/JoblessJoe__deep-projects.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "deep-projects", "identifier": "JoblessJoe/deep-projects", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "JoblessJoe/deep-projects is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, dev script eval, reads credentials.", "codeRepository": "https://github.com/JoblessJoe/deep-projects", "url": "https://unstone.github.io/dsh-xray/p/JoblessJoe__deep-projects.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/JoblessJoe/deep-projects" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#JoblessJoe__deep-projects">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/index.js:852</code> Cannot establish the tools service binding</li><li><code>lib/index.js:861</code> Cannot establish the tools service binding</li><li><code>src/index.ts:590</code> Cannot establish the tools service binding</li><li><code>src/index.ts:601</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (10)</div><div class="kv"><span>agents</span><span>connection</span><span>contextMenus</span><span>layout</span><span>locale</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/created</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_PROJECTS_ROOT</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×7 in authored code, e.g. src/search.ts:5, src/search.ts:69</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/simulate-client.mjs:58</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_PROJECTS_HEADER_SECRET</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/index.js:1842</code> Cannot establish the tools service binding</li><li><code>lib/index.js:1851</code> Cannot establish the tools service binding</li><li><code>src/index.ts:60</code> Cannot establish the tools service binding</li><li><code>src/index.ts:71</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (10)</div><div class="kv"><span>agents</span><span>connection</span><span>contextMenus</span><span>layout</span><span>locale</span><span>sessions</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>agent/created</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_PROJECTS_ROOT</span><span>DSH_PROJECTS_USER_ROOT</span><span>DSH_PROJECTS_HEADER_SECRET</span><span>DSH_PROJECTS_SHARING</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

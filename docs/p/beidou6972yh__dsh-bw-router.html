@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>beidou6972yh/dsh-bw-router — capability card (C3) · dsh-xray</title>
-<meta name="description" content="beidou6972yh/dsh-bw-router is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script eval, reads credentials.">
+<meta name="description" content="beidou6972yh/dsh-bw-router is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/beidou6972yh__dsh-bw-router.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="beidou6972yh/dsh-bw-router — dsh plugin capability card">
-<meta property="og:description" content="beidou6972yh/dsh-bw-router is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script eval, reads credentials.">
+<meta property="og:description" content="beidou6972yh/dsh-bw-router is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/beidou6972yh__dsh-bw-router.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-bw-router", "identifier": "beidou6972yh/dsh-bw-router", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "beidou6972yh/dsh-bw-router is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script eval, reads credentials.", "codeRepository": "https://github.com/beidou6972yh/dsh-bw-router", "url": "https://unstone.github.io/dsh-xray/p/beidou6972yh__dsh-bw-router.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-bw-router", "identifier": "beidou6972yh/dsh-bw-router", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "beidou6972yh/dsh-bw-router is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, dev script commands, dev script eval, reads credentials.", "codeRepository": "https://github.com/beidou6972yh/dsh-bw-router", "url": "https://unstone.github.io/dsh-xray/p/beidou6972yh__dsh-bw-router.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>beidou6972yh/dsh-bw-router</h1>
-      <p class="sub">WB 模型路由：网关 + DSH 插件 + Skill/MCP（DeepSeek Harness）。含分段计划、按段选模、会话内切模、确认与花费回写。</p>
+      <p class="sub">WB Router — see the plan before your agent spends. Model router for DeepSeek Harness: staged plan, per-stage model choice, confirmation gate, in-session switching.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/beidou6972yh/dsh-bw-router" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#beidou6972yh__dsh-bw-router">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/verify-dist-client.mjs:98, scripts/verify-plan-trigger.mjs:194</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WB_GATEWAY_API_KEY, WB_GATEWAY_KEY_FILE</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 193 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>gateway.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>DSH_HOME</span><span>WB_GATEWAY_API_KEY</span><span>DSH_PROFILE</span><span>WB_GATEWAY_KEY_FILE</span><span>WB_GATEWAY_URL</span><span>WB_GATEWAY_BASE</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×7 in development tooling the package does not ship, e.g. scripts/verify-public-degrade.mjs:25, scripts/verify-public-degrade.mjs:25</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×3 in development tooling the package does not ship, e.g. scripts/verify-dist-client.mjs:98, scripts/verify-max-routing.mjs:39</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">WB_GATEWAY_API_KEY, WB_GATEWAY_KEY_FILE</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 199 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>gateway.example.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DSH_HOME</span><span>WB_GATEWAY_API_KEY</span><span>DSH_PROFILE</span><span>WB_GATEWAY_KEY_FILE</span><span>WB_GATEWAY_URL</span><span>WB_DIRECT_BRIDGE_PROVIDERS</span><span>WB_GATEWAY_BASE</span><span>WB_ANNOTATIONS_FILE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

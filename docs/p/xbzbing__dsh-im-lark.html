@@ -33,20 +33,20 @@
   <div class="detail-page-head">
     <div>
       <h1>xbzbing/dsh-im-lark</h1>
-      <p class="sub">飞书的 dsh 插件，支持长程任务提醒、失败任务提醒、问题推送等功能。</p>
-      <p class="lede">★ 0 ·
+      <p class="sub">DeepSeek Harness 的飞书 / Lark 插件：独立会话或接入超级助理，流式卡片、图片/文件与任务提醒；支持飞书云文档读取、创建、追加、文本块修改及受限删除，Web / IM 会话均可调用。</p>
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/xbzbing/dsh-im-lark" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#xbzbing__dsh-im-lark">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×5 in development tooling the package does not ship, e.g. scripts/build.mjs:23, scripts/build.mjs:23</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. src/host/bridge.ts:189</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>src/host/index.ts:88</code> Cannot establish the tools service binding</li></ul>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×5 in development tooling the package does not ship, e.g. scripts/build.mjs:23, scripts/build.mjs:23</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×5 in authored code, e.g. src/host/bridge.ts:284, src/host/group-delivery.ts:107</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 167 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>connection</span><span>locale</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>approval/request</span><span>session/event</span><span>user-questions/request</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>open.larksuite.com</span><span>open.feishu.cn</span></div></div>
   </details>
   <div class="badge-bar">

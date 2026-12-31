@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>randomGGo/dsh-ai-one-person-company — capability card (C3) · dsh-xray</title>
+<meta name="description" content="randomGGo/dsh-ai-one-person-company is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, dev script eval.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/randomGGo__dsh-ai-one-person-company.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="randomGGo/dsh-ai-one-person-company — dsh plugin capability card">
+<meta property="og:description" content="randomGGo/dsh-ai-one-person-company is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, dev script eval.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/randomGGo__dsh-ai-one-person-company.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-ai-one-person-company", "identifier": "randomGGo/dsh-ai-one-person-company", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "randomGGo/dsh-ai-one-person-company is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands, dev script eval.", "codeRepository": "https://github.com/randomGGo/dsh-ai-one-person-company", "url": "https://unstone.github.io/dsh-xray/p/randomGGo__dsh-ai-one-person-company.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; randomGGo/dsh-ai-one-person-company</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>randomGGo/dsh-ai-one-person-company</h1>
+      <p class="sub">AI一人公司 · DeepSeek Harness (DSH) 工作台插件，组织 Agent、任务、交付与独立复核。</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/randomGGo/dsh-ai-one-person-company" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#randomGGo__dsh-ai-one-person-company">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (7 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">system-prompt/assemble</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×33 in authored code, e.g. plugins/dsh-workbench-update/index.mjs:4, src/main/security/handle-path.ts:1</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. plugins/dsh-workbench/scripts/check.mjs:52</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. src/main/security/native-handle.ts:638, plugins/dsh-workbench/src/host/local-document-library.mjs:918</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×2 in authored code, e.g. plugins/dsh-workbench/src/host/browser-bridge.mjs:113, plugins/dsh-workbench/src/host/video-media-server.mjs:35</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_WORKBENCH_REVIEWER_PUBLIC_KEYS</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>plugins/dsh-workbench/src/host/archive-governance-tools.mjs:219</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/assigned-task-tools.mjs:109</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/ceo-controlled-tools.mjs:84</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/ceo-schedule-intake.mjs:32</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/context-governance-tools.mjs:320</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/goal-workflow-tools.mjs:524</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/managed-session-choice-tools.mjs:129</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/os-action-proposal-tools.mjs:93</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/subagent-tools.mjs:324</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/task-memory-tools.mjs:90</code> Cannot establish the tools service binding</li><li><code>plugins/dsh-workbench/src/host/version-query-conversation.mjs:221</code> Cannot establish the tools service binding</li></ul><p class="lede">47 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (17)</div><div class="kv"><span>agents</span><span>directoryPicker</span><span>hmr</span><span>layout</span><span>llm</span><span>loader</span><span>locale</span><span>profileContext</span><span>remote</span><span>schedule</span><span>sessionController</span><span>sessionProjections</span><span>slots</span><span>tools</span><span>typert</span><span>typertGateway</span><span>web</span></div></div><div class="kv-group"><div class="kv-label">Hooks (8)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span><span>agent/request</span><span>dispose</span><span>llm/stream</span><span>schedule/changed</span><span>system-prompt/assemble</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>api.github.com</span><span>creator.douyin.com</span><span>schemas.openxmlformats.org</span><span>api.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>SystemRoot</span><span>ELECTRON_RENDERER_URL</span><span>AIWB_E2E</span><span>AIWB_ARCHIVE_ROOT</span><span>AIWB_DATA_ROOT</span><span>AIWB_TASK_STEP_MS</span><span>USERPROFILE</span><span>WINDIR</span><span>WORKBENCH_OCR_TESSDATA_DIR</span><span>DSH_WORKBENCH_REVIEWER_PUBLIC_KEYS</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/randomGGo__dsh-ai-one-person-company.json)](https://unstone.github.io/dsh-xray/registry.html#randomGGo__dsh-ai-one-person-company)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

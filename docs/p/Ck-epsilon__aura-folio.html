@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ck-epsilon/aura-folio — capability card (C3) · dsh-xray</title>
+<meta name="description" content="Ck-epsilon/aura-folio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: rewrites system prompt, runs system commands, runs dynamic code, decodes base64 payloads.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Ck-epsilon__aura-folio.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ck-epsilon/aura-folio — dsh plugin capability card">
+<meta property="og:description" content="Ck-epsilon/aura-folio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: rewrites system prompt, runs system commands, runs dynamic code, decodes base64 payloads.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Ck-epsilon__aura-folio.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "aura-folio", "identifier": "Ck-epsilon/aura-folio", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Ck-epsilon/aura-folio is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: rewrites system prompt, runs system commands, runs dynamic code, decodes base64 payloads.", "codeRepository": "https://github.com/Ck-epsilon/aura-folio", "url": "https://unstone.github.io/dsh-xray/p/Ck-epsilon__aura-folio.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; Ck-epsilon/aura-folio</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>Ck-epsilon/aura-folio</h1>
+      <p class="sub">Folio Desktop — 官方 DeepSeek Harness（DSH）的 Windows 桌面入口与官方插件增强</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/Ck-epsilon/aura-folio" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#Ck-epsilon__aura-folio">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×51 in authored code, e.g. launcher/ipv6.js:19, launcher/ipv6.js:403</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. scripts/test-ipv6.cjs:206</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. scripts/test-ipv6.cjs:251, folio-desktop/scripts/minisign.mjs:12</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×19 in authored code, e.g. launcher/main.js:1870, launcher/remote.js:202</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">FOLIO_DAFEIYU_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 239 code files.</p><ul class="lede"><li><code>packages/favilla/lib/plugin.js:63</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (22)</div><div class="kv"><span>accountUi</span><span>agentDefaultModel</span><span>attachments</span><span>aurafolio</span><span>conversation</span><span>fs</span><span>layout</span><span>llm</span><span>locale</span><span>remote</span><span>sessions</span><span>sidebarRight</span><span>slots</span><span>systemPrompt</span><span>theme</span><span>tools</span><span>uiSession</span><span>uiWorkspace</span><span>web</span><span>webServer</span><span>workspaceRegistry</span><span>workspaces</span></div></div><div class="kv-group"><div class="kv-label">Hooks (6)</div><div class="kv"><span>agent/created</span><span>agent/turn-stopping</span><span>llm/stream</span><span>session/created</span><span>session/event</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>api-docs.deepseek.com</span><span>www.gov.cn</span><span>api.github.com</span><span>hn.algolia.com</span><span>news.ycombinator.com</span><span>mock.trycloudflare.com</span><span>fake-lan-test.trycloudflare.com</span><span>pair-test.trycloudflare.com</span><span>remote-seam-test.trycloudflare.com</span><span>unit-test.trycloudflare.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>AURAFOLIO_DSH</span><span>DSH_INSTALL_DIR</span><span>DSH_HOME</span><span>SystemRoot</span><span>WINDIR</span><span>CHROME_PATH</span><span>CONSTRUCTIVIST_REPORT</span><span>DSH_INSTALL_ROOT</span><span>AURAFOLIO_DSH_PATH</span><span>FOLIO_PROBE_FOLLOWUP</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/Ck-epsilon__aura-folio.json)](https://unstone.github.io/dsh-xray/registry.html#Ck-epsilon__aura-folio)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

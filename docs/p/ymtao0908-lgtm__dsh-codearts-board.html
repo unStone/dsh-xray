@@ -34,20 +34,20 @@
     <div>
       <h1>ymtao0908-lgtm/dsh-codearts-board</h1>
       <p class="sub">华为云 CodeArts 积分看板 + 多账号选号 + 用量账本 + 输入预算闸门（DSH 插件）</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/ymtao0908-lgtm/dsh-codearts-board" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#ymtao0908-lgtm__dsh-codearts-board">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×3 in build output only, e.g. lib/ide-login.js:23, lib/ide-login.js:23</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×6 in development tooling the package does not ship, e.g. scripts/check-guards.mjs:15, scripts/check-guards.mjs:15</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×3 in build output only, e.g. lib/ide-login.js:143, lib/ide-login.js:233</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/index.js:2248</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>snap-access.cn-north-4.myhuaweicloud.com</span><span>snap-access.cn-north-4.myhuaweicloud.cn</span><span>console.huaweicloud.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_HOME</span><span>USERPROFILE</span><span>DNS_CACHE_FILE</span><span>APPDATA</span><span>CODEARTS_AK</span><span>CODEARTS_SK</span><span>CODEARTS_FETCH_CONCURRENCY</span></div></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/index.js:2342</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>llm</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>snap-access.cn-north-4.myhuaweicloud.com</span><span>snap-access.cn-north-4.myhuaweicloud.cn</span><span>console.huaweicloud.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_HOME</span><span>USERPROFILE</span><span>DNS_CACHE_FILE</span><span>APPDATA</span><span>CODEARTS_AK</span><span>CODEARTS_SK</span><span>CODEARTS_FETCH_CONCURRENCY</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

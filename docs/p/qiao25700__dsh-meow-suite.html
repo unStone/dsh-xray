@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. scripts/audit.mjs:6, scripts/audit.mjs:6</td></tr></tbody></table></div>
-    <p class="lede">2 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>packages/meow-memory-plus/lib/index.js:5812</code> tools.register</li><li><code>packages/meow-memory-plus/src/index.ts:1328</code> tools.register</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/pre-step</span><span>agent/request</span><span>agent/turn-stopping</span><span>dispose</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (9)</div><div class="kv"><span>DSH_HOME</span><span>MEOW_MEMORY_HOME</span><span>USERPROFILE</span><span>GITHUB_REPO</span><span>GITHUB_COMMIT</span><span>MEOW_MEMORY_DB</span><span>DSH_MEOW_DB</span><span>DSH_WORKSPACE</span><span>MEOW_STARMAP_ROOTS</span></div></div>
+    <p class="lede">2 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>packages/meow-memory-plus/lib/index.js:6984</code> tools.register</li><li><code>packages/meow-memory-plus/src/index.ts:1329</code> tools.register</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>configEditor</span><span>settings</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/pre-step</span><span>agent/request</span><span>agent/turn-stopping</span><span>dispose</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>MEOW_MEMORY_HOME</span><span>USERPROFILE</span><span>DSH_SESSION_INDEX_ROOT</span><span>DSH_SESSION_INDEX_DB</span><span>GITHUB_REPO</span><span>GITHUB_COMMIT</span><span>MEOW_MEMORY_DB</span><span>DSH_MEOW_DB</span><span>DSH_WORKSPACE</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

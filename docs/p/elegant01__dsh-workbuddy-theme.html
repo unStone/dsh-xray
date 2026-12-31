@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>elegant01/dsh-workbuddy-theme — capability card (C2) · dsh-xray</title>
-<meta name="description" content="elegant01/dsh-workbuddy-theme is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<title>elegant01/dsh-workbuddy-theme — capability card (C3) · dsh-xray</title>
+<meta name="description" content="elegant01/dsh-workbuddy-theme is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/elegant01__dsh-workbuddy-theme.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="elegant01/dsh-workbuddy-theme — dsh plugin capability card">
-<meta property="og:description" content="elegant01/dsh-workbuddy-theme is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="elegant01/dsh-workbuddy-theme is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/elegant01__dsh-workbuddy-theme.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-workbuddy-theme", "identifier": "elegant01/dsh-workbuddy-theme", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "elegant01/dsh-workbuddy-theme is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/elegant01/dsh-workbuddy-theme", "url": "https://unstone.github.io/dsh-xray/p/elegant01__dsh-workbuddy-theme.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-workbuddy-theme", "identifier": "elegant01/dsh-workbuddy-theme", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "elegant01/dsh-workbuddy-theme is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/elegant01/dsh-workbuddy-theme", "url": "https://unstone.github.io/dsh-xray/p/elegant01__dsh-workbuddy-theme.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -38,16 +38,16 @@
          <a href="https://github.com/elegant01/dsh-workbuddy-theme" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#elegant01__dsh-workbuddy-theme">Open in registry</a></p>
     </div>
-    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 2 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>slots</span><span>theme</span></div></div>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×34 in authored code, e.g. dsh-familiars/index.js:6, dsh-familiars/index.js:111</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dsh-familiars/index.js:2070</code> Cannot establish the tools service binding</li><li><code>dsh-familiars/src/server/index.ts:2415</code> Cannot establish the tools service binding</li><li><code>index.js:381</code> Cannot establish the tools service binding</li><li><code>src/server/index.ts:477</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>contextMenus</span><span>conversation</span><span>remote</span><span>sessionPanelActivities</span><span>sessions</span><span>slots</span><span>theme</span><span>uiSession</span><span>uiWorkspace</span><span>webServer</span><span>workspaces</span></div></div><div class="kv-group"><div class="kv-label">Hooks (4)</div><div class="kv"><span>agent/created</span><span>llm/stream</span><span>schedule/resolve-agent</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (4)</div><div class="kv"><span>api.gitcode.com</span><span>cdn.jsdelivr.net</span><span>fastly.jsdelivr.net</span><span>api.deepseek.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DSH_HOME</span><span>LOCALAPPDATA</span><span>APPDATA</span><span>DSH_WORKBUDDY_CODEX_ASAR</span><span>DSH_WORKBUDDY_PET_ELECTRON</span><span>DSH_WB_PET_URL</span><span>DSH_WB_PET_BOOT_URL</span><span>DSH_WB_PET_DEBUG</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yhPrime/dsh-Engram — capability card (C3) · dsh-xray</title>
-<meta name="description" content="yhPrime/dsh-Engram is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta name="description" content="yhPrime/dsh-Engram is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/yhPrime__dsh-Engram.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="yhPrime/dsh-Engram — dsh plugin capability card">
-<meta property="og:description" content="yhPrime/dsh-Engram is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.">
+<meta property="og:description" content="yhPrime/dsh-Engram is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/yhPrime__dsh-Engram.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-Engram", "identifier": "yhPrime/dsh-Engram", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yhPrime/dsh-Engram is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, rewrites system prompt, runs system commands.", "codeRepository": "https://github.com/yhPrime/dsh-Engram", "url": "https://unstone.github.io/dsh-xray/p/yhPrime__dsh-Engram.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-Engram", "identifier": "yhPrime/dsh-Engram", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "yhPrime/dsh-Engram is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads.", "codeRepository": "https://github.com/yhPrime/dsh-Engram", "url": "https://unstone.github.io/dsh-xray/p/yhPrime__dsh-Engram.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>yhPrime/dsh-Engram</h1>
-      <p class="sub">Engram（记忆痕迹）：经验与技能引擎 + 经验库控制台，一个标准 DSH 插件。</p>
+      <p class="sub">忆痕 Engram v5：DeepSeek Harness 的本地记忆、经验与技能插件。自持内核、可替换领域包与薄适配器，共享可追溯 GAM 图谱；支持睡后整理、混合检索、T0–T3 渐进披露与外部技能治理。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/yhPrime/dsh-Engram" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yhPrime__dsh-Engram">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. kernel/git-sync.js:10, kernel/github-transport.js:14</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 25 code files.</p><ul class="lede"><li><code>kernel/plugin.js:57</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>layout</span><span>slots</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_HOME</span><span>USERPROFILE</span><span>EXP_LIB_PROVIDER_DIR</span><span>DSH_PROFILE_DIR</span><span>DSH_PROFILE</span><span>DSH_MNEMON_DATA_DIR</span><span>MNEMON_DATA_DIR</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. scripts/m7-replay-apply.mjs:9, scripts/m7-replay-apply.mjs:9</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. packages/packs/skill/src/skill-pack.js:52</td></tr></tbody></table></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>packages/adapters/dsh-engram/host-plugin-core.js:397</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (27)</div><div class="kv"><span>agentDefaultModel</span><span>commandApi</span><span>commands</span><span>contentFs</span><span>disclosureGate</span><span>embeddingLocal</span><span>experiencePack</span><span>featureSwitches</span><span>gamGraph</span><span>governance</span><span>indexEngine</span><span>kernel</span><span>llm</span><span>locale</span><span>memoryPack</span><span>rulePack</span><span>schemaRegistry</span><span>sessions</span><span>skillPack</span><span>skills</span><span>slots</span><span>sqliteStore</span><span>tools</span><span>uiShell</span><span>viewApi</span><span>webServer</span><span>writeGate</span></div></div><div class="kv-group"><div class="kv-label">Hooks (6)</div><div class="kv"><span>agent/pre-step</span><span>internal/service</span><span>internal/status</span><span>llm/stream</span><span>session/disposed</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_INSTALL_DIR</span><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

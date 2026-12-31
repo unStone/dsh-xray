@@ -34,20 +34,20 @@
     <div>
       <h1>lovezi0/dsh-visualizer-widget</h1>
       <p class="sub">DeepSeek Harness 的会话流「内联可视化」插件：模型产出 SVG / HTML 源码后，交给浏览器渲染成一张可交互的内联卡片，源码只进卡片、不回灌模型上下文。</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/lovezi0/dsh-visualizer-widget" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#lovezi0__dsh-visualizer-widget">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Rewrites system prompt</strong><span>Can alter instructions sent to the model.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr></tbody></table></div>
     <p class="lede">8 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/index.js:78</code> tool factory</li><li><code>lib/index.js:101</code> tool factory</li><li><code>lib/index.js:260</code> tools.register</li><li><code>lib/index.js:261</code> tools.register</li><li><code>src/index.mjs:78</code> tool factory</li><li><code>src/index.mjs:101</code> tool factory</li><li><code>src/index.mjs:260</code> tools.register</li><li><code>src/index.mjs:261</code> tools.register</li><li><code>src/client/00-head.js:8</code> Cannot parse source: Unexpected token (8:0)</li><li><code>src/client/90-tail.js:16</code> Cannot parse source: Unexpected token (16:2)</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>configForms</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>uiConversation</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (8)</div><div class="kv"><span>commands</span><span>configForms</span><span>profileContext</span><span>slots</span><span>systemPrompt</span><span>tools</span><span>uiConversation</span><span>webServer</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

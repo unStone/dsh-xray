@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mkarmona/dsh-omnara — capability card (C2) · dsh-xray</title>
+<meta name="description" content="mkarmona/dsh-omnara is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/mkarmona__dsh-omnara.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="mkarmona/dsh-omnara — dsh plugin capability card">
+<meta property="og:description" content="mkarmona/dsh-omnara is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/mkarmona__dsh-omnara.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-omnara", "identifier": "mkarmona/dsh-omnara", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "mkarmona/dsh-omnara is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, controls tool execution.", "codeRepository": "https://github.com/mkarmona/dsh-omnara", "url": "https://unstone.github.io/dsh-xray/p/mkarmona__dsh-omnara.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; mkarmona/dsh-omnara</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>mkarmona/dsh-omnara</h1>
+      <p class="sub">Cordis plugin for DeepSeek Harness (dsh) connecting Omnara agents via OAuth device login, durable SSE watches, permission-gated tools, and /omnara.</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/mkarmona/dsh-omnara" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#mkarmona__dsh-omnara">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (2 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr></tbody></table></div>
+    <p class="lede">104 static tool registration(s) across 165 code files.</p><ul class="lede"><li><code>dist/tools/agent-backlog.js:173</code> tool factory</li><li><code>dist/tools/agent-backlog.js:391</code> tools.register</li><li><code>dist/tools/agent-config.js:92</code> tool factory</li><li><code>dist/tools/agent-config.js:279</code> tools.register</li><li><code>dist/tools/agent-profiles.js:316</code> tool factory</li><li><code>dist/tools/agent-profiles.js:706</code> tools.register</li><li><code>dist/tools/agents-lifecycle.js:128</code> tool factory</li><li><code>dist/tools/agents-lifecycle.js:343</code> tool factory</li><li><code>dist/tools/agents-lifecycle.js:487</code> tool factory</li><li><code>dist/tools/agents-lifecycle.js:603</code> tool factory</li><li><code>dist/tools/agents-lifecycle.js:672</code> tools.register</li><li><code>dist/tools/agents-lifecycle.js:673</code> tools.register</li><li><code>dist/tools/agents-lifecycle.js:674</code> tools.register</li><li><code>dist/tools/agents-lifecycle.js:675</code> tools.register</li><li><code>dist/tools/agents-read.js:19</code> tool factory</li><li><code>dist/tools/agents-read.js:208</code> tool factory</li><li><code>dist/tools/agents-read.js:421</code> tools.register</li><li><code>dist/tools/agents-read.js:421</code> tools.register</li><li><code>dist/tools/artifacts.js:187</code> tool factory</li><li><code>dist/tools/artifacts.js:425</code> tools.register</li><li><code>dist/tools/auth.js:198</code> tool factory</li><li><code>dist/tools/auth.js:263</code> tool factory</li><li><code>dist/tools/auth.js:294</code> tool factory</li><li><code>dist/tools/auth.js:358</code> tool factory</li><li><code>dist/tools/auth.js:386</code> tools.register</li><li><code>dist/tools/auth.js:387</code> tools.register</li><li><code>dist/tools/auth.js:388</code> tools.register</li><li><code>dist/tools/auth.js:389</code> tools.register</li><li><code>dist/tools/cron-triggers.js:839</code> tool factory</li><li><code>dist/tools/cron-triggers.js:1294</code> tools.register</li><li><code>dist/tools/interactions.js:565</code> tool factory</li><li><code>dist/tools/interactions.js:849</code> tools.register</li><li><code>dist/tools/memory-files.js:69</code> tool factory</li><li><code>dist/tools/memory-files.js:346</code> tools.register</li><li><code>dist/tools/memory-stores.js:58</code> tool factory</li><li><code>dist/tools/memory-stores.js:366</code> tools.register</li><li><code>dist/tools/projects.js:197</code> tool factory</li><li><code>dist/tools/projects.js:280</code> tool factory</li><li><code>dist/tools/projects.js:765</code> tools.register</li><li><code>dist/tools/projects.js:765</code> tools.register</li><li><code>dist/tools/skills.js:408</code> tool factory</li><li><code>dist/tools/skills.js:697</code> tools.register</li><li><code>dist/tools/timeline.js:526</code> tool factory</li><li><code>dist/tools/timeline.js:1082</code> tools.register</li><li><code>dist/tools/tokens.js:111</code> tool factory</li><li><code>dist/tools/tokens.js:215</code> tools.register</li><li><code>dist/tools/usage.js:352</code> tool factory</li><li><code>dist/tools/usage.js:764</code> tools.register</li><li><code>dist/tools/watch.js:570</code> tool factory</li><li><code>dist/tools/watch.js:835</code> tools.register</li><li><code>dist/tools/watch.js:840</code> tool factory</li><li><code>dist/tools/watch.js:920</code> tools.register</li><li><code>src/tools/agent-backlog.ts:263</code> tool factory</li><li><code>src/tools/agent-backlog.ts:522</code> tools.register</li><li><code>src/tools/agent-config.ts:142</code> tool factory</li><li><code>src/tools/agent-config.ts:350</code> tools.register</li><li><code>src/tools/agent-profiles.ts:481</code> tool factory</li><li><code>src/tools/agent-profiles.ts:954</code> tools.register</li><li><code>src/tools/agents-lifecycle.ts:187</code> tool factory</li><li><code>src/tools/agents-lifecycle.ts:425</code> tool factory</li><li><code>src/tools/agents-lifecycle.ts:585</code> tool factory</li><li><code>src/tools/agents-lifecycle.ts:708</code> tool factory</li><li><code>src/tools/agents-lifecycle.ts:780</code> tools.register</li><li><code>src/tools/agents-lifecycle.ts:781</code> tools.register</li><li><code>src/tools/agents-lifecycle.ts:782</code> tools.register</li><li><code>src/tools/agents-lifecycle.ts:783</code> tools.register</li><li><code>src/tools/agents-read.ts:61</code> tool factory</li><li><code>src/tools/agents-read.ts:263</code> tool factory</li><li><code>src/tools/agents-read.ts:496</code> tools.register</li><li><code>src/tools/agents-read.ts:496</code> tools.register</li><li><code>src/tools/artifacts.ts:287</code> tool factory</li><li><code>src/tools/artifacts.ts:544</code> tools.register</li><li><code>src/tools/auth.ts:236</code> tool factory</li><li><code>src/tools/auth.ts:303</code> tool factory</li><li><code>src/tools/auth.ts:336</code> tool factory</li><li><code>src/tools/auth.ts:403</code> tool factory</li><li><code>src/tools/auth.ts:433</code> tools.register</li><li><code>src/tools/auth.ts:434</code> tools.register</li><li><code>src/tools/auth.ts:435</code> tools.register</li><li><code>src/tools/auth.ts:436</code> tools.register</li><li><code>src/tools/cron-triggers.ts:1099</code> tool factory</li><li><code>src/tools/cron-triggers.ts:1638</code> tools.register</li><li><code>src/tools/interactions.ts:705</code> tool factory</li><li><code>src/tools/interactions.ts:1006</code> tools.register</li><li><code>src/tools/memory-files.ts:128</code> tool factory</li><li><code>src/tools/memory-files.ts:438</code> tools.register</li><li><code>src/tools/memory-stores.ts:107</code> tool factory</li><li><code>src/tools/memory-stores.ts:457</code> tools.register</li><li><code>src/tools/projects.ts:406</code> tool factory</li><li><code>src/tools/projects.ts:491</code> tool factory</li><li><code>src/tools/projects.ts:1008</code> tools.register</li><li><code>src/tools/projects.ts:1008</code> tools.register</li><li><code>src/tools/skills.ts:559</code> tool factory</li><li><code>src/tools/skills.ts:869</code> tools.register</li><li><code>src/tools/timeline.ts:682</code> tool factory</li><li><code>src/tools/timeline.ts:1276</code> tools.register</li><li><code>src/tools/tokens.ts:164</code> tool factory</li><li><code>src/tools/tokens.ts:271</code> tools.register</li><li><code>src/tools/usage.ts:465</code> tool factory</li><li><code>src/tools/usage.ts:886</code> tools.register</li><li><code>src/tools/watch.ts:777</code> tool factory</li><li><code>src/tools/watch.ts:1095</code> tools.register</li><li><code>src/tools/watch.ts:1109</code> tool factory</li><li><code>src/tools/watch.ts:1190</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>commands</span><span>configForms</span><span>credentials</span><span>locale</span><span>slots</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (2)</div><div class="kv"><span>agent/disposed</span><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.omnara.com</span><span>app.omnara.com</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/mkarmona__dsh-omnara.json)](https://unstone.github.io/dsh-xray/registry.html#mkarmona__dsh-omnara)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

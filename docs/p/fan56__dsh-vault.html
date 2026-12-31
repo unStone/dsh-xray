@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fan56/dsh-vault — capability card (C3) · dsh-xray</title>
-<meta name="description" content="fan56/dsh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, runs system commands, decodes base64 payloads.">
+<meta name="description" content="fan56/dsh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/fan56__dsh-vault.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="fan56/dsh-vault — dsh plugin capability card">
-<meta property="og:description" content="fan56/dsh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, runs system commands, decodes base64 payloads.">
+<meta property="og:description" content="fan56/dsh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/fan56__dsh-vault.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-vault", "identifier": "fan56/dsh-vault", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "fan56/dsh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, runs system commands, decodes base64 payloads.", "codeRepository": "https://github.com/fan56/dsh-vault", "url": "https://unstone.github.io/dsh-xray/p/fan56__dsh-vault.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-vault", "identifier": "fan56/dsh-vault", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "fan56/dsh-vault is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, reads credentials.", "codeRepository": "https://github.com/fan56/dsh-vault", "url": "https://unstone.github.io/dsh-xray/p/fan56__dsh-vault.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs install script</strong><span>Executes code automatically during installation.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (5 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs install script</td><td><code class="flag-id">install_script</code></td><td class="ev-path">postinstall: node scripts/link-dsh-closure.mjs</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×20 in authored code, e.g. scripts/e2e-host.mjs:18, scripts/e2e-host.mjs:18</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/backupset.ts:173, src/gh.ts:164</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_VAULT_PASSPHRASE, GITHUB_TOKEN</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 18 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>settings</span><span>skills</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (5)</div><div class="kv"><span>DSH_HOME</span><span>DSH_VAULT_PASSPHRASE</span><span>GITHUB_TOKEN</span><span>DSH_VAULT_E2E_REPO</span><span>DSH_CLOSURE_DIR</span></div></div>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×20 in authored code, e.g. scripts/e2e-host.mjs:18, scripts/e2e-host.mjs:18</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/backupset.ts:279, src/gh.ts:183</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_VAULT_PASSPHRASE, GITHUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 22 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>commands</span><span>settings</span><span>skills</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>api.github.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (7)</div><div class="kv"><span>DSH_VAULT_PASSPHRASE</span><span>DSH_HOME</span><span>GITHUB_TOKEN</span><span>DSH_VAULT_E2E_REPO</span><span>INIT_CWD</span><span>DSH_CLOSURE_DIR</span><span>DSH_VAULT_GITHUB_API</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

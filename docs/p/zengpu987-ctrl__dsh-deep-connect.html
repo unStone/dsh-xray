@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>zengpu987-ctrl/dsh-deep-connect</h1>
-      <p class="sub">Cross-device session/task sync for DeepSeek Harness (DSH): same-account installs meet through a self-hosted cloud relay, E2E encrypted, relay sees ciphertext only.</p>
+      <p class="sub">Deep Connect V5.5.5 · Insik — 开源 MIT。不同设备的 DSH 只要登录同一个 DeepSeek 账号并安装插件，就自动进入同一个 Deep Connect，无需密钥；支持端到端加密的会话/任务同步，以及点击「接续」把远程对话直接接到本机对话框继续工作。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/zengpu987-ctrl/dsh-deep-connect" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#zengpu987-ctrl__dsh-deep-connect">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. plugin/index.js:36, plugin/index.js:1079</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. paper/measure.mjs:129, tools/deep-connect-e2e.mjs:469</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×5 in authored code, e.g. relay/relay.cjs:453, plugin/host/mobile.js:127</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×12 in authored code, e.g. plugin/index.js:40, plugin/index.js:1471</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. paper/measure.mjs:129, tools/deep-connect-e2e.mjs:515</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×7 in authored code, e.g. relay/relay.cjs:453, tools/discovery-check.mjs:28</td></tr></tbody></table></div>
     <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>relay/deno/relay.js:87</code> Cannot parse source: Missing initializer in const declaration. (87:32)</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>deepseekAccount</span><span>locale</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>abc-def.trycloudflare.com</span><span>api.github.com</span><span>cdn.jsdelivr.net</span><span>station.example.com</span><span>abc.trycloudflare.com</span><span>api.qrserver.com</span><span>data.jsdelivr.com</span><span>codeload.github.com</span><span>ghproxy.net</span><span>gh-proxy.com</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>connection</span><span>deepseekAccount</span><span>locale</span><span>sessions</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>ntfy.sh</span><span>abc-def.trycloudflare.com</span><span>api.github.com</span><span>cdn.jsdelivr.net</span><span>abc.trycloudflare.com</span><span>station.example.com</span><span>api.qrserver.com</span><span>data.jsdelivr.com</span><span>codeload.github.com</span><span>ghproxy.net</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

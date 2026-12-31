@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClearMind-17/lite-exec — capability card (C3) · dsh-xray</title>
-<meta name="description" content="ClearMind-17/lite-exec is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta name="description" content="ClearMind-17/lite-exec is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, dev script base64.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/ClearMind-17__lite-exec.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ClearMind-17/lite-exec — dsh plugin capability card">
-<meta property="og:description" content="ClearMind-17/lite-exec is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.">
+<meta property="og:description" content="ClearMind-17/lite-exec is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, dev script base64.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/ClearMind-17__lite-exec.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "lite-exec", "identifier": "ClearMind-17/lite-exec", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ClearMind-17/lite-exec is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands.", "codeRepository": "https://github.com/ClearMind-17/lite-exec", "url": "https://unstone.github.io/dsh-xray/p/ClearMind-17__lite-exec.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "lite-exec", "identifier": "ClearMind-17/lite-exec", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "ClearMind-17/lite-exec is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, dev script base64.", "codeRepository": "https://github.com/ClearMind-17/lite-exec", "url": "https://unstone.github.io/dsh-xray/p/ClearMind-17__lite-exec.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script base64</strong><span>Base64 decoding appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Test/example surface only</strong><span>Powerful capability appears only in test or example files.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×8 in authored code, e.g. scripts/review-test.mjs:2, scripts/smoke.mjs:2</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 18 code files.</p><ul class="lede"><li><code>lib/index.js:41</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>SCOOP_GLOBAL</span><span>DSH_HOME</span><span>USERPROFILE</span><span>SystemRoot</span><span>ProgramFiles</span><span>LOCALAPPDATA</span><span>ProgramW6432</span><span>Path</span><span>SCOOP</span><span>WINDIR</span></div></div>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×9 in authored code, e.g. scripts/lifecycle-test.mjs:202, scripts/review-test.mjs:2</td></tr><tr><td>Dev script base64</td><td><code class="flag-id">base64_decode_tooling</code></td><td class="ev-path">×1 in development tooling the package does not ship, e.g. scripts/dsh/windows-contract.mjs:130</td></tr><tr><td>Test/example surface only</td><td><code class="flag-id">dev_surface</code></td><td class="ev-path">in code that does not ship: tools/pre-execute</td></tr></tbody></table></div>
+    <p class="lede">1 static tool registration(s) across 33 code files.</p><ul class="lede"><li><code>lib/index.js:55</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>fs</span><span>sandboxPolicy</span><span>subprocess</span><span>tools</span><span>workingDirectory</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>SCOOP_GLOBAL</span><span>DSH_HOME</span><span>USERPROFILE</span><span>SystemRoot</span><span>ProgramFiles</span><span>LOCALAPPDATA</span><span>ProgramW6432</span><span>Path</span><span>SCOOP</span><span>WINDIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

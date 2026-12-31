@@ -40,14 +40,14 @@
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Not installable — declares only dsh.client, which dsh plugin add cannot install</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/known-hosts.ts:98, src/known-hosts.ts:99</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×3 in authored code, e.g. src/tunnel.ts:60, src/tunnel.ts:64</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">SSH_AUTH_SOCK</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 43 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>llm</span><span>locale</span><span>slots</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>loader/volatile-update</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>SSH_AUTH_SOCK</span></div></div>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>llm</span><span>locale</span><span>settings</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>loader/volatile-update</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>SSH_AUTH_SOCK</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

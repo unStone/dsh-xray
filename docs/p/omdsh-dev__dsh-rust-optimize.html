@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>omdsh-dev/dsh-rust-optimize — capability card (C3) · dsh-xray</title>
-<meta name="description" content="omdsh-dev/dsh-rust-optimize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, runs system commands.">
+<meta name="description" content="omdsh-dev/dsh-rust-optimize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, spawns subprocesses, controls tool execution.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/omdsh-dev__dsh-rust-optimize.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="omdsh-dev/dsh-rust-optimize — dsh plugin capability card">
-<meta property="og:description" content="omdsh-dev/dsh-rust-optimize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, runs system commands.">
+<meta property="og:description" content="omdsh-dev/dsh-rust-optimize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, spawns subprocesses, controls tool execution.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/omdsh-dev__dsh-rust-optimize.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-rust-optimize", "identifier": "omdsh-dev/dsh-rust-optimize", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "omdsh-dev/dsh-rust-optimize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, runs system commands.", "codeRepository": "https://github.com/omdsh-dev/dsh-rust-optimize", "url": "https://unstone.github.io/dsh-xray/p/omdsh-dev__dsh-rust-optimize.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-rust-optimize", "identifier": "omdsh-dev/dsh-rust-optimize", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "omdsh-dev/dsh-rust-optimize is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs install script, spawns subprocesses, controls tool execution.", "codeRepository": "https://github.com/omdsh-dev/dsh-rust-optimize", "url": "https://unstone.github.io/dsh-xray/p/omdsh-dev__dsh-rust-optimize.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -34,20 +34,20 @@
     <div>
       <h1>omdsh-dev/dsh-rust-optimize</h1>
       <p class="sub">面向 DeepSeek Harness 的高性能 Rust N-API 加速引擎与会话优化套件 ｜ High-performance Rust N-API acceleration engine &amp; session optimization suite for DeepSeek Harness</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/omdsh-dev/dsh-rust-optimize" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#omdsh-dev__dsh-rust-optimize">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs install script</strong><span>Executes code automatically during installation.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs install script</strong><span>Executes code automatically during installation.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs install script</td><td><code class="flag-id">install_script</code></td><td class="ev-path">postinstall: node scripts/fetch-prebuilt.mjs</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×4 in authored code, e.g. scripts/build-native.mjs:9, scripts/build-native.mjs:9</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 42 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (2)</div><div class="kv"><span>sessionData</span><span>sessions</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>session/created</span><span>session/disposed</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>CARGO_TARGET_DIR</span><span>DSH_RUST_OPTIMIZE_QUIET</span><span>DSH_RUST_OPTIMIZE_DISABLE_FILE_REFERENCE</span><span>DSH_RUST_OPTIMIZE_DISABLE_NATIVE</span><span>DSH_SESSION_OPTIMIZE_DISABLE_NATIVE</span><span>DSH_RUST_OPTIMIZE_NATIVE_PATH</span><span>DSH_RUST_OPTIMIZE_DISABLE_SEARCH_TOOLS</span><span>DSH_SESSION_INDEX_DEBUG</span><span>DSH_RUST_OPTIMIZE_DISABLE_SUBPROCESS</span></div></div>
+    <summary>Source code evidence (6 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs install script</td><td><code class="flag-id">install_script</code></td><td class="ev-path">postinstall: node scripts/fetch-prebuilt.mjs</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×12 in authored code, e.g. scripts/build-exec-agent.mjs:1, scripts/build-exec-agent.mjs:1</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×2 in authored code, e.g. src/exec-fs.ts:250, src/exec-fs.ts:483</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 56 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (14)</div><div class="kv"><span>fileReferences</span><span>fs</span><span>rustExec</span><span>sessionController</span><span>sessionData</span><span>sessionPersistence</span><span>sessionProjections</span><span>sessionSkillCatalog</span><span>sessions</span><span>subprocess</span><span>tools</span><span>typertGateway</span><span>workingDirectory</span><span>workspaceFiles</span></div></div><div class="kv-group"><div class="kv-label">Hooks (8)</div><div class="kv"><span>agent/turn-stopping</span><span>fs/delete-intent</span><span>fs/edit-intent</span><span>fs/write-intent</span><span>session/created</span><span>session/disposed</span><span>session/event</span><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>CARGO_TARGET_DIR</span><span>DSH_RUST_OPTIMIZE_QUIET</span><span>DSH_RUST_EXEC_BIN</span><span>DSH_RUST_OPTIMIZE_DISABLE_FILE_REFERENCE</span><span>DSH_RUST_OPTIMIZE_DISABLE_NATIVE</span><span>DSH_SESSION_OPTIMIZE_DISABLE_NATIVE</span><span>DSH_RUST_OPTIMIZE_NATIVE_PATH</span><span>DSH_RUST_OPTIMIZE_DISABLE_SEARCH_TOOLS</span><span>DSH_SESSION_INDEX_DEBUG</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buger-gif/agent-cluster-governance — capability card (C3) · dsh-xray</title>
+<meta name="description" content="buger-gif/agent-cluster-governance is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, reads credentials.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/buger-gif__agent-cluster-governance.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="buger-gif/agent-cluster-governance — dsh plugin capability card">
+<meta property="og:description" content="buger-gif/agent-cluster-governance is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, reads credentials.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/buger-gif__agent-cluster-governance.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "agent-cluster-governance", "identifier": "buger-gif/agent-cluster-governance", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "buger-gif/agent-cluster-governance is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, runs dynamic code, reads credentials.", "codeRepository": "https://github.com/buger-gif/agent-cluster-governance", "url": "https://unstone.github.io/dsh-xray/p/buger-gif__agent-cluster-governance.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; buger-gif/agent-cluster-governance</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>buger-gif/agent-cluster-governance</h1>
+      <p class="sub">集群治理（Agent Cluster）— 给 DeepSeek Harness（DSH）的多 Agent 治理插件：人类定目标和边界，项目负责人拆解、组队、交办、独立复核，证据入账。</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/buger-gif/agent-cluster-governance" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#buger-gif__agent-cluster-governance">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (4 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×6 in authored code, e.g. dsh-plugin/scripts/make-market-index.mjs:12, dsh-plugin/scripts/make-market-index.mjs:12</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. dsh-plugin/scripts/build_client.js:182</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DEEPSEEK_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dsh-plugin/lib/index.js:1058</code> tools.register</li><li><code>dsh-plugin/lib/node-surface.js:237</code> Cannot establish the tools service binding</li><li><code>dsh-plugin/lib/role-surface.js:903</code> Cannot establish the tools service binding</li><li><code>dsh-plugin/lib/role-surface.js:916</code> Cannot establish the tools service binding</li><li><code>dsh-plugin/lib/role-surface.js:937</code> Cannot establish the tools service binding</li></ul><p class="lede">1 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>llm</span><span>slots</span><span>subagents</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/created</span><span>agent/pre-step</span><span>subagent/end</span><span>subagent/start</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (8)</div><div class="kv"><span>DSH_WORKSPACE</span><span>AGENT_CLUSTER_INSTANCE_ID</span><span>DSH_HOME</span><span>DSH_PLUGIN_MARKET_INDEX</span><span>DSH_CLI</span><span>DSH_PROBE_TIMEOUT_MS</span><span>DEEPSEEK_API_KEY</span><span>DSH_PROBE_KEEP</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/buger-gif__agent-cluster-governance.json)](https://unstone.github.io/dsh-xray/registry.html#buger-gif__agent-cluster-governance)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

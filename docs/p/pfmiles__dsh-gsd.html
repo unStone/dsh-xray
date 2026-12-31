@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pfmiles/dsh-gsd — capability card (C2) · dsh-xray</title>
-<meta name="description" content="pfmiles/dsh-gsd is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta name="description" content="pfmiles/dsh-gsd is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/pfmiles__dsh-gsd.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="pfmiles/dsh-gsd — dsh plugin capability card">
-<meta property="og:description" content="pfmiles/dsh-gsd is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.">
+<meta property="og:description" content="pfmiles/dsh-gsd is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/pfmiles__dsh-gsd.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-gsd", "identifier": "pfmiles/dsh-gsd", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "pfmiles/dsh-gsd is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime.", "codeRepository": "https://github.com/pfmiles/dsh-gsd", "url": "https://unstone.github.io/dsh-xray/p/pfmiles__dsh-gsd.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-gsd", "identifier": "pfmiles/dsh-gsd", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "pfmiles/dsh-gsd is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), dev script commands.", "codeRepository": "https://github.com/pfmiles/dsh-gsd", "url": "https://unstone.github.io/dsh-xray/p/pfmiles__dsh-gsd.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>pfmiles/dsh-gsd</h1>
-      <p class="sub">GSD, the spec-driven AI coding workflow (72 skills + engine + guard hooks), installed into DeepSeek Harness (DSH) as a native plugin bundle with a single command.</p>
-      <p class="lede">★ 0 ·
+      <p class="sub">GSD, the spec-driven AI coding workflow (all skills + engine + guard hooks), installed into DeepSeek Harness (DSH) as a native plugin bundle with a single command.</p>
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/pfmiles/dsh-gsd" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#pfmiles__dsh-gsd">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (1 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 2 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>skills</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×6 in build output only, e.g. build/assets/dsh-gsd-suite-run.cjs:24, build/assets/dsh-gsd-suite-run.cjs:24</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×7 in development tooling the package does not ship, e.g. build.mjs:22, build.mjs:22</td></tr></tbody></table></div>
+    <p class="lede">1 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>context-budget-tool.js:51</code> tool factory</li><li><code>context-budget-tool.js:51</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>sessions</span><span>skills</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_INSTALL_DIR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

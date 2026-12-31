@@ -34,20 +34,20 @@
     <div>
       <h1>yinlb3/dsh-policy-guard</h1>
       <p class="sub">Guard tool calls and run user event hooks in DeepSeek Harness, with policy packs, path rules, and audit logs.</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/yinlb3/dsh-policy-guard" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#yinlb3__dsh-policy-guard">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×5 in authored code, e.g. hooks.js:1, hooks.js:140</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 20 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (1)</div><div class="kv"><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (6)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/status</span><span>approval/request</span><span>tools/pre-execute</span><span>user-questions/request</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>SystemRoot</span><span>windir</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×5 in authored code, e.g. src/notify.js:3, src/hooks/runner.js:1</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 33 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (6)</div><div class="kv"><span>configForms</span><span>connection</span><span>locale</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (7)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/status</span><span>approval/request</span><span>loader/volatile-update</span><span>tools/pre-execute</span><span>user-questions/request</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>SystemRoot</span><span>windir</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

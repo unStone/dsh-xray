@@ -33,21 +33,21 @@
   <div class="detail-page-head">
     <div>
       <h1>skyzhao1223/dsh-agent-token-stats</h1>
-      <p class="sub">Cross-agent token usage dashboard for DeepSeek Harness: aggregates local logs of Claude Code, OpenCode, Cursor, DSH and more into a persistent ledger, with cache-hit, cost and drill-down analytics in </p>
+      <p class="sub">DSH-native, local-first cross-agent usage analytics: model totals, cache-hit analysis, reported vs estimated costs, and explicit data-quality diagnostics. / DSH 原生跨 Agent 用量看板。</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/skyzhao1223/dsh-agent-token-stats" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#skyzhao1223__dsh-agent-token-stats">Open in registry</a></p>
     </div>
     <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
   </div>
-  <p class="lede">Refresh pending; showing the previous scan.</p>
+  
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Dev script commands</strong><span>Command execution appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Dev script eval</strong><span>eval appears only in unshipped dev scripts.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×9 in development tooling the package does not ship, e.g. scripts/verify-cold-snapshot.mjs:2, scripts/verify-cold-snapshot.mjs:29</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/smoke.mjs:14, scripts/verify-ux.mjs:312</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DEEPSEEK_API_KEY, MOONSHOT_API_KEY</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 8 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>shell</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.deepseek.com</span><span>api.moonshot.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DEEPSEEK_API_KEY</span><span>MOONSHOT_API_KEY</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×15 in development tooling the package does not ship, e.g. scripts/test.mjs:2, scripts/test.mjs:2</td></tr><tr><td>Dev script eval</td><td><code class="flag-id">eval_tooling</code></td><td class="ev-path">×2 in development tooling the package does not ship, e.g. scripts/smoke.mjs:15, scripts/verify-ux.mjs:329</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DEEPSEEK_API_KEY, MOONSHOT_API_KEY</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 20 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>connection</span><span>shell</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (2)</div><div class="kv"><span>api.deepseek.com</span><span>api.moonshot.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DEEPSEEK_API_KEY</span><span>MOONSHOT_API_KEY</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">
