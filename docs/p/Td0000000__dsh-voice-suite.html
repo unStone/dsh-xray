@@ -33,7 +33,7 @@
   <div class="detail-page-head">
     <div>
       <h1>Td0000000/dsh-voice-suite</h1>
-      <p class="sub">DSH plugin built on official Voice input &amp; Read aloud bundles: keyboard/side-button shortcuts, universal HTTP JSON local TTS, VRAM release, local WAV cache &amp; opt-in tag auto-speak.</p>
+      <p class="sub">DSH extension plugin depending on official Voice input &amp; Read aloud bundles: shortcuts, custom HTTP STT, universal HTTP JSON local TTS, VRAM release, WAV cache &amp; preset-scoped tag auto-speak.</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/Td0000000/dsh-voice-suite" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#Td0000000__dsh-voice-suite">Open in registry</a></p>
@@ -46,8 +46,8 @@
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, webServer</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×9 in build output only, e.g. lib/audio-cache.js:3, lib/audio-cache.js:138</td></tr><tr><td>Dev script commands</td><td><code class="flag-id">exec_tooling</code></td><td class="ev-path">×4 in development tooling the package does not ship, e.g. tools/pack.mjs:2, tools/pack.mjs:2</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. client.js:451</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/tts-bridge.js:140</code> Cannot establish the tools service binding</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>speechToText</span><span>systemPrompt</span><span>textToSpeech</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/stt-bridge.js:95</code> Cannot establish the tools service binding</li><li><code>lib/tts-bridge.js:140</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>agents</span><span>speechToText</span><span>systemPrompt</span><span>textToSpeech</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (1)</div><div class="kv"><span>DSH_HOME</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

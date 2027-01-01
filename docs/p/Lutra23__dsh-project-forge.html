@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lutra23/dsh-project-forge — capability card (C3) · dsh-xray</title>
+<meta name="description" content="Lutra23/dsh-project-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, base64 decode (build output).">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/Lutra23__dsh-project-forge.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lutra23/dsh-project-forge — dsh plugin capability card">
+<meta property="og:description" content="Lutra23/dsh-project-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, base64 decode (build output).">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/Lutra23__dsh-project-forge.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-project-forge", "identifier": "Lutra23/dsh-project-forge", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Lutra23/dsh-project-forge is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, spawns subprocesses, runs system commands, base64 decode (build output).", "codeRepository": "https://github.com/Lutra23/dsh-project-forge", "url": "https://unstone.github.io/dsh-xray/p/Lutra23__dsh-project-forge.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; Lutra23/dsh-project-forge</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>Lutra23/dsh-project-forge</h1>
+      <p class="sub">DSH 工程施工台：AST 符号寻址编辑、快照回退、Rust SQLite 事务引擎与工程任务账本（ProjectForge for DeepSeek Harness）</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/Lutra23/dsh-project-forge" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#Lutra23__dsh-project-forge">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Spawns subprocesses</strong><span>Can launch background commands or processes.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Base64 decode (build output)</strong><span>Base64 decoding appears inside bundled build files.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">[&#x27;./cordis.patch.yml&#x27;, &#x27;./preset.patch.yml&#x27;, &#x27;./context-presets.patch.yml&#x27;]</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×23 in authored code, e.g. rust_projectforge_indexer/bench.js:7, rust_projectforge_indexer/bench.js:7</td></tr><tr><td>Base64 decode (build output)</td><td><code class="flag-id">base64_decode_bundled</code></td><td class="ev-path">×3 in build output only, e.g. lib/runtime-api.cjs:171, vendor/VCPDistributedServer/Plugin/ProjectForge/ProjectForgeService.js:1108</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×2 in build output only, e.g. lib/panel-http.cjs:6, lib/panel-http.cjs:46</td></tr></tbody></table></div>
+    <p class="lede">14 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>lib/index.js:208</code> tools.register</li><li><code>lib/index.js:208</code> tool factory</li><li><code>lib/index.js:560</code> tools.register</li><li><code>lib/index.js:560</code> tool factory</li><li><code>lib/index.js:704</code> tools.register</li><li><code>lib/index.js:704</code> tool factory</li><li><code>lib/index.js:710</code> tools.register</li><li><code>lib/index.js:710</code> tool factory</li><li><code>lib/index.js:716</code> tools.register</li><li><code>lib/index.js:716</code> tool factory</li><li><code>lib/index.js:724</code> tools.register</li><li><code>lib/index.js:724</code> tool factory</li><li><code>lib/task-bridge.js:403</code> tools.register</li><li><code>lib/task-bridge.js:403</code> tool factory</li><li><code>lib/context-runtime.js:63</code> Context or tools service passed to an unresolved helper</li><li><code>lib/dsh-panel.js:15</code> Context or tools service passed to an unresolved helper</li><li><code>lib/forge-surfaces.cjs:16</code> Cannot establish the tools service binding</li><li><code>lib/host-tools.cjs:303</code> Cannot establish the tools service binding</li><li><code>lib/index.js:203</code> Context or tools service passed to an unresolved helper</li><li><code>lib/index.js:219</code> Context or tools service passed to an unresolved helper</li><li><code>lib/index.js:610</code> Context or tools service passed to an unresolved helper</li><li><code>lib/task-bridge.js:28</code> Context or tools service passed to an unresolved helper</li><li><code>scripts/forge-bash-probe.cjs:63</code> Cannot establish the tools service binding</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>attachments</span><span>connection</span><span>jobs</span><span>layout</span><span>sidebarRight</span><span>sidebarRightTabs</span><span>slots</span><span>subprocess</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (8)</div><div class="kv"><span>agent/created</span><span>agent/disposed</span><span>agent/pre-step</span><span>agent/request-error</span><span>agent/turn-stopping</span><span>session/event</span><span>subagent/start</span><span>tools/execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_KERNEL_ROOT</span><span>PF_DATA_DIR</span><span>PF_MANAGED_ROOTS</span><span>LOCALAPPDATA</span><span>PF_WORKSPACES_FILE</span><span>PF_DB_PATH</span><span>PF_DESKTOP_WORKSPACES_FILE</span><span>DSH_PROFILE_DIR</span><span>DSH_TEST_NODE</span><span>FORGE_BASH_PATH</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/Lutra23__dsh-project-forge.json)](https://unstone.github.io/dsh-xray/registry.html#Lutra23__dsh-project-forge)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

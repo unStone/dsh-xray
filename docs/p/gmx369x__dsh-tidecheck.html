@@ -34,7 +34,7 @@
     <div>
       <h1>gmx369x/dsh-tidecheck</h1>
       <p class="sub">DeepSeek Harness plugin: runs your project&#x27;s own tests when the AI says it is done, sends mistakes back, and shows the real result.</p>
-      <p class="lede">★ 0 ·
+      <p class="lede">★ 1+ ·
          <a href="https://github.com/gmx369x/dsh-tidecheck" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#gmx369x__dsh-tidecheck">Open in registry</a></p>
     </div>
@@ -46,7 +46,7 @@
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Spawns subprocesses</td><td><code class="flag-id">subprocess_service</code></td><td class="ev-path">inject: subprocess</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×5 in authored code, e.g. src/mutate.js:114, src/mutate.js:114</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×1 in authored code, e.g. src/page.js:158</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×5 in authored code, e.g. src/page.js:80, src/page.js:92</td></tr></tbody></table></div>
-    <p class="lede">1 static tool registration(s) across 44 code files.</p><ul class="lede"><li><code>src/host.js:85</code> tools.register</li></ul>
+    <p class="lede">1 static tool registration(s) across 44 code files.</p><ul class="lede"><li><code>src/host.js:87</code> tools.register</li></ul>
     <div class="kv-group"><div class="kv-label">Injected services (9)</div><div class="kv"><span>agents</span><span>commands</span><span>layout</span><span>loader</span><span>pluginManager</span><span>slots</span><span>subprocess</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (7)</div><div class="kv"><span>agent/error</span><span>agent/inbox/inserted</span><span>agent/pre-step</span><span>agent/turn-stopping</span><span>session/disposed</span><span>session/event</span><span>user-questions/request</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (2)</div><div class="kv"><span>DSH_HOME</span><span>TIDECHECK_REHEARSAL</span></div></div>
   </details>
   <div class="badge-bar">

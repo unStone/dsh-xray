@@ -33,7 +33,7 @@
   <div class="detail-page-head">
     <div>
       <h1>nineone-spirits/dsh-purge-delete</h1>
-      <p class="sub">DSH 彻底删除插件：可恢复删除（会话进插件暂存区 7 天，工作区文件夹进 Windows 系统回收站），支持自定义暂存区位置与 /purge-delete 命令</p>
+      <p class="sub">DSH 彻底删除插件（兼容 0.3/0.4）：清理中心 2.0 一键体检与分类清理、暂存区保留天数/容量上限/自动清理设置、SHA-256 完整性校验与冲突处理（重命名/备份/跳过）、会话与工作区经宿主注册表彻底删除、工作区文件夹可选移入 Windows 回收站、删除前 Git 安全检查；支持自定义暂存区位置与 /purge-delete 命令。MIT 开源。</p>
       <p class="lede">★ 1+ ·
          <a href="https://github.com/nineone-spirits/dsh-purge-delete" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#nineone-spirits__dsh-purge-delete">Open in registry</a></p>
@@ -45,7 +45,7 @@
   <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/core.js:18</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×6 in build output only, e.g. lib/core.js:18, lib/index.js:16</td></tr></tbody></table></div>
     <p class="lede">0 static tool registration(s) across 7 code files.</p>
     <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>commands</span><span>contextMenus</span><span>slots</span><span>webServer</span></div></div>
   </details>

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeoLee0097/dsh-desktop-acrylic — capability card (C3) · dsh-xray</title>
-<meta name="description" content="LeoLee0097/dsh-desktop-acrylic is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, dev script credentials.">
+<meta name="description" content="LeoLee0097/dsh-desktop-acrylic is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, reads credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/LeoLee0097__dsh-desktop-acrylic.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LeoLee0097/dsh-desktop-acrylic — dsh plugin capability card">
-<meta property="og:description" content="LeoLee0097/dsh-desktop-acrylic is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, dev script credentials.">
+<meta property="og:description" content="LeoLee0097/dsh-desktop-acrylic is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, reads credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/LeoLee0097__dsh-desktop-acrylic.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-desktop-acrylic", "identifier": "LeoLee0097/dsh-desktop-acrylic", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "LeoLee0097/dsh-desktop-acrylic is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, dev script credentials.", "codeRepository": "https://github.com/LeoLee0097/dsh-desktop-acrylic", "url": "https://unstone.github.io/dsh-xray/p/LeoLee0097__dsh-desktop-acrylic.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-desktop-acrylic", "identifier": "LeoLee0097/dsh-desktop-acrylic", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "LeoLee0097/dsh-desktop-acrylic is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs dynamic code, reads credentials.", "codeRepository": "https://github.com/LeoLee0097/dsh-desktop-acrylic", "url": "https://unstone.github.io/dsh-xray/p/LeoLee0097__dsh-desktop-acrylic.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -42,12 +42,12 @@
   </div>
   
   <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Dev script credentials</strong><span>Credential env reads appear only in unshipped dev scripts.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs dynamic code</strong><span>Uses eval or new Function in shipped code.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
   <details class="evidence-fold" open>
     <summary>Source code evidence (3 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×1 in authored code, e.g. scripts/build.mjs:85</td></tr><tr><td>Dev script credentials</td><td><code class="flag-id">token_env_tooling</code></td><td class="ev-path">in development tooling the package does not ship: DSH_TOKENS_OUT</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 15 code files.</p>
-    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>slots</span><span>theme</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>theme/change</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (3)</div><div class="kv"><span>DSH_HOME</span><span>WINDIR</span><span>LOCALAPPDATA</span></div></div>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs dynamic code</td><td><code class="flag-id">eval</code></td><td class="ev-path">×2 in authored code, e.g. scripts/build.mjs:113, scripts/check-plate.mjs:123</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_TOKENS_OUT</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 16 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (4)</div><div class="kv"><span>locale</span><span>slots</span><span>theme</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>theme/change</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (1)</div><div class="kv"><span>registry.npmmirror.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>LOCALAPPDATA</span><span>USERPROFILE</span><span>WINDIR</span><span>DSH_RUNTIME_VERSION</span><span>DSH_TOKENS_OUT</span><span>DSH_PROFILE_DIR</span><span>DSH_PROFILE</span><span>ProgramFiles</span><span>DSH_APP_ASAR</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">
