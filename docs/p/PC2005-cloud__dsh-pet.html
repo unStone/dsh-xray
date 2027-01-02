@@ -34,7 +34,7 @@
     <div>
       <h1>PC2005-cloud/dsh-pet</h1>
       <p class="sub">DSH 桌面宠物：一行命令装好即用的透明动画小桌宠，支持多开、大小位置随心配置；还内置 DIY 素材链，能用 AI 视频自造专属宠物</p>
-      <p class="lede">★ 7.5k ·
+      <p class="lede">★ 7.6k ·
          <a href="https://github.com/PC2005-cloud/dsh-pet" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#PC2005-cloud__dsh-pet">Open in registry</a></p>
     </div>
@@ -46,7 +46,7 @@
   <details class="evidence-fold" open>
     <summary>Source code evidence (5 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×24 in authored code, e.g. tools/api-tester.cjs:33, tools/api-tester.cjs:275</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×3 in authored code, e.g. dsh-pet/src/host/image-attachment.ts:68, dsh-pet/src/host/routes/avatar.ts:57</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×6 in authored code, e.g. tools/api-tester.cjs:227, dsh-pet/src/app/router.ts:62</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DSH_PET_APP_TOKEN, DSH_PET_CALLBACK_TOKEN, XAUTHORITY</td></tr></tbody></table></div>
-    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dsh-pet/src/host/plugin/http-route.ts:75</code> Cannot establish the tools service binding</li></ul><p class="lede">245 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
+    <p class="lede">0 confirmed tool registration(s); static analysis is incomplete.</p><ul class="lede"><li><code>dsh-pet/src/host/plugin/http-route.ts:75</code> Cannot establish the tools service binding</li></ul><p class="lede">260 source file(s) omitted by size/count/encoding limits; tool count is incomplete</p>
     <div class="kv-group"><div class="kv-label">Injected services (11)</div><div class="kv"><span>agentDefaultModel</span><span>commandUi</span><span>commands</span><span>connection</span><span>credentials</span><span>llm</span><span>locale</span><span>petApi7340</span><span>remote</span><span>slots</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Hooks (3)</div><div class="kv"><span>agent/error</span><span>internal/service</span><span>session/event</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (10)</div><div class="kv"><span>api.deepseek.com</span><span>api.anthropic.com</span><span>opencode.ai</span><span>npmmirror.com</span><span>api.commandcode.ai</span><span>ip-api.com</span><span>ipwho.is</span><span>uapis.cn</span><span>geocoding-api.open-meteo.com</span><span>api.open-meteo.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_PET_IN_PROCESS</span><span>DSH_PET_LOG_DEBUG</span><span>SystemRoot</span><span>DSH_PET_APP_TOKEN</span><span>DSH_PET_CONFIG_URL</span><span>DSH_PET_ALWAYS_ON_TOP</span><span>DSH_PET_SHOW_IN_TASKBAR</span><span>DISPLAY</span><span>DSH_PET_SCALE</span><span>DSH_PET_PETS</span></div></div>
   </details>
   <div class="badge-bar">

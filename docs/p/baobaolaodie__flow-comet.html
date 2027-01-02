@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>baobaolaodie/flow-comet — capability card (C2) · dsh-xray</title>
-<meta name="description" content="baobaolaodie/flow-comet is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: controls tool execution, runs system commands.">
+<meta name="description" content="baobaolaodie/flow-comet is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: controls tool execution, runs system commands, dev script credentials.">
 <link rel="canonical" href="https://unstone.github.io/dsh-xray/p/baobaolaodie__flow-comet.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:title" content="baobaolaodie/flow-comet — dsh plugin capability card">
-<meta property="og:description" content="baobaolaodie/flow-comet is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: controls tool execution, runs system commands.">
+<meta property="og:description" content="baobaolaodie/flow-comet is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: controls tool execution, runs system commands, dev script credentials.">
 <meta property="og:url" content="https://unstone.github.io/dsh-xray/p/baobaolaodie__flow-comet.html">
 <meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "flow-comet", "identifier": "baobaolaodie/flow-comet", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "baobaolaodie/flow-comet is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: controls tool execution, runs system commands.", "codeRepository": "https://github.com/baobaolaodie/flow-comet", "url": "https://unstone.github.io/dsh-xray/p/baobaolaodie__flow-comet.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "flow-comet", "identifier": "baobaolaodie/flow-comet", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "baobaolaodie/flow-comet is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: controls tool execution, runs system commands, dev script credentials.", "codeRepository": "https://github.com/baobaolaodie/flow-comet", "url": "https://unstone.github.io/dsh-xray/p/baobaolaodie__flow-comet.html"}</script>
 </head>
 <body>
 <div class="wrap narrow">
@@ -42,12 +42,12 @@
   </div>
   
   <p class="lede">A skill, not an installable plugin — ships SKILL.md with no plugin manifest</p>
-  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div></div>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Controls tool execution</strong><span>Can intercept or gate other agent tools.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Dev script credentials</strong><span>Credential env reads appear only in unshipped dev scripts.</span></div></div>
   <details class="evidence-fold" open>
-    <summary>Source code evidence (2 finding(s))</summary>
-    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×192 in authored code, e.g. scripts/dsh-bridge.mjs:50, scripts/dsh-bridge.mjs:369</td></tr></tbody></table></div>
-    <p class="lede">0 static tool registration(s) across 93 code files.</p>
-    <div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>DSH_HOME</span><span>FLOW_COMET_AGENT_DEPTH_SOURCE</span><span>FLOW_COMET_RUN_ROOT</span><span>FLOW_COMET_AGENT_DEPTH</span><span>FC_PREPARE_ENV</span><span>FLOW_COMET_FORCE_READLINE</span><span>CLAUDE_PROJECT_DIR</span><span>FLOW_COMET_PROTOCOL</span><span>FLOW_COMET_VERIFY_FORCE_EPERM</span><span>FLOW_COMET_DEPTH_SOURCE</span></div></div>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×218 in authored code, e.g. scripts/dsh-bridge.mjs:69, scripts/dsh-bridge.mjs:607</td></tr><tr><td>Dev script credentials</td><td><code class="flag-id">token_env_tooling</code></td><td class="ev-path">in development tooling the package does not ship: GH_TOKEN, GITHUB_TOKEN</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 104 code files.</p>
+    <div class="kv-group"><div class="kv-label">Hooks (1)</div><div class="kv"><span>tools/pre-execute</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>FLOW_COMET_RUN_ROOT</span><span>FLOW_COMET_GIT_FORCE_EPERM</span><span>DSH_HOME</span><span>FLOW_COMET_PIPE_FORCE_EPERM</span><span>FLOW_COMET_AGENT_DEPTH_SOURCE</span><span>FLOW_COMET_PROTOCOL</span><span>FLOW_COMET_AGENT_DEPTH</span><span>FLOW_COMET_SESSION_ROOT</span><span>FLOW_COMET_SESSION_ID</span><span>ComSpec</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">

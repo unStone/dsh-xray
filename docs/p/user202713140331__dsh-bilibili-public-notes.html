@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>user202713140331/dsh-bilibili-public-notes — capability card (C2) · dsh-xray</title>
+<meta name="description" content="user202713140331/dsh-bilibili-public-notes is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), network server (build output).">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/user202713140331__dsh-bilibili-public-notes.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="user202713140331/dsh-bilibili-public-notes — dsh plugin capability card">
+<meta property="og:description" content="user202713140331/dsh-bilibili-public-notes is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), network server (build output).">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/user202713140331__dsh-bilibili-public-notes.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "dsh-bilibili-public-notes", "identifier": "user202713140331/dsh-bilibili-public-notes", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "user202713140331/dsh-bilibili-public-notes is a DeepSeek Harness plugin rated C2 — one powerful capability or sensitive behavior. Detected behaviors: patches core runtime, runs commands (build output), network server (build output).", "codeRepository": "https://github.com/user202713140331/dsh-bilibili-public-notes", "url": "https://unstone.github.io/dsh-xray/p/user202713140331__dsh-bilibili-public-notes.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; user202713140331/dsh-bilibili-public-notes</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>user202713140331/dsh-bilibili-public-notes</h1>
+      <p class="sub">B站学习课程自动识别、学科归类、Word 知识笔记与 FlowUs 同步的 DSH 插件</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/user202713140331/dsh-bilibili-public-notes" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#user202713140331__dsh-bilibili-public-notes">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-warn"><span class="dot warn"></span>Notice (C2)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs commands (build output)</strong><span>Command execution appears inside bundled build files.</span></div><div class="plain-item"><strong>Network server (build output)</strong><span>Network listener appears inside bundled build files.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (3 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×10 in build output only, e.g. lib/bilibili.js:5, lib/delivery.js:42</td></tr><tr><td>Network server (build output)</td><td><code class="flag-id">net_server_bundled</code></td><td class="ev-path">×1 in build output only, e.g. lib/flowus-auth.js:293</td></tr></tbody></table></div>
+    <p class="lede">2 static tool registration(s) across 20 code files.</p><ul class="lede"><li><code>lib/index.js:171</code> tools.register</li><li><code>lib/index.js:178</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (5)</div><div class="kv"><span>agents</span><span>llm</span><span>slots</span><span>tools</span><span>webServer</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (5)</div><div class="kv"><span>api.bilibili.com</span><span>www.bilibili.com</span><span>flowus.cn</span><span>comment.bilibili.com</span><span>mcp.flowus.cn</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (4)</div><div class="kv"><span>DSH_PROFILE_DIR</span><span>DSH_MEMORY_DIR</span><span>APPDATA</span><span>FLOWUS_SERVER_URL</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/user202713140331__dsh-bilibili-public-notes.json)](https://unstone.github.io/dsh-xray/registry.html#user202713140331__dsh-bilibili-public-notes)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flymysql/Habitat — capability card (C3) · dsh-xray</title>
+<meta name="description" content="flymysql/Habitat is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.">
+<link rel="canonical" href="https://unstone.github.io/dsh-xray/p/flymysql__Habitat.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="flymysql/Habitat — dsh plugin capability card">
+<meta property="og:description" content="flymysql/Habitat is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.">
+<meta property="og:url" content="https://unstone.github.io/dsh-xray/p/flymysql__Habitat.html">
+<meta property="og:image" content="https://unstone.github.io/dsh-xray/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Habitat", "identifier": "flymysql/Habitat", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "flymysql/Habitat is a DeepSeek Harness plugin rated C3 — powerful capability combined with sensitive behavior. Detected behaviors: patches core runtime, runs system commands, decodes base64 payloads, starts a network server.", "codeRepository": "https://github.com/flymysql/Habitat", "url": "https://unstone.github.io/dsh-xray/p/flymysql__Habitat.html"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+<nav class="nav">
+  <a class="brand" href="../">dsh-xray</a>
+  <div class="links">
+    <a href="../">Check</a>
+    <a href="../registry.html">All plugins</a>
+    <a href="../levels.html">Levels</a>
+    <a href="../report.html">Report</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="crumb"><a href="../">← Back to check</a> &nbsp;/&nbsp; flymysql/Habitat</div>
+  <div class="detail-page-head">
+    <div>
+      <h1>flymysql/Habitat</h1>
+      <p class="sub">Interactive 3D seaside studio for AI Agents (DSH, Codex, Claude Code, Pi, OpenCode) — native dual monitors, workspace Git diffs, DIY scenery/interiors, and Galgame AI dialogue choices.</p>
+      <p class="lede">★ 0 ·
+         <a href="https://github.com/flymysql/Habitat" rel="nofollow ugc">GitHub source</a>
+         · <a href="../registry.html#flymysql__Habitat">Open in registry</a></p>
+    </div>
+    <span class="signal-badge tier-high"><span class="dot high"></span>High permission (C3)</span>
+  </div>
+  
+  <p class="lede">Installable plugin — declares a dsh.bundle manifest</p>
+  <h2 class="detail-sec-title">What this plugin can do</h2><div class="plain-grid"><div class="plain-item"><strong>Patches core runtime</strong><span>Modifies DeepSeek Harness runtime files when loaded.</span></div><div class="plain-item"><strong>Runs system commands</strong><span>Executes shell or system commands from shipped code.</span></div><div class="plain-item"><strong>Decodes base64 payloads</strong><span>Decodes base64 strings in shipped code.</span></div><div class="plain-item"><strong>Starts a network server</strong><span>Opens a local HTTP or network listener.</span></div><div class="plain-item"><strong>Reads credentials</strong><span>Reads API keys, tokens, or password-class env vars.</span></div></div>
+  <details class="evidence-fold" open>
+    <summary>Source code evidence (5 finding(s))</summary>
+    <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Runs system commands</td><td><code class="flag-id">exec</code></td><td class="ev-path">×110 in authored code, e.g. bin/check-cross-platform.js:5, bin/check-cross-platform.js:5</td></tr><tr><td>Decodes base64 payloads</td><td><code class="flag-id">base64_decode</code></td><td class="ev-path">×12 in authored code, e.g. bin/build-cc0-textures.mjs:90, bin/phase14-flow.js:129</td></tr><tr><td>Starts a network server</td><td><code class="flag-id">net_server</code></td><td class="ev-path">×27 in authored code, e.g. bin/phase8-check.js:203, bin/phase8-check.js:203</td></tr><tr><td>Reads credentials</td><td><code class="flag-id">token_env</code></td><td class="ev-path">DEEPSEEK_API_KEY, DSH_ASTRA_API_KEY, HABITAT_RESTART_PASS</td></tr></tbody></table></div>
+    <p class="lede">0 static tool registration(s) across 481 code files.</p>
+    <div class="kv-group"><div class="kv-label">Injected services (13)</div><div class="kv"><span>agents</span><span>approval</span><span>connection</span><span>llm</span><span>remote</span><span>sessionController</span><span>sessionStatus</span><span>sessions</span><span>sidebarRight</span><span>slots</span><span>uiConversation</span><span>webServer</span><span>workspaceController</span></div></div><div class="kv-group"><div class="kv-label">Hooks (9)</div><div class="kv"><span>agent/assistant-stream</span><span>agent/error</span><span>session/created</span><span>session/disposed</span><span>session/event</span><span>subagent/end</span><span>subagent/start</span><span>tools/execute</span><span>webserver/index-inject</span></div></div><div class="kv-group"><div class="kv-label">Outbound domains (3)</div><div class="kv"><span>flymysql.github.io</span><span>api.github.com</span><span>astra.woa.com</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (10)</div><div class="kv"><span>HABITAT_TEST_METAL</span><span>HABITAT_TEST_OFFLINE</span><span>HABITAT_TEST_CHROME</span><span>HABITAT_TEST_EVIDENCE</span><span>DSH_HOME</span><span>HABITAT_VERIFY_ASTRA</span><span>CHROME_PATH</span><span>HABITAT_DSH_CONFIG</span><span>HABITAT_TEST_DSH_REMOTE_API</span><span>HABITAT_WORKSPACE</span></div></div>
+  </details>
+  <div class="badge-bar">
+    <div class="badge-meta">
+      <span>README badge:</span>
+      <code class="mono" id="badgeSnippet">[![dsh-xray](https://img.shields.io/endpoint?url=https://unstone.github.io/dsh-xray/badge/flymysql__Habitat.json)](https://unstone.github.io/dsh-xray/registry.html#flymysql__Habitat)</code>
+    </div>
+    <button type="button" class="btn sec sm" id="copyBadgeBtn">Copy badge</button>
+  </div>
+  <p class="note">Levels measure capability surface and transparency, not maliciousness. Static analysis only — nothing is executed. See <a href="../levels.html">how levels work</a> or <a href="https://github.com/unStone/dsh-xray/issues">report a false positive</a>.</p>
+</main>
+<footer>
+  <span>Apache-2.0 · static analysis only</span>
+  <div class="foot-links">
+    <a href="../levels.html">Levels</a>
+    <a href="../guide/plugins.html">How it works</a>
+    <a href="https://github.com/unStone/dsh-xray">GitHub</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBadgeBtn');
+  var code=document.getElementById('badgeSnippet');
+  if(!btn||!code)return;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(code.textContent).then(function(){btn.textContent='Copied';},function(){btn.textContent='Copy failed';});
+  });
+})();
+</script>
+</body>
+</html>

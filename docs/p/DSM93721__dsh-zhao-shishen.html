@@ -33,7 +33,7 @@
   <div class="detail-page-head">
     <div>
       <h1>DSM93721/dsh-zhao-shishen</h1>
-      <p class="sub">照·识神（Zhao·Shishen）：DeepSeek Harness 的受管工具、观察与免疫组件包。zhao_check 确定性核验 / zhao_mirror 当下反观 / zhao_watch 短期视觉 / zhao_scar 重复失败阻断；运行时只读核验冻结元神身份。Managed verification, introspection &amp; immune-reflex tools for </p>
+      <p class="sub">照·识神：给 DeepSeek Harness「元神」模式的 AI 助手一副每步刷新的仪表盘和六件小工具——自动记住改过、验证过、失败过什么；zhao_check 做确定性核验，zhao_watch 短期看图，zhao_mirror 当下反观，zhao_claims 钉住主张，zhao_handoff 让同一子代理树的成员共享自报交接单（默认独立先行视野、写集重叠提示、运行结束标注），zhao_s</p>
       <p class="lede">★ 0 ·
          <a href="https://github.com/DSM93721/dsh-zhao-shishen" rel="nofollow ugc">GitHub source</a>
          · <a href="../registry.html#DSM93721__dsh-zhao-shishen">Open in registry</a></p>
@@ -46,8 +46,8 @@
   <details class="evidence-fold" open>
     <summary>Source code evidence (4 finding(s))</summary>
     <div class="table-wrap"><table class="ev-table"><thead><tr><th>Behavior</th><th>Flag</th><th>File : Line</th></tr></thead><tbody><tr><td>Patches core runtime</td><td><code class="flag-id">runtime_patch</code></td><td class="ev-path">./cordis.patch.yml</td></tr><tr><td>Rewrites system prompt</td><td><code class="flag-id">prompt_surface</code></td><td class="ev-path">systemPrompt, tools/pre-execute</td></tr><tr><td>Controls tool execution</td><td><code class="flag-id">tool_gate</code></td><td class="ev-path">hook: tools/pre-execute</td></tr><tr><td>Runs commands (build output)</td><td><code class="flag-id">exec_bundled</code></td><td class="ev-path">×7 in build output only, e.g. lib/lint.js:4, lib/lint.js:4</td></tr></tbody></table></div>
-    <p class="lede">2 static tool registration(s) across 44 code files.</p><ul class="lede"><li><code>lib/immune.js:526</code> tools.register</li><li><code>lib/index.js:387</code> tools.register</li></ul>
-    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>agents</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (5)</div><div class="kv"><span>agent/turn-stopping</span><span>session/disposed</span><span>session/event</span><span>tools/pre-execute</span><span>tools/result</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>SOP_MEM</span><span>SOP_HOME</span><span>SOP_NS</span><span>SOP_LOCK_DIR</span><span>SOP_LOCK_WAIT_MS</span><span>SOP_LOCK_STALE_MS</span></div></div>
+    <p class="lede">2 static tool registration(s) across 72 code files.</p><ul class="lede"><li><code>lib/immune.js:1400</code> tools.register</li><li><code>lib/index.js:492</code> tools.register</li></ul>
+    <div class="kv-group"><div class="kv-label">Injected services (3)</div><div class="kv"><span>agents</span><span>systemPrompt</span><span>tools</span></div></div><div class="kv-group"><div class="kv-label">Hooks (7)</div><div class="kv"><span>agent/turn-stopping</span><span>session/disposed</span><span>session/event</span><span>subagent/end</span><span>subagent/start</span><span>tools/pre-execute</span><span>tools/result</span></div></div><div class="kv-group"><div class="kv-label">Environment variables (6)</div><div class="kv"><span>SOP_MEM</span><span>SOP_HOME</span><span>SOP_NS</span><span>SOP_LOCK_DIR</span><span>SOP_LOCK_WAIT_MS</span><span>SOP_LOCK_STALE_MS</span></div></div>
   </details>
   <div class="badge-bar">
     <div class="badge-meta">
